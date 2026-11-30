@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d5a45">
+<title>Two Strokes Graphics · Vinilos, ploteos y diseño</title>
+<meta name="description" content="Vinilos de corte, ploteos, esmerilados y diseño gráfico en Vicente López.">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
+<style>
+/* Dirección B · Mesa de corte.
+   Sale del taller: el tapete verde de corte, el plotter y el muestrario de vinilos.
+   La pieza fuerte: el nombre se corta con la cuchilla del plotter y después se "pela" en rojo.
+   La sección clave es un muestrario: tocás un vinilo y ves el trabajo real hecho con él. */
+:root{
+  --tapete:#1d5a45;
+  --tapete2:#174a39;
+  --linea:rgba(236,240,206,.16);
+  --linea2:rgba(236,240,206,.34);
+  --tiza:#ecf0ce;          /* líneas y texto sobre el tapete */
+  --liner:#e9edf0;         /* papel siliconado de atrás del vinilo */
+  --tinta:#14191c;
+  --gris:#5d676d;
+  --rojo:#e3141e;
+  --f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:var(--liner);color:var(--tinta);overflow-x:clip;font-size:17px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+
+.ribbon{background:var(--tinta);color:#9aa3a8;font-size:13px;padding:8px 0}
+.ribbon .wrap{display:flex;justify-content:space-between;gap:12px}
+.ribbon b{color:#fff;font-weight:600}
+.ribbon a{color:#fff}
+
+/* tapete de corte */
+.mat{background-color:var(--tapete);color:var(--tiza);position:relative;overflow:hidden;
+  background-image:
+    linear-gradient(var(--linea2) 1px,transparent 1px),linear-gradient(90deg,var(--linea2) 1px,transparent 1px),
+    linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+.mat::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 220px,rgba(236,240,206,.07) 220px 221px);pointer-events:none}
+.top{position:relative;z-index:2}
+.top .wrap{display:flex;align-items:center;gap:22px;height:78px}
+.top img{width:54px;height:54px;border-radius:6px}
+.top b{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.top nav{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rojo);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px}
+.btn:hover{background:#c20f18}
+.btn.ghost{background:transparent;border:1.5px solid var(--tiza);color:var(--tiza)}
+.btn.ghost:hover{background:rgba(236,240,206,.1)}
+.top .btn{padding:10px 18px;font-size:15px}
+
+.hero{position:relative;z-index:2;padding:40px 0 90px}
+.hero svg{width:100%;height:auto;display:block;overflow:visible}
+.cut text{font-family:var(--f);font-weight:900;font-size:210px;letter-spacing:-8px}
+.cut .blade{fill:none;stroke:var(--tiza);stroke-width:1.6;stroke-dasharray:2600;stroke-dashoffset:2600;animation:cut 2.4s cubic-bezier(.55,.1,.35,1) .2s forwards}
+.cut .vinyl{fill:var(--rojo);opacity:0;animation:weed .7s ease-out 2.5s forwards}
+.cut .weed{fill:none;stroke:var(--tiza);stroke-width:1;stroke-dasharray:6 7;opacity:.5}
+@keyframes cut{to{stroke-dashoffset:0}}
+@keyframes weed{from{opacity:0;transform:translate(10px,-8px)}to{opacity:1;transform:none}}
+.hero .row{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:28px}
+.hero h1{font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:22ch}
+.hero p{color:rgba(236,240,206,.78);margin-top:14px;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ruler{position:absolute;left:0;right:0;top:0;height:22px;display:flex;font-size:10px;color:var(--linea2);z-index:1;pointer-events:none}
+.ruler span{flex:0 0 120px;padding-left:4px;border-left:1px solid var(--linea2)}
+
+/* muestrario */
+.mues{padding:100px 0}
+.mues h2,.serv h2,.contacto h2{font-size:clamp(34px,4.6vw,58px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.mues .intro{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:40px}
+.mues .intro p{color:var(--gris);max-width:44ch}
+.board{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+.swatches{display:grid;gap:10px}
+.sw{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:10px;border:1.5px solid transparent;border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,transform .2s}
+.sw:hover{transform:translateX(4px)}
+.sw[aria-pressed="true"]{border-color:var(--tinta)}
+.chip{width:64px;height:64px;border-radius:6px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.chip::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,rgba(0,0,0,.18) 0 50%,var(--liner) 50%);}
+.sw b{display:block;font-weight:700;font-size:17px;line-height:1.2}
+.sw small{color:var(--gris);font-size:14px}
+.view{position:relative;background:#fff;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.view .cap{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(20,25,28,.82);color:#fff;padding:14px 16px;border-radius:10px;font-size:15px;backdrop-filter:blur(6px)}
+.view .cap b{display:block;font-size:17px}
+
+/* servicios */
+.serv{background:#fff;padding:96px 0}
+.serv .cols{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.serv ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--tinta)}
+.serv li{padding:18px 0;border-bottom:1px solid #d5dadd;font-weight:600;font-size:19px}
+.serv li:nth-child(odd){padding-right:20px}
+.serv p{color:var(--gris);margin-top:14px;max-width:32ch}
+
+.contacto{padding:90px 0}
+.contacto .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;position:relative;z-index:2}
+.contacto p{color:rgba(236,240,206,.8);margin-top:14px}
+.contacto dl{display:grid;gap:12px;font-size:18px}
+.contacto dt{font-size:13px;opacity:.7}
+.contacto dd a{font-weight:700}
+.credit{background:var(--tinta);color:#9aa3a8;font-size:13.5px;padding:28px 0;line-height:1.6}
+.credit a{color:#fff}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .top .btn{margin-left:auto}
+  .hero{padding:24px 0 64px}
+  .hero .row{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr}
+  .swatches{grid-template-columns:1fr 1fr;order:2}
+  .sw{grid-template-columns:44px 1fr;gap:10px;padding:8px}
+  .chip{width:44px;height:44px}
+  .chip::after{width:16px;height:16px}
+  .sw b{font-size:15px}
+  .sw small{font-size:12.5px}
+  .sw:hover{transform:none}
+  .serv .cols,.contacto .wrap{grid-template-columns:1fr}
+  .serv ul{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .ribbon .wrap{flex-direction:column;gap:2px}
+  .top b{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .cut .blade{stroke-dashoffset:0}
+  .cut .vinyl{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap"><span><b>Boceto para Two Strokes Graphics</b> hecho por Compila · Dirección B</span><a href="../">Ver las 3 ideas</a></div></div>
+
+<section class="mat">
+  <div class="ruler" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span><span>40</span><span>45</span><span>50</span><span>55</span><span>60</span><span>65</span><span>70</span><span>75</span></div>
+  <header class="top"><div class="wrap">
+    <img src="../img/logo.png" alt=""><b>Two Strokes Graphics</b>
+    <nav><a href="#muestrario">Trabajos</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn" href="https://wa.me/5491123168051" target="_blank" rel="noopener">WhatsApp</a>
+  </div></header>
+  <div class="hero"><div class="wrap">
+    <svg class="cut" viewBox="0 0 1200 440" role="img" aria-label="Two Strokes">
+      <rect class="weed" x="6" y="6" width="1188" height="428" rx="4"/>
+      <text class="vinyl" x="40" y="200">TWO</text>
+      <text class="vinyl" x="40" y="400">STROKES</text>
+      <text class="blade" x="40" y="200">TWO</text>
+      <text class="blade" x="40" y="400">STROKES</text>
+    </svg>
+    <div class="row">
+      <div>
+        <h1>Lo diseñamos, lo cortamos y lo instalamos en el día.</h1>
+        <p>Vinilos, ploteos, esmerilados, marquesinas y diseño gráfico. En Vicente López.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/5491123168051?text=Hola%2C%20quiero%20pedir%20un%20presupuesto" target="_blank" rel="noopener">Pedir presupuesto</a>
+        <a class="btn ghost" href="#muestrario">Ver el muestrario</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="mues" id="muestrario">
+  <div class="wrap">
+    <div class="intro">
+      <h2>El muestrario</h2>
+      <p>Cada vinilo, con un trabajo real hecho con él. Tocá uno y mirá cómo quedó.</p>
+    </div>
+    <div class="board">
+      <div class="swatches" role="group" aria-label="Vinilos">
+        <button class="sw" aria-pressed="true" data-i="../img/flama.jpg" data-t="Flama Training" data-d="Amarok negra mate con la cola en rojo y los datos de contacto en vinilo de corte."><span class="chip" style="background:#26282b"></span><span><b>Negro mate</b><small>Ploteo vehicular</small></span></button>
+        <button class="sw" aria-pressed="false" data-i="../img/cruz-de-malta.jpg" data-t="Cruz de Malta Seguridad" data-d="Hilux ploteada completa en azul, con el logo en las puertas."><span class="chip" style="background:linear-gradient(135deg,#3b4fd1,#2a37a8)"></span><span><b>Azul satinado</b><small>Ploteo completo</small></span></button>
+        <button class="sw" aria-pressed="false" data-i="../img/esmerilado-ventanal.jpg" data-t="Vinilo esmerilado" data-d="Ventanal esmerilado para dar privacidad sin perder luz. Instalación en el día."><span class="chip" style="background:linear-gradient(135deg,#f4f6f8,#cfd6dc)"></span><span><b>Esmerilado</b><small>Vidrios y ventanales</small></span></button>
+        <button class="sw" aria-pressed="false" data-i="../img/pared-hojas.jpg" data-t="Pared ploteada" data-d="Vinilo impreso en gran formato sobre toda la pared. Instalación en el día."><span class="chip" style="background:radial-gradient(circle at 30% 30%,#b9cbd0 0 22%,#eef0ef 23%)"></span><span><b>Impreso</b><small>Paredes y murales</small></span></button>
+        <button class="sw" aria-pressed="false" data-i="../img/escalera-deco.jpg" data-t="Vinilo línea deco" data-d="Vinilo símil madera, apto para pisos, en una escalera."><span class="chip" style="background:repeating-linear-gradient(90deg,#cfc8c0 0 6px,#bdb5ac 6px 8px)"></span><span><b>Línea deco</b><small>Apto para pisos</small></span></button>
+        <button class="sw" aria-pressed="false" data-i="../img/fiat-pilar.jpg" data-t="Neumáticos Pilar" data-d="Ploteo vehicular al detalle en un auto de carrera, celeste con la franja naranja."><span class="chip" style="background:linear-gradient(160deg,#8fd0ef 0 62%,#f27a1a 62% 72%,#8fd0ef 72%)"></span><span><b>Celeste y naranja</b><small>Auto de carrera</small></span></button>
+      </div>
+      <div class="view" aria-live="polite">
+        <img id="vImg" src="../img/flama.jpg" alt="Amarok de Flama Training">
+        <div class="cap"><b id="vT">Flama Training</b><span id="vD">Amarok negra mate con la cola en rojo y los datos de contacto en vinilo de corte.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="serv" id="servicios">
+  <div class="wrap cols">
+    <div><h2>Todo lo que sale del plotter</h2><p>Diseñamos, imprimimos, fabricamos e instalamos. Un solo lugar para toda la gráfica de tu marca.</p></div>
+    <ul>
+      <li>Ploteo vehicular</li><li>Diseño gráfico</li>
+      <li>Instalación de vinilos</li><li>Marquesinas</li>
+      <li>Vinilos de corte</li><li>Impresiones gran formato</li>
+      <li>Letras corpóreas</li><li>Cuadros MDF</li>
+    </ul>
+  </div>
+</section>
+
+<section class="mat contacto" id="contacto">
+  <div class="wrap">
+    <div><h2>Mandanos la medida y lo que querés</h2><p>Con una foto del lugar o del vehículo alcanza para arrancar.</p></div>
+    <div>
+      <dl>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5491123168051" target="_blank" rel="noopener">11 2316-8051</a></dd></div>
+        <div><dt>Mail</dt><dd><a href="mailto:Consultas.twostrokes@hotmail.com">Consultas.twostrokes@hotmail.com</a></dd></div>
+        <div><dt>Dónde</dt><dd>Vicente López, Buenos Aires</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="credit"><div class="wrap">Boceto hecho por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a> con lo que Two Strokes Graphics publica en su Instagram: las fotos, los trabajos, los servicios, el WhatsApp y el mail son suyos. Los nombres de los acabados del muestrario (negro mate, azul satinado) los pusimos mirando las fotos: hay que confirmarlos.</div></div>
+
+<script>
+const sws=document.querySelectorAll('.sw'),vImg=document.getElementById('vImg');
+sws.forEach(b=>b.addEventListener('click',()=>{
+  sws.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  vImg.style.opacity=0;
+  setTimeout(()=>{vImg.src=b.dataset.i;vImg.alt=b.dataset.t;vT.textContent=b.dataset.t;vD.textContent=b.dataset.d;vImg.style.opacity=1},180);
+}));
+</script>
+</body>
+</html>

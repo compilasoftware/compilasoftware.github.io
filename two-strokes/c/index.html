@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10202b">
+<title>Two Strokes Graphics · Gráfica para locales y vidrieras</title>
+<meta name="description" content="Marquesinas, vidrieras, esmerilados, paredes ploteadas y diseño gráfico en Vicente López.">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Dirección C · Vidriera.
+   Sale de los locales que hace: marquesinas, vidrieras y esmerilados.
+   La pieza fuerte: la hero es un vidrio esmerilado y el título es vinilo recortado, así que
+   a través de las letras se ve el local real. Un botón saca el esmerilado.
+   La sección clave es su propio proceso, tal cual lo escribe: diseñamos, imprimimos, fabricamos, instalamos. */
+:root{
+  --tinta:#10202b;
+  --tinta2:#1a2e3b;
+  --vidrio:#dfe8ec;
+  --blanco:#fbfcfc;
+  --gris:#5a6b75;
+  --rojo:#e3141e;
+  --luz:#fff3d6;
+  --d:"Big Shoulders Display",Impact,sans-serif;
+  --f:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:var(--blanco);color:var(--tinta);overflow-x:clip;font-size:17px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+
+.ribbon{background:var(--tinta);color:#93a5b0;font-size:13px;padding:8px 0}
+.ribbon .wrap{display:flex;justify-content:space-between;gap:12px}
+.ribbon b{color:#fff;font-weight:600}
+.ribbon a{color:#fff}
+
+.top{position:absolute;top:0;left:0;right:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:22px;height:84px}
+.top img{width:56px;height:56px}
+.top nav{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rojo);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:4px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:#c20f18}
+.btn.line{background:rgba(255,255,255,.55);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn.line:hover{background:#fff}
+.top .btn{padding:10px 18px;font-size:15px}
+
+/* hero: vidrio esmerilado con letras recortadas */
+.hero{position:relative;min-height:min(860px,100svh);overflow:hidden;color:var(--tinta);display:flex;flex-direction:column;justify-content:flex-end}
+.hero .photo{position:absolute;inset:-40px;background:var(--img) center 35%/cover;filter:blur(18px) saturate(.7) brightness(1.15);transition:filter .9s ease}
+.hero .frost{position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,242,245,.72),rgba(235,242,245,.55));transition:opacity .9s ease}
+.hero h1{position:absolute;inset:-40px;padding:150px 40px 0 calc(40px + max(20px,(100% - 1220px)/2));
+  background:var(--img) center 35%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-family:var(--d);font-weight:900;text-transform:uppercase;font-size:clamp(84px,15.5vw,236px);line-height:.9;letter-spacing:-.005em;filter:saturate(1.15) contrast(1.05)}
+.hero h1 span{display:block}
+.hero .base{position:relative;z-index:3;padding:0 0 44px}
+.hero .base .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero .base p{max-width:40ch;font-size:18px;font-weight:500}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .src{position:absolute;right:20px;top:96px;z-index:4;font-size:13px;font-weight:600;background:rgba(255,255,255,.7);padding:6px 10px;border-radius:4px}
+.hero.clear .photo{filter:none}
+.hero.clear .frost{opacity:0}
+.hero.clear h1{color:rgba(255,255,255,.0)}
+.hero.clear .base p{background:rgba(255,255,255,.85);padding:10px 12px;border-radius:4px}
+
+/* proceso */
+.proc{background:var(--tinta);color:#fff;padding:100px 0}
+.proc .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.proc h2,.locales h2,.serv h2,.contacto h2{font-family:var(--d);font-weight:800;text-transform:uppercase;font-size:clamp(40px,5vw,68px);line-height:.92;letter-spacing:.005em}
+.proc .sub{color:#9fb2bd;margin:14px 0 30px;max-width:40ch}
+.steps{list-style:none;display:grid}
+.step{display:grid;grid-template-columns:56px 1fr;gap:6px 14px;align-items:baseline;padding:16px 0;border-top:1px solid #2b4250;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;text-align:left;font:inherit;width:100%}
+.step:last-child{border-bottom:1px solid #2b4250}
+.step .n{font-family:var(--d);font-weight:800;font-size:24px;color:#5f7886}
+.step b{font-family:var(--d);font-weight:800;text-transform:uppercase;font-size:clamp(34px,4vw,52px);line-height:1;color:#5f7886;transition:color .25s}
+.step p{grid-column:2;color:#b9c8d0;max-width:42ch;display:none}
+.step[aria-expanded="true"] b,.step[aria-expanded="true"] .n{color:#fff}
+.step[aria-expanded="true"] p{display:block}
+.shot{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#1a2e3b;box-shadow:0 0 0 10px var(--tinta2)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(16,32,43,.85);padding:6px 10px;border-radius:4px;font-size:14px}
+
+/* locales */
+.locales{padding:100px 0 90px;background:var(--vidrio)}
+.locales .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.locales .head p{color:var(--gris);max-width:40ch}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.local{background:#fff;border-radius:6px;overflow:hidden}
+.local img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.local div{padding:14px 16px 18px}
+.local b{display:block;font-weight:700;font-size:17px}
+.local span{color:var(--gris);font-size:14.5px}
+
+.serv{padding:96px 0}
+.serv .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
+.serv ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.serv li{border:1.5px solid var(--tinta);border-radius:4px;padding:10px 16px;font-weight:600}
+.serv p{color:var(--gris);margin-top:14px;max-width:34ch}
+
+.contacto{background:var(--tinta);color:#fff;padding:90px 0;position:relative;overflow:hidden}
+.contacto::before{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(255,243,214,.16),transparent);pointer-events:none}
+.contacto .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;position:relative}
+.contacto dl{display:grid;gap:12px;font-size:18px}
+.contacto dt{font-size:13px;color:#93a5b0}
+.contacto dd a{font-weight:700}
+.contacto .btn{margin-top:24px}
+.credit{background:#0a161e;color:#93a5b0;font-size:13.5px;padding:28px 0;line-height:1.6}
+.credit a{color:#fff}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .top .btn{margin-left:auto}
+  .hero{min-height:720px}
+  .hero h1{padding:176px 60px 0;font-size:clamp(76px,24vw,140px)}
+  .hero .src{top:auto;bottom:auto;right:20px;top:92px}
+  .proc .grid,.serv .grid,.contacto .wrap{grid-template-columns:1fr}
+  .proc .grid{gap:36px}
+  .shot{order:-1;aspect-ratio:4/3}
+  .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:-20px;padding-right:20px}
+  .local{scroll-snap-align:start}
+}
+@media (max-width:420px){
+  .ribbon .wrap{flex-direction:column;gap:2px}
+  .hero .src{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap"><span><b>Boceto para Two Strokes Graphics</b> hecho por Compila · Dirección C</span><a href="../">Ver las 3 ideas</a></div></div>
+
+<section class="hero" id="hero" style="--img:url('../img/valentino.jpg')">
+  <div class="photo" aria-hidden="true"></div>
+  <div class="frost" aria-hidden="true"></div>
+  <header class="top"><div class="wrap">
+    <img src="../img/logo.png" alt="Two Strokes Graphics">
+    <nav><a href="#proceso">Cómo trabajamos</a><a href="#locales">Trabajos</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn" href="https://wa.me/5491123168051" target="_blank" rel="noopener">WhatsApp</a>
+  </div></header>
+  <h1><span>Le damos</span><span>vida a</span><span>tu local</span></h1>
+  <span class="src">Fiambrería Valentino</span>
+  <div class="base"><div class="wrap">
+    <p>Marquesinas, vidrieras, esmerilados y paredes ploteadas en Vicente López. Instalaciones en el día.</p>
+    <div class="ctas">
+      <button class="btn line" id="frostBtn" aria-pressed="false">Sacar el esmerilado</button>
+      <a class="btn" href="https://wa.me/5491123168051?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20mi%20local" target="_blank" rel="noopener">Pedir presupuesto</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="proc" id="proceso">
+  <div class="wrap grid">
+    <div>
+      <h2>Todo en un mismo lugar</h2>
+      <p class="sub">No tenés que coordinar a nadie más. Tocá cada paso.</p>
+      <div class="steps">
+        <button class="step" aria-expanded="true" data-i="../img/artesano-industria.jpg" data-c="The Why Factory"><span class="n">1</span><b>Diseñamos</b><p>Armamos la gráfica de tu marca o adaptamos la que ya tenés al vehículo, la vidriera o la pared.</p></button>
+        <button class="step" aria-expanded="false" data-i="../img/pared-hojas.jpg" data-c="Pared ploteada"><span class="n">2</span><b>Imprimimos</b><p>Impresión en gran formato sobre vinilo, lona o backlight.</p></button>
+        <button class="step" aria-expanded="false" data-i="../img/valentino.jpg" data-c="Fiambrería Valentino"><span class="n">3</span><b>Fabricamos</b><p>Marquesinas, carteles, letras corpóreas y cuadros en MDF a medida.</p></button>
+        <button class="step" aria-expanded="false" data-i="../img/instalando.jpg" data-c="Instalando un vinilo"><span class="n">4</span><b>Instalamos</b><p>Vamos al local, a la casa o al vehículo e instalamos en el día.</p></button>
+      </div>
+    </div>
+    <figure class="shot"><img id="sImg" src="../img/artesano-industria.jpg" alt=""><figcaption id="sCap">The Why Factory</figcaption></figure>
+  </div>
+</section>
+
+<section class="locales" id="locales">
+  <div class="wrap">
+    <div class="head"><h2>Mirá estos cambios</h2><p>Locales, paredes y vidrios que pasaron por el taller.</p></div>
+    <div class="row">
+      <article class="local"><img src="../img/santino-cafe.jpg" alt="Barra y columna ploteadas de Santino Café" loading="lazy"><div><b>Santino Café</b><span>Megatlon Martínez. Barra y columna.</span></div></article>
+      <article class="local"><img src="../img/artesanos-mar.jpg" alt="Freezer ploteado de Artesanos del Mar" loading="lazy"><div><b>Artesanos del Mar</b><span>Freezer ploteado.</span></div></article>
+      <article class="local"><img src="../img/esmerilado-mueble.jpg" alt="Puertas de mueble con vinilo esmerilado" loading="lazy" style="object-position:30% 50%"><div><b>Esmerilado</b><span>Puertas de mueble. En el día.</span></div></article>
+      <article class="local"><img src="../img/escalera-deco.jpg" alt="Escalera con vinilo símil madera" loading="lazy"><div><b>Vinilo línea deco</b><span>Escalera. Apto para pisos.</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="serv">
+  <div class="wrap grid">
+    <div><h2>Qué hacemos</h2><p>Para locales, empresas, flotas y casas.</p></div>
+    <ul>
+      <li>Ploteo vehicular</li><li>Diseño gráfico</li><li>Instalación de vinilos</li><li>Marquesinas</li><li>Vinilos de corte</li><li>Impresiones gran formato</li><li>Letras corpóreas</li><li>Cuadros MDF</li><li>Esmerilados</li><li>Vidrieras</li><li>Murales</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <h2>Mandanos una foto de tu local</h2>
+    <div>
+      <dl>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5491123168051" target="_blank" rel="noopener">11 2316-8051</a></dd></div>
+        <div><dt>Mail</dt><dd><a href="mailto:Consultas.twostrokes@hotmail.com">Consultas.twostrokes@hotmail.com</a></dd></div>
+        <div><dt>Dónde</dt><dd>Vicente López, Buenos Aires</dd></div>
+      </dl>
+      <a class="btn" href="https://wa.me/5491123168051?text=Hola%2C%20te%20mando%20una%20foto%20de%20mi%20local" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="credit"><div class="wrap">Boceto hecho por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a> con lo que Two Strokes Graphics publica en su Instagram: las fotos, los clientes, los servicios, el proceso (diseñamos, imprimimos, fabricamos, instalamos), el WhatsApp y el mail son suyos. Las descripciones de cada paso son una propuesta para revisar juntos.</div></div>
+
+<script>
+const hero=document.getElementById('hero'),fb=document.getElementById('frostBtn');
+fb.onclick=()=>{const on=hero.classList.toggle('clear');fb.setAttribute('aria-pressed',on);fb.textContent=on?'Poner el esmerilado':'Sacar el esmerilado'};
+const steps=document.querySelectorAll('.step'),sImg=document.getElementById('sImg');
+steps.forEach(s=>s.addEventListener('click',()=>{
+  steps.forEach(x=>x.setAttribute('aria-expanded',x===s));
+  sImg.style.opacity=0;
+  setTimeout(()=>{sImg.src=s.dataset.i;sCap.textContent=s.dataset.c;sImg.style.opacity=1},160);
+}));
+</script>
+</body>
+</html>
