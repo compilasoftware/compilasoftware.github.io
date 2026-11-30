@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Britannia · Inscripción y cuotas online (ejemplo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2466">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#0f2466; --plum-2:#1a3487; --plum-3:#2f55c4; --vio:#2f55c4; --lila:#cfdcff; --lila-2:#e6edff; --lila-3:#f4f7ff;
+  --rosa:#ffc83d; --rosa-2:#fff1c7;
+  --paper:#ffffff; --bg:#f3f5fa; --line:#dfe5f1; --ink:#121a2e; --muted:#525d74; --soft:#8590a6;
+  --ok:#17784a; --ok-bg:#dff3e8; --warn:#8a5300; --warn-bg:#fbefd6; --bad:#a8304a; --bad-bg:#fde3ea;
+  --wa:#e2f7cb;
+  --d:"Unbounded",system-ui,sans-serif;
+  --s:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* colores por disciplina */
+  --c-kids:#e2483d; --c-teens:#2f55c4; --c-adult:#0f8a72; --c-exam:#8a4fd6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--s);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--d);font-weight:600;color:var(--plum);margin:0;letter-spacing:-.025em}
+.ej{display:inline-block;font:600 11px/1 var(--s);letter-spacing:.03em;background:var(--warn-bg);color:var(--warn);padding:4px 7px;border-radius:6px;vertical-align:middle}
+
+/* barra */
+.top{position:sticky;top:0;z-index:10;background:var(--plum);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;min-width:0}
+.logo{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font:800 16px/1 var(--d);color:var(--plum);letter-spacing:-.04em}
+.brand b{font:700 19px/1 var(--d);display:block;white-space:nowrap;letter-spacing:-.02em}
+.brand small{font-size:12px;color:#a9bbe6;display:block;margin-top:3px;white-space:nowrap}
+.switch{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;flex:0 0 auto}
+.switch button{border:0;background:transparent;color:#d7e1f7;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.switch button[aria-pressed="true"]{background:#fff;color:var(--plum)}
+.nota-ej{background:var(--plum-2);color:#cdd9f5;font-size:13px}
+.nota-ej .wrap{padding-block:8px}
+
+/* hero */
+.hero{background:var(--plum);color:#fff;padding:52px 0 70px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;right:-180px;top:-160px;width:620px;height:620px;border-radius:50%;border:2px solid rgba(255,200,61,.25);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:440px;height:440px;border-radius:50%;border:2px solid rgba(47,85,196,.45);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 360px minmax(0,290px);gap:40px;align-items:center}
+.hero-grid > *{min-width:0}
+.hero h1{color:#fff;font-size:clamp(32px,4.2vw,52px);line-height:1.02;font-weight:700;max-width:12ch;letter-spacing:-.03em}
+.hero p.lead{color:#c4d2f2;font-size:18px;max-width:36ch;margin:20px 0 0}
+.hero ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;color:#e6edfb;font-size:15px}
+.hero li{display:flex;gap:10px;align-items:flex-start}
+.hero li::before{content:"";flex:0 0 10px;height:10px;border-radius:3px;background:var(--rosa);margin-top:7px;transform:rotate(45deg)}
+.anios{margin-top:30px;display:flex;align-items:baseline;gap:12px;color:#a9bbe6;font-size:14px}
+.anios b{font:700 36px/1 var(--d);color:var(--rosa);letter-spacing:-.04em}
+
+.phone{background:#070f2b;border-radius:42px;padding:10px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.screen{background:var(--paper);color:var(--ink);border-radius:33px;height:680px;display:flex;flex-direction:column;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 6px;font-size:12px;font-weight:700}
+.sbar i{width:90px;height:22px;background:#070f2b;border-radius:12px;display:block}
+.apphead{padding:8px 18px 12px;border-bottom:1px solid var(--line)}
+.apphead small{color:var(--soft);font-size:12px}
+.apphead h2{font-size:22px;line-height:1.1;margin-top:2px}
+.prog{display:flex;gap:4px;margin-top:10px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--rosa)}
+.appbody{flex:1;overflow-y:auto;padding:14px 16px 16px;-webkit-overflow-scrolling:touch}
+.appfoot{padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.back{border:0;background:none;color:var(--plum-3);font-weight:600;font-size:13px;padding:0;margin-bottom:8px}
+.grupo-t{font:700 12px/1 var(--s);color:var(--soft);margin:12px 2px 8px}
+.grupo-t:first-child{margin-top:0}
+.opt{width:100%;text-align:left;display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.opt .ic{flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font:800 14px var(--d)}
+.opt b{display:block;font-size:15px;color:var(--plum)}
+.opt small{color:var(--muted);font-size:13px}
+.opt[aria-pressed="true"]{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum);background:var(--lila-3)}
+.opt[disabled]{opacity:.55;cursor:not-allowed}
+.opt.prueba{border-style:dashed;border-color:var(--rosa)}
+.grp{display:block}
+.grp .linea{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.seats{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.seats i{width:13px;height:13px;border-radius:50%;background:var(--plum-3)}
+.seats i.free{background:#fff;box-shadow:inset 0 0 0 1.5px var(--plum-3)}
+.seats i.you{background:var(--rosa);box-shadow:none}
+.lugares{font-size:12px;font-weight:700;white-space:nowrap}
+.lugares.ok{color:var(--ok)}.lugares.poco{color:var(--warn)}.lugares.no{color:var(--bad)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 2px 0}
+.field{display:grid;gap:5px;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--plum)}
+.field input{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-weight:400;font-size:15px;min-height:46px}
+.mini-res{background:var(--lila-3);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:4px}
+.mini-res div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.mini-res span{color:var(--muted)}
+.cta{width:100%;border:0;border-radius:14px;background:var(--rosa);color:var(--plum);font-weight:700;font-size:15px;min-height:50px}
+.cta[disabled]{background:#dfe5f1;color:#8590a6;cursor:not-allowed}
+.done{text-align:center;padding-top:16px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+.done h2{font-size:24px}
+.done p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.wa{background:#efeae2;border-radius:16px;padding:12px;text-align:left}
+.wa small{display:block;font-size:11px;color:var(--soft);margin-bottom:6px}
+.bubble{background:var(--wa);border-radius:12px 12px 12px 4px;padding:9px 11px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+
+.recibe h3{color:#fff;font-size:21px}
+.recibe > p{color:#a9bbe6;font-size:14px;margin:6px 0 16px}
+.feed{display:grid;gap:10px}
+.notif{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;color:#e8eefb;font-size:14px}
+.notif b{color:#fff;display:block}
+.notif small{color:#a9bbe6;font-size:12px}
+.notif.nuevo{background:var(--rosa);border-color:var(--rosa);color:var(--plum);animation:entra .5s ease}
+.notif.nuevo b{color:var(--plum)}.notif.nuevo small{color:var(--plum-2)}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.vacio{color:#8ea3d4;font-size:14px;border:1px dashed rgba(255,255,255,.22);border-radius:16px;padding:14px}
+
+/* secciones */
+section.s{padding:84px 0}
+.s-head{max-width:660px;margin-bottom:34px}
+.s-head h2{font-size:clamp(26px,3.1vw,38px);line-height:1.1;letter-spacing:-.03em}
+.s-head p{color:var(--muted);font-size:17px;margin:12px 0 0}
+
+/* grilla semanal: lo distintivo */
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filtros button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--muted)}
+.filtros button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.semana{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.dia{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 10px;min-height:300px}
+.dia h3{font-size:15px;margin:0 4px 10px;display:flex;justify-content:space-between}
+.dia h3 span{font:500 12px var(--s);color:var(--soft)}
+.clase{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:9px 10px 10px;margin-bottom:7px;color:#fff;position:relative;transition:transform .15s}
+.clase:hover{transform:translateY(-2px)}
+.clase small{display:block;font-size:11.5px;opacity:.85;font-weight:600}
+.clase b{display:block;font:600 13px/1.2 var(--d);letter-spacing:-.01em;margin-top:2px}
+.clase em{display:block;font-style:normal;font-size:11.5px;margin-top:5px;font-weight:600;opacity:.95}
+.clase.lleno{opacity:.45}
+.clase.off{display:none}
+.ref{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
+.ref span{display:flex;align-items:center;gap:6px}
+.ref i{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+/* mi cuenta */
+.cuenta{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ficha-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.cuenta .card{background:var(--bg)}
+.alumno{display:flex;align-items:center;gap:14px}
+.av{flex:0 0 54px;height:54px;border-radius:50%;background:var(--lila);display:grid;place-items:center;font:800 22px var(--d);color:var(--plum)}
+.alumno h3{font-size:22px}
+.alumno p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.mis{display:grid;gap:8px;margin-top:20px}
+.mi{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 12px}
+.mi i{flex:0 0 6px;align-self:stretch;border-radius:6px}
+.mi b{display:block;font-size:15px;color:var(--plum)}
+.mi small{color:var(--muted);font-size:13px}
+.show{margin-top:16px;background:var(--plum);color:#e8eefb;border-radius:16px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.show .fecha{background:var(--rosa);color:var(--plum);border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;font-size:12px;line-height:1.1}
+.show .fecha b{display:block;font:800 26px/1 var(--d)}
+.show strong{display:block;color:#fff;font-family:var(--d);font-size:17px}
+.show span{font-size:13.5px}
+.asis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.asis div{background:#fff;border-radius:14px;padding:12px}
+.asis b{display:block;font:800 22px/1.1 var(--d);color:var(--plum)}
+.asis span{font-size:12.5px;color:var(--muted)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lista li:last-child{border-bottom:0}
+.lista small{display:block;color:var(--soft);font-size:12.5px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.vence{background:var(--warn-bg);color:var(--warn)}.tag.debe{background:var(--bad-bg);color:var(--bad)}.tag.new{background:var(--rosa-2);color:var(--plum)}
+.pay{border:0;background:var(--plum);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px}
+.aviso{background:#fff;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px}
+.aviso b{display:block;color:var(--plum)}
+.aviso small{color:var(--soft);font-size:12px}
+.h4{font:700 17px var(--d);color:var(--plum);margin:22px 0 4px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.cols > div{padding:28px}
+.cols > div + div{background:var(--plum);color:#dbe4f8}
+.cols h3{font-size:21px;margin-bottom:14px}
+.cols > div + div h3{color:#fff}
+.cols ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
+.cols li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.cols li::before{content:"–";color:var(--soft)}
+.cols > div + div li::before{content:"✓";color:var(--rosa);font-weight:700}
+.cierre{text-align:center;padding:76px 0}
+.cierre h2{font-size:clamp(28px,3.2vw,40px);max-width:20ch;margin:0 auto;letter-spacing:-.03em}
+.cierre button{margin-top:22px;border:0;background:var(--plum);color:#fff;border-radius:999px;padding:14px 26px;font-weight:700}
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* panel */
+.panel{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 100px)}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:22px 14px}
+.side h3{font-size:16px;padding:0 10px;margin-bottom:12px}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:transparent;border-radius:10px;padding:10px;font-weight:600;font-size:14px;color:var(--muted);text-align:left}
+.side button[aria-current="true"]{background:var(--lila-2);color:var(--plum)}
+.badge{background:var(--rosa);color:var(--plum);border-radius:999px;font-size:11px;font-weight:700;padding:2px 7px;min-width:20px;text-align:center}
+.badge:empty{display:none}
+.pmain{padding:26px 28px 60px;min-width:0}
+.pmain h2{font-size:30px}
+.pmain .sub{color:var(--muted);margin:4px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:800 30px/1.1 var(--d);color:var(--plum);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.alert b{color:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px 140px 104px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row .tag{justify-self:start}
+.row .act{justify-self:end}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:15px}
+.row small{color:var(--soft);font-size:12.5px}
+.row .monto{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.row.nueva{background:var(--lila-3)}
+.act{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--plum);white-space:nowrap}
+.act.fill{background:var(--plum);color:#fff;border-color:var(--plum)}
+.bulk{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.cursos-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cp{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:5px solid var(--vio)}
+.cp h3{font-size:18px}
+.cp > small{color:var(--muted);font-size:13px}
+.cp .g{margin-top:12px;font-size:13px}
+.cp .g div:first-child{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.composer{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.composer label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--plum);margin-bottom:12px}
+.composer select,.composer textarea{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-weight:400;width:100%}
+.composer textarea{min-height:120px;resize:vertical}
+.prev{background:#efeae2;border-radius:18px;padding:14px}
+.prev small{display:block;color:var(--soft);font-size:12px;margin-bottom:8px}
+[hidden]{display:none!important}
+
+.modal{position:fixed;inset:0;background:rgba(15,36,102,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.on{display:flex}
+.modal .card{max-width:400px;width:100%}
+.modal h3{font-size:20px;margin-bottom:12px}
+.modal .acts{display:flex;gap:8px;margin-top:14px}
+.modal .acts button{flex:1;min-height:46px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--plum)}
+.modal .acts button.fill{background:var(--plum);color:#fff;border-color:var(--plum)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 360px}
+  .recibe{grid-column:1/-1}
+  .feed{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .semana{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dia{min-height:0}
+}
+@media (max-width:820px){
+  .hero{padding:34px 0 46px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .phone{max-width:390px;width:100%;margin:0 auto}
+  .ficha-grid,.cols,.composer{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{align-items:center}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:6px;overflow-x:auto}
+  .side h3{display:none}
+  .side button{width:auto;white-space:nowrap;gap:8px}
+  .pmain{padding:22px 16px 60px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .row .monto{grid-column:1}
+  .row .tag{justify-self:end}
+  .row .act{grid-column:1/-1;justify-self:start}
+  .kpi b{font-size:24px}
+  section.s{padding:58px 0}
+}
+@media (max-width:600px){
+  .semana{grid-template-columns:1fr;gap:8px}
+  .dia{padding:12px}
+  .dia .clases{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .dia .clase{margin:0}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .brand small{display:none}
+  .brand b{font-size:17px}
+  .logo{flex-basis:30px;width:30px;height:30px;font-size:13px}
+  .brand{gap:8px}
+  .switch button{padding:8px 12px;font-size:13px}
+  .switch .lg{display:none}
+  .screen{height:620px;border-radius:30px}
+  .phone{padding:7px;border-radius:36px}
+  .show{grid-template-columns:1fr}
+  .show .fecha{justify-self:start}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Britannia, Centro de Estudios de Lengua Inglesa"><span class="logo">B</span><span><b>Britannia</b><small>Instituto de inglés · Quilmes</small></span></a>
+    <div class="switch" role="group" aria-label="Cambiar vista">
+      <button type="button" data-v="alumnos" aria-pressed="true">Alumnos</button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> del instituto</span></button>
+    </div>
+  </div>
+</header>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila con los cursos y propuestas reales de Britannia. Horarios, cupos, precios y alumnos son inventados para mostrar cómo funciona.</div></div>
+
+<!-- ================= ALUMNOS ================= -->
+<div id="v-alumnos">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Inscripción 2027 desde el celular</h1>
+        <p class="lead">Las familias eligen el curso, presencial u online, ven qué grupos tienen lugar y reservan la clase de prueba gratis sin esperar respuesta.</p>
+        <ul>
+          <li>Kids, Teens, adultos y preparación para Cambridge y UTN.</li>
+          <li>La cuota se avisa sola y queda anotado quién pagó.</li>
+          <li>La confirmación llega por WhatsApp.</li>
+        </ul>
+        <div class="anios"><b>5.0</b>en Google, con profesores calificados</div>
+      </div>
+
+      <div class="phone" aria-label="Ejemplo de la inscripción en el celular">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="apphead">
+            <small>Britannia · Inscripción 2027</small>
+            <h2 id="a-tit">¿Qué curso buscás?</h2>
+            <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i></div>
+          </div>
+          <div class="appbody" id="a-body"></div>
+          <div class="appfoot" id="a-foot"><button class="cta" id="a-cta" type="button" disabled>Elegí una clase</button></div>
+        </div>
+      </div>
+
+      <div class="recibe">
+        <h3>Lo que le llega al instituto</h3>
+        <p>Probá anotarte en el celular y mirá cómo aparece acá.</p>
+        <div class="feed" id="feed">
+          <div class="vacio" id="feed-vacio">Todavía no entró ninguna inscripción hoy.</div>
+          <div class="notif"><small>Ayer · 21:40</small><b>Inscripción: Teens 2</b>Tomás, 13 años · martes y jueves 18:00 <span class="ej">EJEMPLO</span></div>
+          <div class="notif"><small>Ayer · 17:05</small><b>Pagó la cuota de noviembre</b>Sofía M. · Kids 2 <span class="ej">EJEMPLO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Todos los grupos de la semana en una pantalla</h2>
+        <p>Cada grupo muestra los lugares que le quedan y si es presencial u online. Tocás uno y te anotás. Los horarios de esta grilla son de ejemplo.</p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por modalidad">
+        <button type="button" data-e="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-e="pres" aria-pressed="false">Presencial</button>
+        <button type="button" data-e="online" aria-pressed="false">Online</button>
+      </div>
+      <div class="semana" id="semana"></div>
+      <div class="ref"><span><i style="background:var(--c-kids)"></i>Kids</span><span><i style="background:var(--c-teens)"></i>Teens</span><span><i style="background:var(--c-adult)"></i>Adultos</span><span><i style="background:var(--c-exam)"></i>Exámenes</span><span><i style="background:var(--soft);opacity:.45"></i>Completo</span></div>
+    </div>
+  </section>
+
+  <section class="s cuenta">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Cada familia tiene su cuenta</h2>
+        <p>Ve el curso de su hija o su hijo, la asistencia, el comentario de la profe, las cuotas, las actividades como el Immersion Camp y los avisos del instituto.</p>
+      </div>
+      <div class="ficha-grid">
+        <div class="card">
+          <div class="alumno"><div class="av">J</div><div><h3>Julieta R. <span class="ej">EJEMPLO</span></h3><p>13 años · Teens 2 · presencial</p></div></div>
+          <div class="mis">
+            <div class="mi"><i style="background:var(--c-teens)"></i><div><b>Teens 2</b><small>Martes y jueves 18:00 · en Juan B. Justo 3660</small></div></div>
+            <div class="mi"><i style="background:var(--c-exam)"></i><div><b>Comentario de la teacher · noviembre</b><small>Muy buena oralidad. Para 2027 le recomendamos preparar el A2 Key.</small></div></div>
+          </div>
+          <div class="show">
+            <div class="fecha">MAR<b>14</b></div>
+            <div><strong>Próximo Immersion Camp</strong><span>Un día entero al aire libre, todo en inglés. Reservás el lugar desde acá.</span></div>
+          </div>
+          <div class="asis"><div><b>93%</b><span>asistencia del año</span></div><div><b>A2</b><span>nivel actual</span></div><div><b>Sí</b><span>reinscripta 2027</span></div></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:21px">Cuotas</h3>
+          <ul class="lista" id="cuotas-fam"></ul>
+          <p class="h4">Avisos del instituto</p>
+          <div class="aviso"><small>Hace 2 días</small><b>Open Class de Teens 2</b>Las familias están invitadas el jueves 10 a las 18. Los chicos presentan su proyecto en inglés.</div>
+          <div class="aviso"><small>Hace 1 semana</small><b>Inscripción 2027</b>Los alumnos actuales mantienen su grupo si se reinscriben antes del 15/12.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head"><h2>De la consulta al lugar reservado</h2></div>
+      <div class="cols">
+        <div><h3>Hoy</h3><ul>
+          <li>La familia escribe por WhatsApp o Instagram y espera que le pasen horarios.</li>
+          <li>Los lugares de cada grupo se llevan en una planilla.</li>
+          <li>Las cuotas se controlan y se reclaman una por una.</li>
+          <li>Cada aviso, como una Open Class o un camp, se manda grupo por grupo.</li></ul></div>
+        <div><h3>Con este sistema</h3><ul>
+          <li>Ve los grupos con lugar y se anota en el momento, a cualquier hora.</li>
+          <li>Cada grupo sabe cuántos lugares le quedan y se cierra solo.</li>
+          <li>El recordatorio de la cuota sale solo y el pago queda anotado.</li>
+          <li>Un aviso le llega a todo un curso con un toque.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cierre wrap">
+    <h2>¿Querés ver cómo lo maneja el instituto?</h2>
+    <button type="button" data-ir-panel>Abrir el panel del instituto</button>
+  </div>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="v-panel" hidden>
+  <div class="panel">
+    <nav class="side" aria-label="Secciones del panel">
+      <h3>Britannia</h3>
+      <button type="button" data-p="cuotas" aria-current="true">Cuotas <span class="badge" id="b-cuotas"></span></button>
+      <button type="button" data-p="inscripciones" aria-current="false">Inscripciones <span class="badge" id="b-insc"></span></button>
+      <button type="button" data-p="clases" aria-current="false">Cursos y cupos</button>
+      <button type="button" data-p="avisos" aria-current="false">Avisos</button>
+    </nav>
+    <main class="pmain">
+      <div id="p-cuotas">
+        <h2>Cuotas de diciembre</h2>
+        <p class="sub">Vencen el 10. El recordatorio sale solo el 8; si alguien se atrasa, lo mandás vos con un toque.</p>
+        <div class="kpis">
+          <div class="kpi"><b id="k-alumnos">0</b><span>alumnos activos</span></div>
+          <div class="kpi"><b id="k-pagas">0</b><span>cuotas pagas</span></div>
+          <div class="kpi alert"><b id="k-deben">0</b><span>sin pagar</span></div>
+          <div class="kpi"><b id="k-cobrado">$ 0</b><span>cobrado este mes</span></div>
+        </div>
+        <div class="chips" id="chips">
+          <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-f="pend" aria-pressed="false">Sin pagar</button>
+          <button type="button" data-f="ok" aria-pressed="false">Pagas</button>
+        </div>
+        <div class="rows" id="rows"></div>
+        <div class="bulk"><button class="act fill" type="button" id="rec-todos">Recordar a todos los que deben</button><span id="rec-n"></span></div>
+      </div>
+      <div id="p-inscripciones" hidden>
+        <h2>Inscripciones 2027</h2>
+        <p class="sub">Las que entran desde el celular aparecen acá. Confirmás y el alumno queda en el grupo.</p>
+        <div class="rows" id="rows-insc"></div>
+      </div>
+      <div id="p-clases" hidden>
+        <h2>Cursos y cupos</h2>
+        <p class="sub">Cada círculo es un lugar. Cuando un grupo se llena, deja de aparecer como disponible.</p>
+        <div class="cursos-p" id="cursos-p"></div>
+      </div>
+      <div id="p-avisos" hidden>
+        <h2>Mandar un aviso</h2>
+        <p class="sub">Le llega por WhatsApp a cada familia del curso que elijas y queda guardado en su cuenta.</p>
+        <div class="composer">
+          <div>
+            <label>Para<select id="av-para"></select></label>
+            <label>Mensaje<textarea id="av-txt">Open Class de Teens 2: jueves 10/12 a las 18 en el instituto. ¡Las familias están invitadas!</textarea></label>
+            <button class="act fill" type="button" id="av-btn" style="min-height:46px;padding:0 20px">Mandar aviso</button>
+          </div>
+          <div class="prev"><small id="av-cuantos">Vista previa</small><div class="bubble" id="av-prev"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer><div class="wrap">Ejemplo hecho por Compila Software para Britannia, Centro de Estudios de Lengua Inglesa (Juan B. Justo 3660, Quilmes). Los cursos y las actividades salen de sus redes. Horarios, cupos, precios, alumnos y fechas son de ejemplo. No se envía ningún mensaje real.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="card">
+    <h3 id="m-t">Recordatorio por WhatsApp</h3>
+    <div class="wa"><small id="m-para"></small><div class="bubble" id="m-msg"></div></div>
+    <div class="acts"><button type="button" id="m-no">Cancelar</button><button type="button" class="fill" id="m-ok">Mandar</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Cursos reales de Britannia. Horarios, cupos y precios: EJEMPLO.
+// g: [dia, hora, cupo, ocupados]
+const CL=[
+ {id:"kids1",n:"Kids 1",e:"4 a 6 años",t:"kids",ic:"K1",chicos:1,cuota:36000,g:[["Lunes y miércoles","17:00",8,6],["Sábado","10:00",8,8]]},
+ {id:"kids2",n:"Kids 2",e:"7 a 9 años",t:"kids",ic:"K2",chicos:1,cuota:38000,g:[["Martes y jueves","17:00",10,7],["Sábado","11:15",10,4]]},
+ {id:"teens1",n:"Teens 1",e:"10 a 12 años",t:"teens",ic:"T1",chicos:1,cuota:40000,g:[["Lunes y miércoles","18:15",10,9]]},
+ {id:"teens2",n:"Teens 2",e:"13 a 15 años",t:"teens",ic:"T2",chicos:1,cuota:42000,g:[["Martes y jueves","18:00",10,8],["Miércoles","19:30",10,5,1]]},
+ {id:"teens3",n:"Teens 3",e:"16 a 18 años",t:"teens",ic:"T3",chicos:1,cuota:42000,g:[["Lunes y miércoles","19:30",10,6]]},
+ {id:"adultos",n:"Adultos",e:"Conversación y gramática",t:"adult",ic:"AD",cuota:44000,g:[["Martes y jueves","20:00",10,7],["Lunes","20:00",12,6,1]]},
+ {id:"cambridge",n:"Cambridge",e:"A2 Key · B1 Preliminary · B2 First",t:"exam",ic:"CB",cuota:50000,g:[["Viernes","17:30",8,6],["Jueves","19:30",8,7,1]]},
+ {id:"utn",n:"Examen UTN",e:"Preparación para la certificación",t:"exam",ic:"UT",cuota:48000,g:[["Viernes","19:00",8,3]]}
+];
+const COL={kids:"var(--c-kids)",teens:"var(--c-teens)",adult:"var(--c-adult)",exam:"var(--c-exam)"};
+const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const plata=n=>"$ "+n.toLocaleString("es-AR");
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const cur=id=>CL.find(c=>c.id===id);
+const gname=g=>`${g[0]} ${g[1]}${g[4]?" · online":""}`;
+const seats=(tot,occ,you)=>Array.from({length:tot},(_,i)=>`<i class="${i<occ?"":i===occ&&you?"you":"free"}"></i>`).join("");
+const libres=(tot,occ)=>{const l=tot-occ;return {l,cl:l===0?"no":l<=2?"poco":"ok",t:l===0?"Completo":l===1?"Queda 1 lugar":`Quedan ${l}`};};
+
+// ---------- app del celular ----------
+let st={paso:1,curso:null,grupo:null,datos:null};
+function app(){
+  const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
+  $$("#a-prog i").forEach((i,k)=>i.classList.toggle("on",k<Math.min(st.paso,3)));
+  $("#a-foot").hidden=st.paso===4;
+  if(st.paso===1){
+    tit.textContent="¿Qué curso buscás?";
+    const sec=(t,f)=>`<p class="grupo-t">${t}</p>`+CL.filter(f).map(c=>`<button type="button" class="opt" data-c="${c.id}" aria-pressed="${st.curso===c.id}"><span class="ic" style="background:${COL[c.t]}">${c.ic}</span><span><b>${c.n}</b><small>${c.e}</small></span></button>`).join("");
+    body.innerHTML=`<button type="button" class="opt prueba" data-c="prueba" aria-pressed="${st.curso==="prueba"}"><span class="ic" style="background:var(--plum)">✦</span><span><b>Clase de prueba gratis</b><small>Para conocer el instituto y ver el nivel</small></span></button>`
+      +sec("Chicos y adolescentes",c=>c.t==="kids"||c.t==="teens")+sec("Adultos y exámenes",c=>c.t==="adult"||c.t==="exam");
+    $$("#a-body .opt").forEach(b=>b.onclick=()=>{st.curso=b.dataset.c;st.grupo=null;app();});
+    cta.disabled=!st.curso; cta.textContent=st.curso?"Seguir":"Elegí un curso";
+    cta.onclick=()=>{st.paso=2;app();};
+  }
+  if(st.paso===2){
+    const c=cur(st.curso);
+    tit.textContent=c?"Elegí el horario":"Clase de prueba";
+    let h=`<button class="back" type="button" data-back>← Cambiar curso</button>`;
+    if(c){
+      h+=c.g.map(g=>{const s=libres(g[2],g[3]), n=gname(g), sel=st.grupo===n;
+        return `<button type="button" class="opt grp" data-g="${esc(n)}" aria-pressed="${sel}" ${s.l===0?"disabled":""}><span class="linea"><b>${n}</b><span class="lugares ${s.cl}">${s.t}</span></span><span class="seats" aria-hidden="true">${seats(g[2],g[3],sel)}</span></button>`}).join("");
+      h+=`<p class="hint">${c.n} · ${c.e}. Los grupos online son por videollamada. Horarios de ejemplo.</p>`;
+    } else {
+      h+=["Sábado 5/12 · 10:00","Lunes 7/12 · 17:00","Miércoles 9/12 · 18:15"].map(g=>`<button type="button" class="opt" data-g="${g}" aria-pressed="${st.grupo===g}"><span class="ic" style="background:var(--rosa);color:var(--plum)">✦</span><span><b>${g}</b><small>En Juan B. Justo 3660 · gratis</small></span></button>`).join("");
+      h+=`<p class="hint">En la clase de prueba vemos el nivel y te recomendamos el grupo. Días de ejemplo.</p>`;
+    }
+    body.innerHTML=h;
+    $("[data-back]").onclick=()=>{st.paso=1;app();};
+    $$("#a-body [data-g]").forEach(b=>b.onclick=()=>{st.grupo=b.dataset.g;app();});
+    cta.disabled=!st.grupo; cta.textContent=st.grupo?"Seguir":"Elegí un horario";
+    cta.onclick=()=>{st.paso=3;app();};
+  }
+  if(st.paso===3){
+    const c=cur(st.curso), chicos=!c||c.chicos;
+    tit.textContent="Tus datos";
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar horario</button>
+      <label class="field">Nombre y apellido del alumno<input id="f-n" autocomplete="off" placeholder="Julieta Rodríguez"></label>
+      <label class="field">Edad<input id="f-e" type="number" inputmode="numeric" min="3" max="99" placeholder="13"></label>
+      ${chicos?'<label class="field">Mamá, papá o adulto a cargo<input id="f-r" autocomplete="off" placeholder="Laura"></label>':""}
+      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"></label>
+      <div class="mini-res">
+        <div><span>${c?c.n:"Clase de prueba"}</span><b>${esc(st.grupo)}</b></div>
+        ${c?`<div><span>Cuota mensual <span class="ej">EJEMPLO</span></span><b>${plata(c.cuota)}</b></div>`:`<div><span>Costo</span><b>Sin cargo</b></div>`}
+      </div>`;
+    $("[data-back]").onclick=()=>{st.paso=2;app();};
+    const valida=()=>{cta.disabled=!($("#f-n").value.trim()&&$("#f-t").value.trim());};
+    $$("#a-body input").forEach(i=>i.oninput=valida); valida();
+    cta.textContent=c?"Reservar la vacante":"Reservar la clase de prueba";
+    cta.onclick=()=>{st.datos={n:$("#f-n").value.trim(),e:$("#f-e").value,t:$("#f-t").value.trim()};st.paso=4;registrar();app();};
+  }
+  if(st.paso===4){
+    const c=cur(st.curso), nom=st.datos.n.split(" ")[0];
+    tit.textContent="¡Listo!";
+    body.innerHTML=`<div class="done"><div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>${c?`${esc(nom)} ya tiene su vacante`:"Clase de prueba reservada"}</h2>
+      <p>${c?`${c.n} · ${esc(st.grupo)}`:esc(st.grupo)}</p>
+      <div class="wa"><small>WhatsApp de Britannia · ahora</small><div class="bubble">${c
+        ?`Hola! ${esc(nom)} quedó inscripto/a en ${c.n}, ${esc(st.grupo.toLowerCase())}. La cuota es de ${plata(c.cuota)} y la podés pagar desde este link. See you soon! 💙`
+        :`Hola! Te esperamos para la clase de prueba gratis el ${esc(st.grupo.toLowerCase())}, en Juan B. Justo 3660. See you soon! 💙`}</div></div>
+      <button class="back" type="button" id="otra" style="margin-top:18px">Anotar a otra persona</button></div>`;
+    $("#otra").onclick=()=>{st={paso:1,curso:null,grupo:null,datos:null};app();};
+  }
+  body.scrollTop=0;
+}
+function registrar(){
+  const c=cur(st.curso);
+  if(c){const g=c.g.find(x=>gname(x)===st.grupo); if(g&&g[3]<g[2]) g[3]++;}
+  INSC.unshift({n:st.datos.n,c:st.curso,g:st.grupo,e:"nueva"});
+  $("#feed-vacio").hidden=true;
+  const d=document.createElement("div");d.className="notif nuevo";
+  d.innerHTML=`<small>Recién · desde la web</small><b>${c?`Inscripción: ${c.n}`:"Clase de prueba reservada"}</b>${esc(st.datos.n)}${st.datos.e?`, ${esc(st.datos.e)} años`:""} · ${esc(st.grupo)}`;
+  $("#feed").insertBefore(d,$("#feed").children[1]);
+  semana(); panel();
+}
+
+// ---------- grilla semanal ----------
+let edad="todas";
+function semana(){
+  $("#semana").innerHTML=DIAS.map(d=>{
+    const items=[];
+    CL.forEach(c=>c.g.forEach(g=>{ if(g[0].includes(d)||(d==="Miércoles"&&g[0]==="Lunes y miércoles")||(d==="Jueves"&&g[0]==="Martes y jueves")) items.push({c,g}); }));
+    const uniq=items.filter(x=>x.g[0].split(" y ").map(s=>s.trim().toLowerCase()).includes(d.toLowerCase()));
+    uniq.sort((a,b)=>parseFloat(a.g[1].replace(":","."))-parseFloat(b.g[1].replace(":",".")));
+    return `<div class="dia"><h3>${d}<span>${uniq.length} clases</span></h3><div class="clases">${uniq.map(({c,g})=>{const s=libres(g[2],g[3]);
+      return `<button type="button" class="clase ${s.l===0?"lleno":""} ${edad==="todas"||(edad==="online")===!!g[4]?"":"off"}" style="background:${COL[c.t]}" data-sc="${c.id}" data-sg="${esc(gname(g))}" ${s.l===0?'aria-disabled="true"':""}><small>${g[1]}</small><b>${c.n}</b><em>${g[4]?"Online · ":""}${s.l===0?"Completo":s.l===1?"1 lugar":`${s.l} lugares`}</em></button>`}).join("")}</div></div>`;
+  }).join("");
+  $$("#semana .clase").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("lleno")){toast("Ese grupo está completo. Te podés anotar en la lista de espera.");return;}
+    st={paso:3,curso:b.dataset.sc,grupo:b.dataset.sg,datos:null}; app();
+    document.querySelector(".phone").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+$$("#filtros button").forEach(b=>b.onclick=()=>{edad=b.dataset.e;$$("#filtros button").forEach(x=>x.setAttribute("aria-pressed",x===b));semana();});
+
+// ---------- cuenta ----------
+$("#cuotas-fam").innerHTML=[["Octubre","Pagada el 6/10 · "+plata(42000),"ok"],["Noviembre","Pagada el 5/11 · "+plata(42000),"ok"],["Diciembre","Vence el 10/12 · "+plata(42000),"vence"]].map(([m,t,e])=>
+ `<li><span><b>${m}</b><small>${t}</small></span>${e==="ok"?'<span class="tag ok">Paga</span>':'<button class="pay" type="button" data-pay>Pagar</button>'}</li>`).join("");
+$("[data-pay]").onclick=()=>toast("Acá se abre el pago (Mercado Pago o transferencia) y queda anotado solo.");
+
+// ---------- panel ----------
+const ALUMNOS=[
+ ["Julieta R.","teens2","Martes y jueves 18:00","vence"],["Tomás G.","teens2","Martes y jueves 18:00","ok"],
+ ["Sofía M.","kids2","Martes y jueves 17:00","ok"],["Benja L.","kids1","Lunes y miércoles 17:00","debe"],
+ ["Mora P.","teens1","Lunes y miércoles 18:15","ok"],["Lautaro S.","teens3","Lunes y miércoles 19:30","debe"],
+ ["Carolina F.","adultos","Martes y jueves 20:00","ok"],["Martín D.","cambridge","Viernes 17:30","ok"],
+ ["Lucía V.","cambridge","Jueves 19:30 · online","vence"],["Emma C.","kids1","Sábado 10:00","ok"],
+ ["Federico A.","utn","Viernes 19:00","debe"],["Valen N.","teens2","Miércoles 19:30 · online","ok"]
+].map(([n,c,g,e])=>({n,c,g,e}));
+const INSC=[{n:"Tomás B.",c:"teens2",g:"Martes y jueves 18:00",e:"nueva"}];
+let filtro="todas", pend=null;
+function panel(){
+  const pagas=ALUMNOS.filter(a=>a.e==="ok"), deben=ALUMNOS.filter(a=>a.e!=="ok");
+  $("#k-alumnos").textContent=ALUMNOS.length;
+  $("#k-pagas").textContent=pagas.length;
+  $("#k-deben").textContent=deben.length;
+  $("#k-cobrado").textContent=plata(pagas.reduce((s,a)=>s+cur(a.c).cuota,0));
+  $("#b-cuotas").textContent=deben.length||"";
+  $("#b-insc").textContent=INSC.filter(i=>i.e==="nueva").length||"";
+  $("#rec-n").textContent=`${deben.length} familias con la cuota pendiente`;
+  const lista=ALUMNOS.filter(a=>filtro==="todas"||(filtro==="ok"?a.e==="ok":a.e!=="ok"));
+  const tag={ok:'<span class="tag ok">Paga</span>',vence:'<span class="tag vence">Vence el 10</span>',debe:'<span class="tag debe">Debe noviembre</span>'};
+  $("#rows").innerHTML=lista.map(a=>`<div class="row"><div><b>${esc(a.n)}</b><small>${cur(a.c).n} · ${esc(a.g)}</small></div><span class="monto">${plata(cur(a.c).cuota)}</span>${tag[a.e]}${a.e==="ok"?"<span></span>":`<button class="act" type="button" data-rec="${ALUMNOS.indexOf(a)}">Recordar</button>`}</div>`).join("");
+  $$("[data-rec]").forEach(b=>b.onclick=()=>abrir("rec",ALUMNOS[+b.dataset.rec]));
+  $("#rows-insc").innerHTML=INSC.map((a,i)=>`<div class="row ${a.e==="nueva"?"nueva":""}"><div><b>${esc(a.n)}</b><small>${a.c==="prueba"?"Clase de prueba gratis":cur(a.c).n} · ${esc(a.g)}</small></div><span class="monto">${a.c==="prueba"?"Sin cargo":plata(cur(a.c).cuota)+"/mes"}</span>${a.e==="nueva"?'<span class="tag new">Nueva</span>':'<span class="tag ok">Confirmada</span>'}${a.e==="nueva"?`<button class="act fill" type="button" data-conf="${i}">Confirmar</button>`:"<span></span>"}</div>`).join("");
+  $$("[data-conf]").forEach(b=>b.onclick=()=>abrir("conf",INSC[+b.dataset.conf]));
+  $("#cursos-p").innerHTML=CL.map(c=>`<div class="cp" style="border-top-color:${COL[c.t]}"><h3>${c.n}</h3><small>${c.e} · ${plata(c.cuota)}/mes</small>${c.g.map(g=>{const s=libres(g[2],g[3]);return `<div class="g"><div><span>${gname(g)}</span><span class="lugares ${s.cl}">${s.l===0?"Completo":`${s.l} ${s.l===1?"libre":"libres"}`}</span></div><div class="seats">${seats(g[2],g[3])}</div></div>`}).join("")}</div>`).join("");
+  const sel=$("#av-para"), prev=sel.value;
+  sel.innerHTML=`<option value="todos">Todas las familias (${ALUMNOS.length})</option><option value="camp">Los anotados al Immersion Camp</option>`+CL.map(c=>{const n=ALUMNOS.filter(a=>a.c===c.id).length;return n?`<option value="${c.id}">${c.n} (${n})</option>`:""}).join("");
+  if(prev) sel.value=prev;
+  avisoPrev();
+}
+function avisoPrev(){const o=$("#av-para");$("#av-prev").textContent=$("#av-txt").value||"Escribí el aviso…";$("#av-cuantos").textContent=`Vista previa · a ${o.options[o.selectedIndex]?o.options[o.selectedIndex].text.toLowerCase():""}`;}
+$("#av-txt").oninput=avisoPrev; $("#av-para").onchange=avisoPrev;
+$("#av-btn").onclick=()=>{const o=$("#av-para");toast(`Aviso listo para ${o.options[o.selectedIndex].text.toLowerCase()}. En este ejemplo no se envía.`);};
+$$("#chips button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));panel();});
+$("#rec-todos").onclick=()=>toast(`Se mandaría el recordatorio a ${ALUMNOS.filter(a=>a.e!=="ok").length} familias. En este ejemplo no se envía.`);
+
+function abrir(tipo,a){
+  pend={tipo,a}; const nom=esc(a.n.split(" ")[0]); const c=cur(a.c);
+  $("#m-t").textContent=tipo==="conf"?"Confirmar inscripción":"Recordatorio por WhatsApp";
+  $("#m-para").textContent=`Para la familia de ${a.n}`;
+  $("#m-msg").innerHTML=tipo==="conf"
+   ?`Hola! Confirmamos la vacante de ${nom} en ${c?c.n:"la clase de prueba"} (${esc(a.g)}). See you soon! 💙`
+   :a.e==="debe"
+   ?`Hola! Te recordamos que quedó pendiente la cuota de noviembre de ${nom} (${plata(c.cuota)}). Podés pagarla desde este link. Gracias!`
+   :`Hola! Te recordamos que la cuota de diciembre de ${nom} vence el 10/12. Podés pagarla desde este link. Gracias!`;
+  $("#modal").classList.add("on"); $("#m-ok").focus();
+}
+const cerrar=()=>$("#modal").classList.remove("on");
+$("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerrar()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+$("#m-ok").onclick=()=>{cerrar();
+  if(pend&&pend.tipo==="conf"){pend.a.e="ok"; if(pend.a.c!=="prueba") ALUMNOS.unshift({n:pend.a.n,c:pend.a.c,g:pend.a.g,e:"vence"});}
+  toast("En el sistema real este mensaje sale por WhatsApp."); panel();};
+
+function vista(v){$$(".switch button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("#v-alumnos").hidden=v!=="alumnos";$("#v-panel").hidden=v!=="panel";window.scrollTo({top:0});}
+$$(".switch button").forEach(b=>b.onclick=()=>vista(b.dataset.v));
+$("[data-ir-panel]").onclick=()=>vista("panel");
+$$(".side button").forEach(b=>b.onclick=()=>{$$(".side button").forEach(x=>x.setAttribute("aria-current",x===b));["cuotas","inscripciones","clases","avisos"].forEach(p=>$("#p-"+p).hidden=p!==b.dataset.p);});
+
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3400);}
+app();semana();panel();
+</script>
+</body>
+</html>
