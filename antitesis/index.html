@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antítesis · Serie 001 · Boceto de Compila</title>
+<meta name="description" content="Boceto de rediseño para Antítesis Concept: joyería hecha a mano y a pedido en plata 925, alpaca y bronce.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Unbounded:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --lata:#dcd7d6;      /* fondo: el greige de sus fotos */
+  --lata-2:#cfc9c7;
+  --papel:#ebe7e6;
+  --tinta:#000;
+  --gris:#5d5756;
+  --blanco:#fff;
+  --nova:#2341b8;      /* el azul de la piedra del dije Nova */
+  --plata:#dcdde0; --alpaca:#b7b1a6; --bronce:#b8893c;
+  --crudo:"Unbounded", system-ui, sans-serif;
+  --fino:"Bodoni Moda", Didot, Georgia, serif;
+  --pad:clamp(20px,4vw,56px);
+  --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--lata);color:var(--tinta);font-family:var(--fino);font-size:18px;line-height:1.55;font-optical-sizing:auto;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--nova);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+@media (max-width:860px){br.dk{display:none}}
+.ej{display:inline-block;font-family:var(--crudo);font-size:9px;font-weight:700;letter-spacing:.06em;padding:3px 6px 2px;border:1px solid currentColor;border-radius:3px;vertical-align:middle;line-height:1;opacity:.75;margin-left:6px}
+
+/* aviso de boceto */
+.aviso{background:var(--tinta);color:#cfc9c7;font-family:var(--crudo);font-size:11px;line-height:1.5;padding:9px var(--pad);text-align:center}
+.aviso a{color:#fff}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(220,215,214,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.12)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{width:52px;filter:invert(1)}
+.logo span{font-family:var(--crudo);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.nav{display:flex;gap:26px;margin-left:28px;font-family:var(--crudo);font-size:12.5px}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover{border-color:currentColor}
+.metal-mini{margin-left:auto;display:flex;border:1px solid var(--tinta);border-radius:99px;padding:3px;gap:2px}
+.metal-mini button{font-family:var(--crudo);font-size:11.5px;padding:6px 12px;border-radius:99px;display:flex;align-items:center;gap:7px}
+.metal-mini button i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.metal-mini button[aria-pressed=true]{background:var(--tinta);color:var(--blanco)}
+.metal-mini button[aria-pressed=true] i{border-color:rgba(255,255,255,.5)}
+.bolsa-btn{font-family:var(--crudo);font-size:12.5px;display:flex;align-items:center;gap:8px;padding:8px 0}
+.bolsa-btn b{min-width:22px;height:22px;border-radius:99px;background:var(--tinta);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 6px}
+.bolsa-btn b.lleno{background:var(--nova)}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media (min-width:861px){.hero{min-height:calc(100svh - 100px);display:flex;align-items:center;padding:48px 0}.hero .wrap{width:100%}}
+.frase{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.02em}
+.frase .d{display:block;font-family:var(--fino);font-style:italic;font-weight:400}
+.frase .c{display:block;font-family:var(--crudo);font-weight:800;font-size:.66em;line-height:1.04;letter-spacing:-.045em;margin-top:.26em}
+.hero-txt{margin-top:28px;max-width:30em;color:#2b2726;font-size:18px}
+.hero-txt strong{font-weight:600}
+.elegir{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.elegir h2{font-family:var(--crudo);font-size:14px;font-weight:500}
+.elegir p{font-style:italic;color:var(--gris);font-size:16px}
+.metales{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px)}
+.metal{position:relative;text-align:left;display:block;border-radius:4px;overflow:hidden;background:#d6cbca;outline:1px solid transparent;transition:outline-color .2s}
+.metal img{width:100%;height:auto;aspect-ratio:820/1000;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
+.metal:not([aria-pressed=true]) img{filter:saturate(.55) brightness(.97)}
+.metal:hover img{transform:scale(1.035)}
+.metal .pie{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-family:var(--crudo);font-size:12px}
+.metal .pie em{font-family:var(--fino);font-size:15px;opacity:0;transition:opacity .25s}
+.metal[aria-pressed=true]{outline:2px solid var(--tinta);outline-offset:-2px}
+.metal[aria-pressed=true] .pie em{opacity:1}
+.metal .pie span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid var(--tinta);margin-right:8px;vertical-align:0}
+.metal[aria-pressed=true] .pie span::before{background:var(--tinta)}
+
+/* serie */
+.serie{padding:clamp(56px,8vw,120px) 0 clamp(40px,6vw,96px);border-top:1px solid rgba(0,0,0,.14)}
+.cabeza{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.cabeza h2{font-family:var(--crudo);font-weight:800;font-size:clamp(40px,5.4vw,76px);letter-spacing:-.05em;line-height:.95}
+.cabeza p{font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.3;max-width:24em}
+.cabeza p small{display:block;font-style:normal;font-size:16px;color:var(--gris);margin-top:10px}
+.grilla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,28px);row-gap:clamp(40px,5vw,72px)}
+.pieza{min-width:0;width:100%;grid-column:span 4;text-align:left;display:flex;flex-direction:column;gap:14px}
+.pieza.g{grid-column:span 7}
+.pieza.m{grid-column:span 5}
+.pieza.w{grid-column:span 6}
+.pieza .foto{position:relative;border-radius:4px;overflow:hidden;background:var(--lata-2);aspect-ratio:1}
+.pieza.g .foto{aspect-ratio:7/5.4}
+.pieza.m .foto{aspect-ratio:5/5.4}
+.pieza.w .foto{aspect-ratio:6/5}
+.pieza .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.pieza .foto img.fuera{opacity:0}
+.pieza:hover .foto img{transform:scale(1.03)}
+.pieza .info{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}
+.pieza .tipo{font-family:var(--crudo);font-size:11.5px;color:var(--gris);grid-column:1/-1}
+.pieza h3{font-family:var(--crudo);font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em;line-height:1.05}
+.pieza .precio{font-family:var(--crudo);font-weight:500;font-size:14px;white-space:nowrap}
+.pieza .linea{grid-column:1/-1;font-style:italic;font-size:18px;line-height:1.35;color:#2b2726;margin-top:4px}
+.pieza .ver{grid-column:1/-1;font-family:var(--crudo);font-size:12px;margin-top:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.nota-stock{position:absolute;left:12px;top:12px;font-family:var(--crudo);font-size:10.5px;background:var(--papel);padding:5px 8px;border-radius:3px}
+
+/* crudo */
+.crudo{background:var(--tinta);color:var(--blanco);overflow:hidden}
+.crudo .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(56px,8vw,112px)}
+.lata{border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:#222 url(img/latas.webp) center/cover no-repeat}
+.crudo h2{font-family:var(--fino);font-style:italic;font-weight:400;font-size:clamp(34px,4.2vw,60px);line-height:1.05;letter-spacing:-.015em}
+.crudo h2 + p{font-family:var(--crudo);font-weight:700;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.03em;line-height:1.25;margin-top:22px;max-width:22em}
+.crudo .txt p.f{color:#bdb6b4;margin-top:22px;max-width:30em}
+
+/* cómo se encarga */
+.como{padding:clamp(56px,8vw,112px) 0}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:p;list-style:none}
+.pasos li{border-top:2px solid var(--tinta);padding-top:18px}
+.pasos li::before{counter-increment:p;content:counter(p);font-family:var(--crudo);font-weight:800;font-size:40px;letter-spacing:-.04em;display:block;line-height:1;margin-bottom:14px}
+.pasos h3{font-family:var(--crudo);font-weight:500;font-size:16px;margin-bottom:6px}
+.pasos p{color:#2b2726;font-size:17px}
+.pago{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.18);border-radius:4px;overflow:hidden}
+.pago div{background:var(--papel);padding:20px 22px}
+.pago b{display:block;font-family:var(--crudo);font-weight:700;font-size:20px;letter-spacing:-.03em}
+.pago span{font-style:italic;color:var(--gris);font-size:16px}
+
+/* preguntas */
+.preguntas{padding:0 0 clamp(64px,9vw,128px)}
+.preguntas .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.preguntas h2{font-family:var(--crudo);font-weight:800;font-size:clamp(28px,3vw,40px);letter-spacing:-.045em;line-height:1}
+.preguntas h2 + p{font-style:italic;margin-top:14px;color:#2b2726}
+details{border-bottom:1px solid rgba(0,0,0,.25)}
+details:first-child{border-top:1px solid rgba(0,0,0,.25)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:var(--crudo);font-size:15px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:400;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;max-width:36em;color:#2b2726}
+
+/* pie */
+.pie-pag{background:var(--tinta);color:#bdb6b4;padding:clamp(56px,7vw,96px) 0 32px}
+.pie-pag .grande{display:flex;align-items:flex-end;gap:clamp(16px,3vw,40px);color:#fff;border-bottom:1px solid #333;padding-bottom:clamp(32px,4vw,56px)}
+.pie-pag .grande img{width:clamp(110px,17vw,230px)}
+.pie-pag .grande p{font-family:var(--fino);font-style:italic;font-size:clamp(22px,2.6vw,36px);line-height:1.15;max-width:15em}
+.pie-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:32px 0;font-size:16px}
+.pie-cols h4{font-family:var(--crudo);font-weight:500;font-size:12px;color:#fff;margin-bottom:10px}
+.pie-cols a{display:block;text-decoration:none;padding:3px 0}
+.pie-cols a:hover{color:#fff}
+.credito{font-family:var(--crudo);font-size:11px;border-top:1px solid #333;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.credito a{color:#fff}
+
+/* panel de pieza */
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;z-index:70;top:0;right:0;height:100%;width:min(980px,100%);background:var(--papel);transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.75,.2,1);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden}
+.panel.on{transform:none}
+.panel .galeria{background:var(--lata-2);position:relative;display:flex;flex-direction:column;min-height:0}
+.panel .galeria .principal{flex:1;min-height:0;position:relative}
+.panel .galeria .principal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.miniaturas{display:flex;gap:8px;padding:10px;position:absolute;left:0;bottom:0}
+.miniaturas button{width:58px;height:58px;border-radius:3px;overflow:hidden;outline:1px solid rgba(0,0,0,.2)}
+.miniaturas button[aria-pressed=true]{outline:2px solid var(--tinta)}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.panel .datos{overflow-y:auto;padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:22px}
+.cerrar{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;background:var(--tinta);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+.datos .tipo{font-family:var(--crudo);font-size:12px;color:var(--gris)}
+.datos h2{font-family:var(--crudo);font-weight:800;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.05em;line-height:1}
+.datos .linea{font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.25}
+.datos .texto{color:#2b2726;font-size:17px}
+.campo h3{font-family:var(--crudo);font-size:12.5px;font-weight:500;margin-bottom:10px;display:flex;align-items:center}
+.opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opciones.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{border:1px solid rgba(0,0,0,.3);border-radius:4px;padding:11px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;background:transparent}
+.op span{font-family:var(--crudo);font-size:12.5px;display:flex;align-items:center;gap:7px}
+.op span i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.op small{font-size:15px;color:var(--gris)}
+.op[aria-pressed=true]{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta);background:#fff}
+.talles{display:flex;flex-wrap:wrap;gap:6px}
+.talles button{width:44px;height:44px;border:1px solid rgba(0,0,0,.3);border-radius:4px;font-family:var(--crudo);font-size:12.5px}
+.talles button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.talle-ayuda{font-size:15px;color:var(--gris);font-style:italic;margin-top:8px}
+.total{border-top:1px solid rgba(0,0,0,.2);padding-top:18px;display:grid;gap:4px}
+.total .p{font-family:var(--crudo);font-weight:700;font-size:28px;letter-spacing:-.03em}
+.total small{color:var(--gris);font-size:15.5px}
+.cta{width:100%;background:var(--tinta);color:#fff;font-family:var(--crudo);font-size:14px;font-weight:500;padding:18px 20px;border-radius:99px;display:flex;justify-content:center;align-items:center;gap:10px;transition:background .2s}
+.cta:hover{background:#2a2a2a}
+.cta:disabled{background:#8d8786;cursor:not-allowed}
+.cta.ok{background:var(--nova)}
+.plazo{font-size:15.5px;color:var(--gris);font-style:italic;text-align:center}
+
+/* bolsa */
+.bolsa{position:fixed;z-index:80;top:0;right:0;height:100%;width:min(440px,100%);background:var(--papel);transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.75,.2,1);display:flex;flex-direction:column}
+.bolsa.on{transform:none}
+.bolsa header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid rgba(0,0,0,.15)}
+.bolsa header h2{font-family:var(--crudo);font-weight:800;font-size:22px;letter-spacing:-.04em}
+.bolsa header button{font-size:26px;line-height:1;width:40px;height:40px}
+.items{flex:1;overflow-y:auto;padding:8px 22px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.12);align-items:center}
+.item img{width:72px;height:72px;object-fit:cover;border-radius:3px}
+.item b{font-family:var(--crudo);font-size:14px;font-weight:700;letter-spacing:-.02em;display:block}
+.item small{font-size:15px;color:var(--gris);display:block;line-height:1.35}
+.item .q{font-family:var(--crudo);font-size:11.5px;text-decoration:underline;margin-top:4px;color:var(--gris)}
+.item .pr{font-family:var(--crudo);font-size:13px}
+.vacia{padding:40px 0;text-align:center}
+.vacia p{font-style:italic;font-size:20px;margin-bottom:18px}
+.vacia button{font-family:var(--crudo);font-size:12.5px;text-decoration:underline}
+.bolsa footer{padding:18px 22px 22px;border-top:1px solid rgba(0,0,0,.15);display:grid;gap:12px}
+.bolsa footer .fila{display:flex;justify-content:space-between;font-family:var(--crudo);font-size:13px}
+.bolsa footer .fila.t{font-size:18px;font-weight:700}
+.bolsa footer p{font-size:15px;color:var(--gris);font-style:italic}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;font-family:var(--crudo);font-size:12.5px;padding:14px 20px;border-radius:99px;z-index:90;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* entrada única del hero */
+@media (prefers-reduced-motion:no-preference){
+  .frase .d,.frase .c,.hero-txt,.metales .metal{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}
+  .frase .c{animation-delay:.12s}.hero-txt{animation-delay:.22s}
+  .metales .metal:nth-child(1){animation-delay:.25s}.metales .metal:nth-child(2){animation-delay:.33s}.metales .metal:nth-child(3){animation-delay:.41s}
+  @keyframes sube{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* responsive */
+@media (max-width:1100px){
+  .nav{display:none}
+}
+@media (max-width:860px){
+  body{font-size:17px}
+  .hero .wrap,.cabeza,.crudo .wrap,.preguntas .wrap{grid-template-columns:1fr}
+  .grilla{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .pieza,.pieza.g,.pieza.m,.pieza.w{grid-column:span 1}
+  .pieza.g,.pieza.w{grid-column:1/-1}
+  .pieza[data-id=septum]{grid-column:span 1}
+  .pieza[data-id=septum] .foto{aspect-ratio:1}
+  .pieza .foto,.pieza.m .foto{aspect-ratio:1}
+  .pieza.g .foto,.pieza.w .foto{aspect-ratio:5/4.4}
+  .pasos,.pago{grid-template-columns:1fr}
+  .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);overflow-y:auto;display:block}
+  .panel .galeria .principal{aspect-ratio:1;flex:none}
+  .panel .datos{overflow:visible}
+  .lata{aspect-ratio:1}
+}
+@media (max-width:560px){
+  .top .wrap{gap:10px;height:58px}
+  .logo img{width:42px}
+  .logo span{display:none}
+  .metal-mini button{padding:6px 9px;font-size:10.5px;gap:5px}
+  .metal-mini button i{width:8px;height:8px}
+  .bolsa-btn span{display:none}
+  .frase{font-size:clamp(40px,12vw,54px)}
+  .hero-txt{font-size:17px;margin-top:20px}
+  .elegir p{display:none}
+  .metal .pie{padding:8px 9px;font-size:10.5px}
+  .metal .pie em{display:none}
+  .metal .pie span::before{width:7px;height:7px;margin-right:5px}
+  .pieza h3{font-size:19px}
+  .pieza .info{grid-template-columns:1fr}
+  .pieza .precio{font-size:13px}
+  .pieza .linea{font-size:16px}
+  .pieza.g h3,.pieza.w h3{font-size:24px}
+  .pieza.g .info,.pieza.w .info{grid-template-columns:1fr auto}
+  .pieza[data-id=septum] .info{grid-template-columns:1fr}
+  .pieza[data-id=septum] h3{font-size:19px}
+  .pago b{font-size:18px}
+  .credito{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso">Boceto de rediseño hecho por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a>. Piezas, fotos, textos y precios son los reales de la tienda. Lo inventado dice <span class="ej">EJEMPLO</span></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Antítesis, inicio"><img src="img/logo.png" alt=""><span>Antítesis</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#serie">Serie 001</a>
+      <a href="#como">Cómo se encarga</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="metal-mini" role="group" aria-label="Metal">
+      <button data-metal="plata" aria-pressed="true"><i style="background:var(--plata)"></i>Plata</button>
+      <button data-metal="alpaca" aria-pressed="false"><i style="background:var(--alpaca)"></i>Alpaca</button>
+      <button data-metal="bronce" aria-pressed="false"><i style="background:var(--bronce)"></i>Bronce</button>
+    </div>
+    <button class="bolsa-btn" id="abrirBolsa" aria-label="Abrir la bolsa"><span>Bolsa</span><b id="cuenta">0</b></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="frase"><span class="d">Lo delicado y lo crudo.</span><span class="c">Lo imperfecto <br class="dk">y lo preciso.</span></h1>
+        <p class="hero-txt">Joyería hecha a mano en plata 925, alpaca y bronce. <strong>Cada pieza se hace a pedido</strong> y conserva las huellas de ese proceso lento.</p>
+      </div>
+      <div>
+        <div class="elegir"><h2>Elegí el metal</h2><p>Toda la serie cambia con vos.</p></div>
+        <div class="metales" role="group" aria-label="Elegí el metal">
+          <button class="metal" data-metal="plata" aria-pressed="true"><img src="img/metal-plata.webp" alt="Anillo de plata 925 con la palabra PLATA grabada" width="820" height="1000"><div class="pie"><span>Plata 925</span><em>elegida</em></div></button>
+          <button class="metal" data-metal="alpaca" aria-pressed="false"><img src="img/metal-alpaca.webp" alt="Anillo de alpaca con la palabra ALPACA grabada" width="820" height="1000"><div class="pie"><span>Alpaca</span><em>elegida</em></div></button>
+          <button class="metal" data-metal="bronce" aria-pressed="false"><img src="img/metal-bronce.webp" alt="Anillo de bronce con la palabra BRONCE grabada" width="820" height="1000"><div class="pie"><span>Bronce</span><em>elegido</em></div></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="serie" id="serie">
+    <div class="wrap">
+      <div class="cabeza">
+        <h2>Serie 001</h2>
+        <p>Nueve piezas. Cada una, en tres metales.<small id="verMetal">Estás viendo todo en plata 925.</small></p>
+      </div>
+      <div class="grilla" id="grilla"></div>
+    </div>
+  </section>
+
+  <section class="crudo" aria-labelledby="detras">
+    <div class="wrap">
+      <div class="lata" role="img" aria-label="Un anillo dentro de una lata de conserva abierta"></div>
+      <div class="txt">
+        <h2 id="detras">Cada pieza toma forma a mano.</h2>
+        <p>Lo que permanece encuentra otra forma.</p>
+        <p class="f">Por eso ninguna sale igual a otra. Cada pieza puede presentar pequeñas variaciones propias del proceso artesanal, y esas variaciones son parte de la pieza.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="como" id="como">
+    <div class="wrap">
+      <div class="cabeza">
+        <h2>Cómo se encarga</h2>
+        <p>No hay stock esperando en un cajón. Tu pieza empieza cuando confirmás el pedido.</p>
+      </div>
+      <ol class="pasos">
+        <li><h3>Elegís pieza, metal y talle</h3><p>Desde acá o desde la ficha de cada pieza. En el anillo Antítesis también elegís con o sin brillo.</p></li>
+        <li><h3>Se hace a mano</h3><p>La producción lleva de 15 a 20 días hábiles, y arranca cuando el pedido queda confirmado.</p></li>
+        <li><h3>Te llega o la retirás</h3><p>Envío por mensajería a coordinar, con costo según la zona. También podés retirarla sin cargo.</p></li>
+      </ol>
+      <div class="pago">
+        <div><b>5% menos</b><span>pagando con transferencia</span></div>
+        <div><b>2 cuotas sin interés</b><span>con tarjeta</span></div>
+        <div><b>Seña del 25%</b><span>si pagás en efectivo; el resto, al recibirla</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="preguntas" id="preguntas">
+    <div class="wrap">
+      <div>
+        <h2>Antes de encargar</h2>
+        <p>Lo que conviene saber, dicho corto.</p>
+      </div>
+      <div>
+        <details><summary>¿Puedo cambiar la pieza?</summary><p>Como cada pieza se hace a pedido, no hay cambios voluntarios de modelo o material. Las devoluciones se rigen por la ley de defensa del consumidor.</p></details>
+        <details><summary>¿Qué pasa si el talle no me queda?</summary><p>Podés pedir un ajuste de talle dentro de los 15 días de recibirla. Se evalúa cada caso, y si el ajuste es voluntario, los traslados quedan a tu cargo.</p></details>
+        <details><summary>¿Tiene garantía?</summary><p>Sí, 6 meses.</p></details>
+        <details><summary>¿Cuánto tarda?</summary><p>De 15 a 20 días hábiles de producción, sin contar el envío. El plazo empieza cuando se confirma el pedido.</p></details>
+        <details><summary>¿Qué diferencia hay entre los metales?</summary><p>La plata 925 es plata de ley. La alpaca es una aleación de tono plateado, más accesible. El bronce tiene el tono dorado. Las tres versiones salen del mismo modelo, hecho a mano.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie-pag">
+  <div class="wrap">
+    <div class="grande"><img src="img/logo.png" alt="Antítesis"><p>Joyas que se salen de lo habitual.</p></div>
+    <div class="pie-cols">
+      <div><h4>Tienda</h4><a href="#serie">Serie 001</a><a href="#como">Cómo se encarga</a><a href="#preguntas">Preguntas</a></div>
+      <div><h4>Escribinos</h4><a href="#" data-ejemplo>Instagram <span class="ej">EJEMPLO</span></a><a href="#" data-ejemplo>WhatsApp <span class="ej">EJEMPLO</span></a></div>
+      <div><h4>Metales</h4><a href="#" data-ir="plata">Plata 925</a><a href="#" data-ir="alpaca">Alpaca</a><a href="#" data-ir="bronce">Bronce</a></div>
+      <div><h4>Legales</h4><a href="#" data-ejemplo>Botón de arrepentimiento</a><a href="#" data-ejemplo>Defensa de las y los consumidores</a></div>
+    </div>
+    <div class="credito"><span>© 2026 Antitesis Concept</span><span>Boceto por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a></span></div>
+  </div>
+</footer>
+
+<div class="velo" id="velo"></div>
+
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pNombre" hidden>
+  <button class="cerrar" id="cerrarPanel" aria-label="Cerrar">×</button>
+  <div class="galeria">
+    <div class="principal"><img id="pFoto" src="" alt=""></div>
+    <div class="miniaturas" id="pMinis"></div>
+  </div>
+  <div class="datos">
+    <div><p class="tipo" id="pTipo"></p><h2 id="pNombre"></h2></div>
+    <p class="linea" id="pLinea"></p>
+    <p class="texto" id="pTexto"></p>
+    <div class="campo"><h3>Metal</h3><div class="opciones" id="pMetales"></div></div>
+    <div class="campo" id="pBrilloCampo"><h3>Terminación</h3><div class="opciones dos" id="pBrillo"></div></div>
+    <div class="campo" id="pTalleCampo"><h3>Talle <span class="ej">EJEMPLO</span></h3><div class="talles" id="pTalles"></div><p class="talle-ayuda">Si no sabés tu talle, medí un anillo que ya uses. Tenés 15 días para pedir un ajuste.</p></div>
+    <div class="total"><span class="p" id="pPrecio"></span><small id="pPago"></small></div>
+    <button class="cta" id="pSumar">Sumar a la bolsa</button>
+    <p class="plazo">Se hace a pedido: 15 a 20 días hábiles más el envío.</p>
+  </div>
+</aside>
+
+<aside class="bolsa" id="bolsa" role="dialog" aria-modal="true" aria-labelledby="bTit" hidden>
+  <header><h2 id="bTit">Tu bolsa</h2><button id="cerrarBolsa" aria-label="Cerrar la bolsa">×</button></header>
+  <div class="items" id="items"></div>
+  <footer id="bPie">
+    <div class="fila t"><span>Total</span><span id="bTotal"></span></div>
+    <div class="fila"><span>Con transferencia</span><span id="bTransf"></span></div>
+    <button class="cta" id="bFin">Finalizar compra</button>
+    <p>El envío se coordina después. En este boceto la compra no se procesa.</p>
+  </footer>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const METALES = { plata: 'Plata 925', alpaca: 'Alpaca', bronce: 'Bronce' };
+// Datos reales de antitesisconcept.com (relevados el 30/11/2026)
+const PIEZAS = [
+  { id:'fulgor', tipo:'Anillo', nombre:'Fulgor', tam:'g', linea:'Un instante de luz hecho para quedarse.',
+    texto:'Fulgor captura la intensidad de un destello y la transforma en una pieza que permanece. Una forma que juega con la luz, los reflejos y el movimiento.',
+    precios:{plata:224000, alpaca:76000, bronce:72000}, fotos:{plata:['fulgor-plata-2','fulgor-plata-1'], alpaca:['fulgor-alpaca-2','fulgor-alpaca-1'], bronce:['fulgor-bronce-2','fulgor-bronce-1']}, talle:true },
+  { id:'limbo', tipo:'Anillo', nombre:'Limbo', tam:'m', linea:'Entre el sueño y la vigilia.',
+    texto:'Un rostro suspendido en un instante de absoluta quietud. Limbo convierte una expresión de calma en una forma escultórica, en ese momento indefinido entre estar despierto y soñar.',
+    precios:{plata:164000, alpaca:65000, bronce:65000}, fotos:{plata:['limbo-plata-2','limbo-plata-3'], alpaca:['limbo-alpaca-2','limbo-alpaca-3'], bronce:['limbo-bronce-2','limbo-bronce-3']}, talle:true },
+  { id:'dije', tipo:'Dije', nombre:'Antítesis', tam:'', linea:'La marca, llevada a su forma más esencial.',
+    texto:'Una expresión de la identidad de Antítesis. Un pequeño objeto que concentra el carácter de la marca.',
+    precios:{plata:78000, alpaca:50000, bronce:49000}, fotos:{plata:['dije-plata-1'], alpaca:['dije-alpaca-1'], bronce:['dije-bronce-1']} },
+  { id:'fobia', tipo:'Anillo', nombre:'Fobia', tam:'', linea:'Lo que incomoda también atrae.',
+    texto:'Una superficie atravesada por múltiples cavidades que generan un juego de texturas, profundidad y vacío. Una pieza que encuentra belleza en aquello que puede resultar inquietante.',
+    precios:{plata:181000, alpaca:68000, bronce:65000}, fotos:{plata:['fobia-plata-1'], alpaca:['fobia-alpaca-1'], bronce:['fobia-bronce-1']}, talle:true },
+  { id:'nova', tipo:'Dije', nombre:'Nova', tam:'', linea:'La luz empieza antes de verse.',
+    texto:'Nova representa ese instante previo a que algo se manifieste. Una pieza que nace de la idea de transformación, energía y nuevos comienzos.',
+    precios:{plata:63000, alpaca:48000, bronce:48000}, fotos:{plata:['nova-plata-1'], alpaca:['nova-alpaca-1'], bronce:['nova-bronce-1']} },
+  { id:'collar', tipo:'Collar', nombre:'Antítesis', tam:'w', linea:'Lo que permanece encuentra otra forma.',
+    texto:'Una composición de formas que se encuentran y se repiten, construyendo una pieza donde cada elemento forma parte de un mismo lenguaje.',
+    precios:{plata:292000, alpaca:179000, bronce:179000}, fotos:{plata:['collar-plata-1','collar-plata-2'], alpaca:['collar-alpaca-1','collar-alpaca-2'], bronce:['collar-bronce-2','collar-bronce-1']} },
+  { id:'anillo', tipo:'Anillo', nombre:'Antítesis', tam:'w', linea:'Formas que conviven y se transforman.',
+    texto:'Una pieza que representa la esencia de Antítesis: distintas versiones de una misma identidad. Disponible con brillo o sin brillo.',
+    precios:{plata:95000, alpaca:53000, bronce:53000}, fotos:{plata:['antitesis-plata-1'], alpaca:['antitesis-alpaca-1'], bronce:['antitesis-bronce-1']}, talle:true, brillo:true },
+  { id:'red', tipo:'Anillo', nombre:'Red', tam:'m', linea:'Orden y caos dentro de una misma trama.',
+    texto:'Una estructura de líneas irregulares que se entrelazan, inspirada en las formas orgánicas de una telaraña.',
+    precios:{plata:78000, alpaca:50000, bronce:49000}, fotos:{plata:['red-plata-1'], alpaca:['red-alpaca-1'], bronce:['red-bronce-1']}, talle:true },
+  { id:'septum', tipo:'Anillo', nombre:'Septum', tam:'g', linea:'Pertenecer donde no se espera.',
+    texto:'Una pieza que toma una forma conocida y la traslada a un lugar inesperado. Un juego entre lo familiar y lo extraño, pensado para desafiar lo convencional.',
+    precios:{plata:121000, alpaca:58000, bronce:56000}, fotos:{plata:['septum-plata-1'], alpaca:['septum-alpaca-1'], bronce:['septum-bronce-1']}, talle:true },
+];
+const TALLES = [12,13,14,15,16,17,18,19,20,21,22]; // EJEMPLO: su web no publica la tabla
+const $ = s => document.querySelector(s);
+const pesos = n => '$' + n.toLocaleString('es-AR');
+const foto = n => `img/${n}.webp`;
+let metal = 'plata';
+let bolsa = [];
+let actual = null, sel = {};
+
+// grilla
+const grilla = $('#grilla');
+grilla.innerHTML = PIEZAS.map(p => `
+  <button class="pieza ${p.tam}" data-id="${p.id}" aria-label="Ver ${p.tipo.toLowerCase()} ${p.nombre}">
+    <div class="foto"><img src="${foto(p.fotos.plata[0])}" alt="${p.tipo} ${p.nombre} en plata 925" loading="lazy" width="1024" height="1024"></div>
+    <div class="info">
+      <span class="tipo">${p.tipo}</span>
+      <h3>${p.nombre}</h3>
+      <span class="precio" data-precio>${pesos(p.precios.plata)}</span>
+      <p class="linea">${p.linea}</p>
+      <span class="ver">Ver la pieza</span>
+    </div>
+  </button>`).join('');
+
+function ponerMetal(m, desde){
+  if (m === metal) return;
+  metal = m;
+  document.querySelectorAll('[data-metal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.metal === m));
+  $('#verMetal').textContent = `Estás viendo todo en ${METALES[m].toLowerCase().replace('plata 925','plata 925')}.`;
+  PIEZAS.forEach(p => {
+    const el = grilla.querySelector(`[data-id="${p.id}"]`);
+    const img = el.querySelector('img');
+    const nuevo = new Image();
+    nuevo.src = foto(p.fotos[m][0]);
+    const cambiar = () => { img.src = nuevo.src; img.alt = `${p.tipo} ${p.nombre} en ${METALES[m].toLowerCase()}`; img.classList.remove('fuera'); };
+    img.classList.add('fuera');
+    nuevo.decode().then(() => setTimeout(cambiar, 180)).catch(cambiar);
+    el.querySelector('[data-precio]').textContent = pesos(p.precios[m]);
+  });
+  if (desde === 'hero') toast(`Toda la serie en ${METALES[m].toLowerCase()}`);
+}
+document.querySelectorAll('.metal').forEach(b => b.addEventListener('click', () => ponerMetal(b.dataset.metal, 'hero')));
+document.querySelectorAll('.metal-mini button').forEach(b => b.addEventListener('click', () => ponerMetal(b.dataset.metal)));
+document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ponerMetal(a.dataset.ir); $('#serie').scrollIntoView(); }));
+document.querySelectorAll('[data-ejemplo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast('Ejemplo: en la web real va el enlace verdadero'); }));
+
+// panel
+const panel = $('#panel'), velo = $('#velo'), bolsaEl = $('#bolsa');
+let ultimoFoco = null;
+function abrir(el){ ultimoFoco = document.activeElement; el.hidden = false; requestAnimationFrame(() => { el.classList.add('on'); velo.classList.add('on'); }); document.body.style.overflow = 'hidden'; setTimeout(() => el.querySelector('button').focus(), 50); }
+function cerrar(el){ el.classList.remove('on'); velo.classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => { el.hidden = true; }, 450); ultimoFoco && ultimoFoco.focus(); }
+
+function abrirPieza(id){
+  actual = PIEZAS.find(p => p.id === id);
+  sel = { metal, talle: null, brillo: 'Con brillo', foto: 0 };
+  $('#pTipo').textContent = actual.tipo;
+  $('#pNombre').textContent = actual.nombre;
+  $('#pLinea').textContent = actual.linea;
+  $('#pTexto').textContent = actual.texto;
+  $('#pTalleCampo').hidden = !actual.talle;
+  $('#pBrilloCampo').hidden = !actual.brillo;
+  pintarPanel();
+  panel.querySelector('.datos').scrollTop = 0; panel.scrollTop = 0;
+  abrir(panel);
+}
+function pintarPanel(){
+  const p = actual, fotos = p.fotos[sel.metal];
+  if (sel.foto >= fotos.length) sel.foto = 0;
+  $('#pFoto').src = foto(fotos[sel.foto]);
+  $('#pFoto').alt = `${p.tipo} ${p.nombre} en ${METALES[sel.metal].toLowerCase()}`;
+  $('#pMinis').innerHTML = fotos.length > 1 ? fotos.map((f,i) => `<button aria-label="Foto ${i+1}" aria-pressed="${i===sel.foto}" data-f="${i}"><img src="${foto(f)}" alt=""></button>`).join('') : '';
+  $('#pMetales').innerHTML = Object.keys(METALES).map(m => `<button class="op" data-m="${m}" aria-pressed="${m===sel.metal}"><span><i style="background:var(--${m})"></i>${METALES[m]}</span><small>${pesos(p.precios[m])}</small></button>`).join('');
+  $('#pBrillo').innerHTML = ['Con brillo','Sin brillo'].map(b => `<button class="op" data-b="${b}" aria-pressed="${b===sel.brillo}"><span>${b}</span></button>`).join('');
+  $('#pTalles').innerHTML = TALLES.map(t => `<button data-t="${t}" aria-pressed="${t===sel.talle}">${t}</button>`).join('');
+  const precio = p.precios[sel.metal];
+  $('#pPrecio').textContent = pesos(precio);
+  $('#pPago').textContent = `${pesos(Math.round(precio*.95))} con transferencia, o 2 cuotas sin interés de ${pesos(Math.round(precio/2))}.`;
+  const falta = p.talle && !sel.talle;
+  const b = $('#pSumar'); b.classList.remove('ok');
+  b.textContent = falta ? 'Elegí tu talle para sumarlo' : 'Sumar a la bolsa';
+  b.dataset.falta = falta ? '1' : '';
+}
+$('#pMinis').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b){ sel.foto = +b.dataset.f; pintarPanel(); } });
+$('#pMetales').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b){ sel.metal = b.dataset.m; pintarPanel(); } });
+$('#pBrillo').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b){ sel.brillo = b.dataset.b; pintarPanel(); } });
+$('#pTalles').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b){ sel.talle = +b.dataset.t; pintarPanel(); } });
+$('#pSumar').addEventListener('click', () => {
+  const b = $('#pSumar');
+  if (b.dataset.falta){ $('#pTalleCampo').scrollIntoView({block:'center'}); $('#pTalles button').focus(); return; }
+  bolsa.push({ id: actual.id, metal: sel.metal, talle: actual.talle ? sel.talle : null, brillo: actual.brillo ? sel.brillo : null });
+  pintarBolsa();
+  b.classList.add('ok'); b.textContent = 'Sumado a la bolsa';
+  setTimeout(() => { cerrar(panel); toast(`${actual.tipo} ${actual.nombre} sumado a la bolsa`); }, 700);
+});
+grilla.addEventListener('click', e => { const b = e.target.closest('.pieza'); if (b) abrirPieza(b.dataset.id); });
+$('#cerrarPanel').addEventListener('click', () => cerrar(panel));
+
+// bolsa
+function pintarBolsa(){
+  const c = $('#cuenta'); c.textContent = bolsa.length; c.classList.toggle('lleno', bolsa.length > 0);
+  const items = $('#items');
+  if (!bolsa.length){
+    items.innerHTML = `<div class="vacia"><p>Tu bolsa está vacía.</p><button id="irSerie">Ver la serie</button></div>`;
+    $('#bPie').hidden = true;
+    $('#irSerie').addEventListener('click', () => { cerrar(bolsaEl); $('#serie').scrollIntoView(); });
+    return;
+  }
+  $('#bPie').hidden = false;
+  let total = 0;
+  items.innerHTML = bolsa.map((it,i) => {
+    const p = PIEZAS.find(x => x.id === it.id), pr = p.precios[it.metal]; total += pr;
+    const det = [METALES[it.metal], it.talle && `talle ${it.talle}`, it.brillo && it.brillo.toLowerCase()].filter(Boolean).join(', ');
+    return `<div class="item"><img src="${foto(p.fotos[it.metal][0])}" alt=""><div><b>${p.tipo} ${p.nombre}</b><small>${det}</small><button class="q" data-q="${i}">Quitar</button></div><span class="pr">${pesos(pr)}</span></div>`;
+  }).join('');
+  $('#bTotal').textContent = pesos(total);
+  $('#bTransf').textContent = pesos(Math.round(total*.95));
+}
+$('#items').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b){ bolsa.splice(+b.dataset.q,1); pintarBolsa(); } });
+$('#abrirBolsa').addEventListener('click', () => abrir(bolsaEl));
+$('#cerrarBolsa').addEventListener('click', () => cerrar(bolsaEl));
+$('#bFin').addEventListener('click', () => toast('En la web real, acá sigue el pago de Tiendanube'));
+velo.addEventListener('click', () => { [panel, bolsaEl].forEach(x => x.classList.contains('on') && cerrar(x)); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') [panel, bolsaEl].forEach(x => x.classList.contains('on') && cerrar(x)); });
+pintarBolsa();
+
+let tt;
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2400); }
+</script>
+</body>
+</html>
