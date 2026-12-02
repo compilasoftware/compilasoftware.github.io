@@ -536,10 +536,15 @@ function ctaPedido(){
   cta.onclick=()=>{st.paso="pedido";app();};
 }
 
+let vistaAnt=null;
 function app(){
+  const body=$("#a-body"), cta=$("#a-cta");
+  // Mantener la posición: solo se vuelve arriba al cambiar de pantalla.
+  const vista=st.paso+"|"+st.cat+"|"+(st.paso==="det"?st.det:"");
+  const y=body.scrollTop, xc=$("#cats").scrollLeft, xr=$("#rfil").scrollLeft;
+  if(vistaAnt&&vistaAnt.startsWith("cat|")&&st.paso!=="cat") st.listaY={v:vistaAnt,y};
   $("#a-filtros").hidden=st.paso!=="cat";
   $("#a-foot").hidden=st.paso==="listo";
-  const body=$("#a-body"), cta=$("#a-cta");
   if(st.paso==="cat"){
     $("#a-tit").textContent=st.cat==="Todo"?"Catálogo":st.cat==="Macetas"?"Macetas rotomoldeadas":st.cat;
     $("#cats").innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${st.cat===c}">${c}</button>`).join("");
@@ -603,7 +608,9 @@ function app(){
       <button class="back" type="button" id="otra" style="margin-top:16px">Hacer otro pedido</button></div>`;
     $("#otra").onclick=()=>{st=nuevoSt();app();};
   }
-  body.scrollTop=0;
+  $("#cats").scrollLeft=xc; $("#rfil").scrollLeft=xr;
+  body.scrollTop=vista===vistaAnt?y:(st.listaY&&st.listaY.v===vista?st.listaY.y:0);
+  vistaAnt=vista;
 }
 function tarjeta(p){
   const precios=p.v.map(x=>x[1]), min=Math.min(...precios);
@@ -743,6 +750,12 @@ $("[data-ir-panel]").onclick=()=>vista("panel");
 $$(".side button").forEach(b=>b.onclick=()=>{$$(".side button").forEach(x=>x.setAttribute("aria-current",x===b));["pedidos","stock","reparto"].forEach(p=>$("#p-"+p).hidden=p!==b.dataset.p);});
 
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3200);}
+// Las barras horizontales también se mueven con la ruedita del mouse.
+["#cats","#rfil",".side"].forEach(s=>{const el=$(s);el.addEventListener("wheel",e=>{
+  if(el.scrollWidth<=el.clientWidth+1||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const antes=el.scrollLeft; el.scrollLeft+=e.deltaY;
+  if(el.scrollLeft!==antes)e.preventDefault();
+},{passive:false});});
 app();rosas();fotos();panel();
 </script>
 </body>
