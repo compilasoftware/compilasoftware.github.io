@@ -318,8 +318,8 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
         <h1>Foto y precio, <span>sin mandarlos uno por uno</span></h1>
         <p class="lead">El cliente entra desde Instagram o Google, ve las plantas con foto, medida y precio, y les manda el pedido armado por WhatsApp.</p>
         <ul>
-          <li>Olivos, Pandurata y macetas rotomoldeadas con sus medidas y precios.</li>
-          <li>Los 43 rosales del catálogo, por color y con los perfumados marcados.</li>
+          <li>Olivos, Strelitzia, Phoenix, Phormio, Pandurata, 23 salvias y las macetas rotomoldeadas, con sus medidas y precios.</li>
+          <li>Los 56 rosales del catálogo, trepadores incluidos, por color y con los perfumados marcados.</li>
           <li>El pedido llega con todo: qué lleva, cuánto sale y si lo retira o necesita envío.</li>
         </ul>
       </div>
@@ -356,24 +356,25 @@ Lo retiro el sábado.</div>
   <section class="s">
     <div class="wrap">
       <div class="s-head">
-        <h2>Los 43 rosales, para elegir por color</h2>
+        <h2>Los 56 rosales, para elegir por color</h2>
         <p>Es su catálogo de rosales, con las mismas fotos. El cliente filtra por color, por tipo o solo los perfumados, y suma al pedido el que le gusta.</p>
       </div>
       <div class="filt" id="f-col" aria-label="Filtrar por color"></div>
       <div class="filt" id="f-tipo" aria-label="Filtrar por tipo"></div>
       <p class="cuenta" id="f-cuenta"></p>
       <div class="rosas" id="rosas"></div>
-      <p class="cuenta" style="margin-top:18px">El catálogo de rosales no trae precios, así que acá dicen "precio a confirmar". En el sistema se cargan una vez y quedan a la vista. El color de cada rosal sale de su foto. <span class="ej">STOCK DE EJEMPLO</span></p>
+      <p class="cuenta" style="margin-top:18px">Los catálogos de rosales no traen precios, así que acá dicen "precio a confirmar". En el sistema se cargan una vez y quedan a la vista. El color de cada rosal sale de su foto. <span class="ej">STOCK DE EJEMPLO</span></p>
     </div>
   </section>
 
   <section class="s compara" style="background:var(--paper)">
     <div class="wrap">
       <div class="s-head">
-        <h2>Olivos y Pandurata, con su foto y su precio</h2>
-        <p>Las fotos y los precios de sus catálogos. Tocá uno y se abre en el celular de arriba.</p>
+        <h2>Cada planta con su foto, su tamaño y su precio</h2>
+        <p>Olivos, Strelitzia, Phoenix, Phormio y Pandurata, con las fotos y los precios de sus catálogos. Tocá uno y se abre en el celular de arriba.</p>
       </div>
-      <div class="fotos" id="fotos"></div>
+      <div class="filt" id="f-plantas" aria-label="Elegir planta"></div>
+      <div class="fotos" id="fotos" style="margin-top:8px"></div>
     </div>
   </section>
 
@@ -388,7 +389,7 @@ Lo retiro el sábado.</div>
           <li>El que viene al vivero no sabe antes qué hay ni cuánto sale.</li></ul></div>
         <div><h3>Con el catálogo online</h3><ul>
           <li>Foto, medida y precio a la vista, a cualquier hora.</li>
-          <li>Todo en un solo link: rosales, olivos, Pandurata, macetas y lo que sumen.</li>
+          <li>Todo en un solo link: rosales, salvias, plantas, macetas y lo que sumen.</li>
           <li>El pedido llega armado al WhatsApp del vivero.</li>
           <li>El que viene a comprar llega sabiendo qué quiere. Cambian un precio y se actualiza para todos.</li></ul></div>
       </div>
@@ -455,9 +456,9 @@ Lo retiro el sábado.</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Productos, medidas, precios y fotos: catálogos de Vivero Raíces (Olivos, Pandurata, Macetas Rotomoldeadas, Rosales 2026).
+// Productos, medidas, precios y fotos: catálogos de Vivero Raíces (Olivos, Pandurata, Strelitzia Nicolai, Phoenix Robellini, Phormios, Salvias, Macetas Rotomoldeadas, Rosales 2026, Rosales Trepadores).
 // Stock: ejemplo. Color de cada rosal: tomado de su foto.
-const TIPOS={ht:["Híbrida de té","Pimpollos largos. Sus flores son las preferidas para cortar."],fl:["Floribunda","Flores en racimos o ramilletes."],in:["Inglesa","Flores dobles con perfume excepcional."]};
+const TIPOS={ht:["Híbrida de té","Pimpollos largos. Sus flores son las preferidas para cortar."],fl:["Floribunda","Flores en racimos o ramilletes."],in:["Inglesa","Flores dobles con perfume excepcional."],tr:["Trepadora","Rosal trepador."]};
 const COL={Rojo:"#b3203a",Rosa:"#eda3bb",Fucsia:"#c2357a",Naranja:"#ef8a4c",Amarillo:"#efc845",Blanco:"#f6f1e4",Lila:"#b9a2d6",Bicolor:"linear-gradient(135deg,#e05a7e 50%,#f6df98 50%)"};
 // [nombre, tipo, color, perfumada, stock]
 const ROSAS=[
@@ -474,11 +475,26 @@ const ROSAS=[
  ["The Pilgrim","in","Amarillo",1,4],["Darcey Bussell","in","Fucsia",1,3],["Winchester Cathedral","in","Blanco",1,2],["Scepter D Isle","in","Rosa",1,4],
  ["Lichfield Angel","in","Blanco",1,3],["Mary Rose","in","Rosa",1,0],["Paul Neyron","in","Fucsia",1,5]
 ];
+const TREP=[
+ ["Pierre de Ronsard","tr","Rosa",0,5],["Iceberg","tr","Blanco",0,4],["Isaac Pereire","tr","Fucsia",1,3],["Michka","tr","Amarillo",1,4],
+ ["Grisbi","tr","Amarillo",0,3],["Paul Scarlet","tr","Rojo",0,6],["Orange Triuph","tr","Naranja",0,4],["Gran Hotel","tr","Rojo",0,5],
+ ["Crimsom Glory","tr","Rojo",1,2],["Westerland","tr","Naranja",1,4],["Black Baccará","tr","Rojo",1,3],["Excelsa","tr","Fucsia",0,5],["Sombreuil","tr","Blanco",1,0]
+];
+// [nombre, precio, stock]
+const SALVIAS=[
+ ["Guaranítica",4500,20],["Indigo",4500,15],["Involucrata",4500,12],["Waverly",4900,10],["Greggi crema",4500,14],["Greggi rosa",4500,18],
+ ["Greggi roja",4500,22],["Greggi Fucsia",4500,16],["Greggi violeta",4500,12],["Greggi Salmón",4500,10],["Greggi Blanca",4500,9],["Nachtvlinder",4500,8],
+ ["Leucantha Blanca",4800,7],["Nelson",4500,6],["Nemorosa rosa",4500,12],["Nemorosa Blanca",4500,10],["African Sky",4800,0],["Wendy Wish",4800,6],
+ ["Nemorosa Violeta",4500,14],["Farinácea",4800,11],["Leucantha violeta",4500,9],["Love and Wishes",4800,5],["Canariensis",4800,4]
+];
 const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 // variante: [medida, precio, foto, stock]
 const P=[
- {id:"olivo",cat:"Olivos",n:"Olivo",d:"De 4 litros a un ejemplar de 240 kilos.",img:"olivo-20lt",v:[["4 litros",36000,"olivo-4lt",6],["10 litros",78000,"olivo-10lt",4],["20 litros",160000,"olivo-20lt",3],["30 litros",322000,"olivo-30lt",2],["Ejemplar de 240 kilos",1750000,"olivo-240kg",1]]},
- {id:"pandurata",cat:"Pandurata",n:"Ficus Pandurata",d:"Tres tamaños, de unos 70 cm a 1 metro de altura.",img:"pandurata-3lt",v:[["3 litros · altura aprox. 70 cm",50000,"pandurata-3lt",5],["Altura aprox. 80 cm",68000,"pandurata-80cm",3],["Triple · altura aprox. 1 metro",253000,"pandurata-triple",1]]},
+ {id:"olivo",cat:"Plantas",n:"Olivo",d:"De 4 litros a un ejemplar de 240 kilos.",img:"olivo-20lt",v:[["4 litros",36000,"olivo-4lt",6],["10 litros",78000,"olivo-10lt",4],["20 litros",160000,"olivo-20lt",3],["30 litros",322000,"olivo-30lt",2],["Ejemplar de 240 kilos",1750000,"olivo-240kg",1]]},
+ {id:"strelitzia",cat:"Plantas",n:"Strelitzia Nicolai",d:"Cinco ejemplares, cada uno con su foto.",img:"strelitzia-4",v:[["Altura 1,10 a 1,20 m",58000,"strelitzia-1",5],["Altura 1,70 a 1,80 m",65000,"strelitzia-2",4],["Ejemplar A",100000,"strelitzia-3",2],["Ejemplar B",120000,"strelitzia-4",2],["Ejemplar C",150000,"strelitzia-5",1]]},
+ {id:"phoenix",cat:"Plantas",n:"Phoenix Robellini",d:"De 5 a 40 litros.",img:"phoenix-15lt",v:[["5 litros",36500,"phoenix-5lt",6],["10 litros",64500,"phoenix-10lt",4],["15 litros",89000,"phoenix-15lt",3],["40 litros",173000,"phoenix-40lt",1]]},
+ {id:"phormio",cat:"Plantas",n:"Phormio",d:"Enano, rubra común, rubra verde y disciplinado.",img:"phormio-enano-7lt",v:[["Enano 3 litros · aprox. 55 cm",13800,"phormio-enano-3lt",12],["Enano 7 litros · aprox. 80 cm",32000,"phormio-enano-7lt",8],["Rubra común 4 litros · aprox. 120 cm",18800,"phormio-rubra-4lt",10],["Rubra común 20 litros · aprox. 160 cm",48000,"phormio-rubra-20lt",4],["Rubra verde 20 litros",48000,"phormio-rubra-verde-20lt",3],["Disciplinado 20 litros",48000,"phormio-disciplinado-20lt",2]]},
+ {id:"pandurata",cat:"Plantas",n:"Ficus Pandurata",d:"Tres tamaños, de unos 70 cm a 1 metro de altura.",img:"pandurata-3lt",v:[["3 litros · altura aprox. 70 cm",50000,"pandurata-3lt",5],["Altura aprox. 80 cm",68000,"pandurata-80cm",3],["Triple · altura aprox. 1 metro",253000,"pandurata-triple",1]]},
  {id:"m-misionera",cat:"Macetas",n:"Maceta Misionera",med:"Alto · boca · base",img:"maceta-misionera",v:[["27 × 24 × 20",40000,0,5],["40 × 28 × 20",73500,0,4],["50 × 37 × 27",117500,0,3],["60 × 40 × 46",163000,0,2],["90 × 43 × 35",220000,0,1]]},
  {id:"m-jardinera",cat:"Macetas",n:"Jardinera",med:"Alto · ancho · alto",img:"maceta-jardinera",v:[["40 × 20 × 20",53000,0,4],["60 × 20 × 20",79400,0,4],["80 × 20 × 20",96600,0,3],["80 × 30 × 30",204000,0,2],["1 × 30 × 30",225500,0,1]]},
  {id:"m-grecia-nordica",cat:"Macetas",n:"Maceta Grecia Nórdica",med:"Alto · boca",img:"maceta-grecia-nordica",v:[["40 × 30",65600,0,5]]},
@@ -487,9 +503,12 @@ const P=[
  {id:"m-tartagal",cat:"Macetas",n:"Maceta Tartagal",med:"Alto · boca · base",img:"maceta-tartagal",v:[["70 × 34 × 18",124200,0,3],["55 × 50 × 35",172500,0,2],["83 × 62 × 34",235800,0,0]]},
  {id:"m-grecia",cat:"Macetas",n:"Maceta Grecia",med:"Alto · boca · base",img:"maceta-grecia",v:[["22 × 32 × 12",46000,0,6],["33 × 44 × 18",102500,0,4],["38 × 56 × 24",147200,0,2]]},
  {id:"m-maldiva",cat:"Macetas",n:"Maceta Maldiva",med:"Alto · boca · base",img:"maceta-maldiva",v:[["25 × 23 × 20",32000,0,8],["45 × 36 × 32",93200,0,4],["60 × 40 × 35",148500,0,3],["75 × 45 × 39",196700,0,1]]},
- ...ROSAS.map(([n,t,c,pf,s])=>({id:"r-"+slug(n),cat:"Rosales",n:"Rosal "+n,corto:n,tipo:t,col:c,pf:!!pf,img:"rosa-"+slug(n),v:[["Rosal",null,0,s]]}))
+ ...ROSAS.map(([n,t,c,pf,s])=>({id:"r-"+slug(n),cat:"Rosales",n:"Rosal "+n,corto:n,tipo:t,col:c,pf:!!pf,img:"rosa-"+slug(n),v:[["Rosal",null,0,s]]})),
+ ...TREP.map(([n,t,c,pf,s])=>({id:"rt-"+slug(n),cat:"Rosales",n:"Rosal trepador "+n,corto:n,tipo:t,col:c,pf:!!pf,img:"trepadora-"+slug(n),v:[["Rosal",null,0,s]]})),
+ ...SALVIAS.map(([n,p,s])=>({id:"s-"+slug(n),cat:"Salvias",n:"Salvia "+n,corto:n,med0:"Precio",img:"salvia-"+slug(n),v:[["Por unidad",p,0,s]]}))
 ];
-const CATS=["Todo","Rosales","Olivos","Pandurata","Macetas"];
+const CATS=["Todo","Rosales","Salvias","Plantas","Macetas"];
+const N_ROS=ROSAS.length+TREP.length;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const plata=n=>"$ "+n.toLocaleString("es-AR");
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -506,7 +525,7 @@ const linea=i=>{const p=prod(i.id);return p.v[i.vi][1]==null?null:p.v[i.vi][1]*i
 const carTot=()=>st.cart.reduce((s,i)=>s+(linea(i)||0),0);
 const carCant=()=>st.cart.reduce((s,i)=>s+i.q,0);
 const hayConf=()=>st.cart.some(i=>linea(i)==null);
-const nomLinea=i=>{const p=prod(i.id);return p.cat==="Rosales"?p.n:`${p.n} ${p.v[i.vi][0]}`;};
+const nomLinea=i=>{const p=prod(i.id);return p.cat==="Rosales"||p.cat==="Salvias"?p.n:`${p.n} ${p.v[i.vi][0]}`;};
 
 function ctaPedido(){
   const cta=$("#a-cta");
@@ -522,7 +541,7 @@ function app(){
   $("#a-foot").hidden=st.paso==="listo";
   const body=$("#a-body"), cta=$("#a-cta");
   if(st.paso==="cat"){
-    $("#a-tit").textContent=st.cat==="Todo"?"Catálogo":st.cat==="Pandurata"?"Ficus Pandurata":st.cat==="Macetas"?"Macetas rotomoldeadas":st.cat;
+    $("#a-tit").textContent=st.cat==="Todo"?"Catálogo":st.cat==="Macetas"?"Macetas rotomoldeadas":st.cat;
     $("#cats").innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${st.cat===c}">${c}</button>`).join("");
     $$("#cats button").forEach(b=>b.onclick=()=>{st.cat=b.dataset.c;app();});
     const rf=$("#rfil"); rf.hidden=st.cat!=="Rosales";
@@ -538,13 +557,13 @@ function app(){
   }
   if(st.paso==="det"){
     const p=prod(st.det), v=p.v[st.vi], ros=p.cat==="Rosales";
-    $("#a-tit").textContent=ros?"Rosales":p.cat==="Macetas"?"Macetas rotomoldeadas":p.n;
+    $("#a-tit").textContent=ros?"Rosales":p.cat==="Macetas"?"Macetas rotomoldeadas":p.cat==="Salvias"?"Salvias":p.n;
     body.innerHTML=`<button class="back" type="button" data-back>← Volver</button>
       <div class="det"><img class="det-img ${esMac(p)?"con":""}" src="${src(fotoDe(p,st.vi))}" alt="${esc(p.n)}${ros?"":" · "+esc(v[0])}">
       <h3>${esc(p.n)}</h3>
       ${ros?`<div class="pills"><span class="pill">${TIPOS[p.tipo][0]}</span><span class="pill"><i style="background:${dotBg(p.col)}"></i>${p.col}</span>${p.pf?'<span class="pill pf">Perfumada</span>':""}</div><p>${TIPOS[p.tipo][1]}</p>`:`<p>${esc(p.d||"")}</p>`}
       ${ros?`<div class="aconf"><b>Precio a confirmar</b>El vivero te lo confirma por WhatsApp cuando recibe el pedido.</div><div style="margin-top:10px">${stockTxt(v[3])} <span class="ej">STOCK DE EJEMPLO</span></div>`
-        :`<div class="med">${p.med?`Medidas · ${p.med}`:"Tamaño"}</div><div class="vars">${p.v.map((x,i)=>`<button type="button" class="var" data-vi="${i}" aria-pressed="${st.vi===i}" ${x[3]===0?"disabled":""}><b>${esc(x[0])}</b><span>${plata(x[1])}</span><small>${stockTxt(x[3])}</small></button>`).join("")}</div><div style="margin-top:8px"><span class="ej">STOCK DE EJEMPLO</span></div>`}
+        :`<div class="med">${p.med?`Medidas · ${p.med}`:p.med0||"Tamaño"}</div><div class="vars">${p.v.map((x,i)=>`<button type="button" class="var" data-vi="${i}" aria-pressed="${st.vi===i}" ${x[3]===0?"disabled":""}><b>${esc(x[0])}</b><span>${plata(x[1])}</span><small>${stockTxt(x[3])}</small></button>`).join("")}</div><div style="margin-top:8px"><span class="ej">STOCK DE EJEMPLO</span></div>`}
       ${v[3]>0?`<div class="qrow">Cantidad<span class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><span>${st.q}</span><button type="button" data-q="1" aria-label="Más">+</button></span></div>`:""}
       </div>`;
     $("[data-back]").onclick=()=>{st.paso="cat";app();};
@@ -596,10 +615,16 @@ function tileRosa(p){
 }
 function lista(){
   if(st.cat==="Todo"){
-    const ros=["rosa-gloria-dei","rosa-mary-rose","rosa-traviata-roja","rosa-iceberg"];
-    return `<button type="button" class="rosas-ent" data-ir="Rosales"><span class="mos">${ros.map(r=>`<img src="${src(r)}" alt="">`).join("")}</span><div class="t"><b>Rosales 2026</b><small>43 variedades · elegí por color ›</small></div></button>
-      <div class="glabel">Plantas</div>${P.filter(p=>p.cat==="Olivos"||p.cat==="Pandurata").map(tarjeta).join("")}
+    const ros=["rosa-gloria-dei","trepadora-pierre-de-ronsard","rosa-traviata-roja","rosa-iceberg"];
+    const sal=["salvia-greggi-rosa","salvia-leucantha-violeta","salvia-greggi-roja","salvia-african-sky"];
+    return `<button type="button" class="rosas-ent" data-ir="Rosales"><span class="mos">${ros.map(r=>`<img src="${src(r)}" alt="">`).join("")}</span><div class="t"><b>Rosales 2026</b><small>${N_ROS} variedades, con trepadores · elegí por color ›</small></div></button>
+      <button type="button" class="rosas-ent" data-ir="Salvias" style="background:#3b2a52"><span class="mos">${sal.map(r=>`<img src="${src(r)}" alt="">`).join("")}</span><div class="t"><b>Salvias</b><small>${SALVIAS.length} variedades · desde ${plata(4500)} ›</small></div></button>
+      <div class="glabel">Plantas</div>${P.filter(p=>p.cat==="Plantas").map(tarjeta).join("")}
       <div class="glabel">Macetas rotomoldeadas</div>${P.filter(esMac).map(tarjeta).join("")}`;
+  }
+  if(st.cat==="Salvias"){
+    const l=P.filter(p=>p.cat==="Salvias");
+    return `<div class="glabel">${l.length} salvias</div><div class="rgrid">${l.map(p=>{const s=p.v[0][3];return `<button type="button" class="rt ${s===0?"agot":""}" data-det="${p.id}"><img src="${src(p.img)}" alt="" loading="lazy"><b>${esc(p.corto)}</b><small>${s===0?"Sin stock":plata(p.v[0][1])}</small></button>`}).join("")}</div>`;
   }
   if(st.cat==="Rosales"){
     const l=P.filter(p=>p.cat==="Rosales"&&(!st.color||p.col===st.color)&&(!st.perf||p.pf));
@@ -617,7 +642,7 @@ function sumar(id,vi,q){
   const p=prod(id), k=id+"|"+vi, it=st.cart.find(i=>i.k===k), s=p.v[vi][3];
   if((it?it.q:0)+q>s) return toast("No hay más stock de esa medida.");
   if(it) it.q+=q; else st.cart.push({k,id,vi,q});
-  toast(`Sumaste ${q>1?q+" × ":""}${p.cat==="Rosales"?p.n:p.n+" "+p.v[vi][0]} al pedido.`);
+  toast(`Sumaste ${q>1?q+" × ":""}${nomLinea({id,vi})} al pedido.`);
   st.paso="cat"; app();
 }
 function mensaje(){
@@ -651,9 +676,12 @@ function rosas(){
   $$("#rosas [data-r]").forEach(b=>b.onclick=()=>{st.cat="Rosales";abrir(b.dataset.r);verCel();});
 }
 function verCel(){document.querySelector(".phone").scrollIntoView({behavior:"smooth",block:"center"});}
+let fSel="olivo";
 function fotos(){
-  const items=[];
-  ["olivo","pandurata"].forEach(id=>prod(id).v.forEach((v,i)=>items.push([id,i,v])));
+  const items=[], IDS=["olivo","strelitzia","phoenix","phormio","pandurata"];
+  $("#f-plantas").innerHTML=IDS.map(id=>`<button type="button" data-fp="${id}" aria-pressed="${fSel===id}">${prod(id).n} <em>${prod(id).v.length}</em></button>`).join("");
+  $$("#f-plantas [data-fp]").forEach(b=>b.onclick=()=>{fSel=b.dataset.fp;fotos();});
+  prod(fSel).v.forEach((v,i)=>items.push([fSel,i,v]));
   $("#fotos").innerHTML=items.map(([id,i,v])=>`<button type="button" class="foto" data-f="${id}" data-i="${i}"><img src="${src(v[2])}" alt="${esc(prod(id).n)} · ${esc(v[0])}" loading="lazy"><div><b>${esc(prod(id).n)}</b><small>${esc(v[0])}</small><span>${plata(v[1])}</span></div></button>`).join("");
   $$("#fotos [data-f]").forEach(b=>b.onclick=()=>{st.cat=prod(b.dataset.f).cat;abrir(b.dataset.f,+b.dataset.i);verCel();});
 }
@@ -665,7 +693,7 @@ const PEDIDOS=[
  {n:"Hernán P.",items:"2 Ficus Pandurata 3 litros",ent:"envio",dia:"Jueves",dir:"Del Viso",total:100000,e:"listo"},
  {n:"Diego S.",items:"1 Maceta Monaco 55 × 36 × 23",ent:"retiro",dia:"Hoy",total:101200,e:"listo"}
 ];
-let filtro="todos", stCat="Olivos";
+let filtro="todos", stCat="Plantas";
 const TAG={nuevo:'<span class="tag nuevo">Nuevo</span>',prep:'<span class="tag prep">Preparando</span>',listo:'<span class="tag listo">Listo</span>',camino:'<span class="tag camino">En camino</span>'};
 function panel(){
   $("#k-hoy").textContent=PEDIDOS.length;
@@ -682,7 +710,7 @@ function panel(){
     return `<div class="ped ${p.e==="nuevo"?"nuevo":""}"><b>${esc(p.n)}</b><div class="der"><span class="monto">${monto}${p.conf?`<small>${monto?"+ ":""}rosales a confirmar</small>`:""}</span>${TAG[p.e]}${sig?`<button class="act ${p.e==="nuevo"?"fill":""}" type="button" data-sig="${i}" data-to="${sig[1]}">${sig[0]}</button>`:""}</div><div class="items">${esc(p.items)}</div><div class="meta">${p.ent==="retiro"?`Retira ${p.dia==="A coordinar"?"en el vivero, día a coordinar":"el "+p.dia.toLowerCase()+" en el vivero"}`:`Envío ${p.dia==="A coordinar"?"a coordinar":"el "+p.dia.toLowerCase()} · ${esc(p.dir||"dirección a confirmar")}`}</div></div>`}).join(""):'<p class="sub">No hay pedidos en este filtro.</p>';
   $$("[data-sig]").forEach(b=>b.onclick=()=>avisar(PEDIDOS[+b.dataset.sig],b.dataset.to));
   // stock
-  $("#st-chips").innerHTML=["Olivos","Pandurata","Macetas","Rosales"].map(c=>`<button type="button" data-sc="${c}" aria-pressed="${stCat===c}">${c}</button>`).join("");
+  $("#st-chips").innerHTML=["Plantas","Salvias","Macetas","Rosales"].map(c=>`<button type="button" data-sc="${c}" aria-pressed="${stCat===c}">${c}</button>`).join("");
   $$("#st-chips [data-sc]").forEach(b=>b.onclick=()=>{stCat=b.dataset.sc;panel();});
   const filas=[];
   P.filter(p=>p.cat===stCat).forEach(p=>p.v.forEach((v,i)=>filas.push({id:p.id,i,img:fotoDe(p,i),n:p.cat==="Rosales"?p.corto:p.n,sub:p.cat==="Rosales"?TIPOS[p.tipo][0]+" · precio a confirmar":`${v[0]} · ${plata(v[1])}`,s:v[3],con:esMac(p)})));
