@@ -36,7 +36,22 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--green);margin:0;le
 .brand b{font:400 21px/1 var(--serif);display:block;white-space:nowrap}
 .brand small{font-size:12px;color:#b9d0bf;display:block;margin-top:3px}
 .switch{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;flex:0 0 auto}
-.switch button{border:0;background:transparent;color:#dce8df;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.switch button{border:0;background:transparent;color:#dce8df;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;line-height:1.15;white-space:nowrap;text-align:center}
+.switch button small{display:block;font-size:10.5px;font-weight:600;opacity:.75}
+.plan-av{background:var(--warn-bg);color:#5c4100;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:22px}
+.plan-av b{color:#5c4100}
+.ed{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 190px;gap:12px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.ed:last-child{border-bottom:0}
+.ed img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#fff}
+.ed small{display:block;color:var(--soft);font-size:12.5px}
+.ed label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;height:38px;font-weight:700}
+.ed input{border:0;outline:0;width:100%;font-weight:600;font-size:14px;background:transparent;min-width:0}
+.ed label:focus-within{border-color:var(--green);box-shadow:0 0 0 2px var(--sage-2)}
+.tog{display:flex;background:var(--sage);border-radius:10px;padding:3px;justify-self:end}
+.tog button{border:0;background:transparent;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.tog button[aria-pressed="true"].si{background:#fff;color:var(--ok);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tog button[aria-pressed="true"].no{background:var(--bad-bg);color:var(--bad)}
+@media (max-width:820px){.ed{grid-template-columns:44px minmax(0,1fr);gap:8px 12px}.ed img{grid-row:1/span 3}.ed label,.ed .tog{grid-column:2;justify-self:stretch}.tog button{flex:1}}
 .switch button[aria-pressed="true"]{background:#fff;color:var(--green)}
 .nota-ej{background:var(--green-2);color:#d3e3d7;font-size:13px}
 .nota-ej .wrap{padding-block:8px}
@@ -268,7 +283,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   .phone{max-width:390px;width:100%;margin:0 auto}
   .cols{grid-template-columns:1fr}
   .fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .panel{grid-template-columns:1fr}
+  .panel{grid-template-columns:minmax(0,1fr)}
   .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:6px;overflow-x:auto}
   .side h3{display:none}
   .side button{width:auto;white-space:nowrap;gap:8px}
@@ -286,7 +301,8 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   .brand small{display:none}
   .brand b{font-size:17px}
   .brand img{width:32px;height:32px}
-  .switch button{padding:8px 10px;font-size:13px}
+  .switch button{padding:5px 9px;font-size:13px}
+  .switch button small{font-size:9.5px}
   .screen{height:650px;border-radius:30px}
   .phone{padding:7px;border-radius:36px}
   .rosas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -304,12 +320,12 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
       <span><b>Vivero Raíces</b><small>Uriburu 1150 · Pilar</small></span>
     </a>
     <div class="switch" role="group" aria-label="Cambiar vista">
-      <button type="button" data-v="clientes" aria-pressed="true">Catálogo</button>
-      <button type="button" data-v="panel" aria-pressed="false">Panel</button>
+      <button type="button" data-v="clientes" aria-pressed="true">Catálogo<small>Plan Inicial</small></button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<small>Plan completo</small></button>
     </div>
   </div>
 </header>
-<div class="nota-ej"><div class="wrap">Ejemplo de Compila armado con los catálogos de Vivero Raíces: las plantas, las macetas, las fotos y los precios son los suyos. El stock, los pedidos y los clientes son de ejemplo.</div></div>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila armado con los catálogos de Vivero Raíces: las plantas, las macetas, las fotos y los precios son los suyos. Los agotados, los pedidos y los clientes son de ejemplo.</div></div>
 
 <div id="v-clientes">
   <section class="hero">
@@ -347,7 +363,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
 Lo retiro el sábado.</div>
           <div class="notif"><small>Ayer · 19:05 · <span class="ej">EJEMPLO</span></small><b>Lorena</b>• 1 Rosal Iceberg
 • 1 Rosal Mary Rose
-¿Me confirman el precio? Necesito envío.</div>
+¿Me confirman el precio? Necesito envío a Del Viso.</div>
         </div>
       </div>
     </div>
@@ -363,7 +379,7 @@ Lo retiro el sábado.</div>
       <div class="filt" id="f-tipo" aria-label="Filtrar por tipo"></div>
       <p class="cuenta" id="f-cuenta"></p>
       <div class="rosas" id="rosas"></div>
-      <p class="cuenta" style="margin-top:18px">Los catálogos de rosales no traen precios, así que acá dicen "precio a confirmar". En el sistema se cargan una vez y quedan a la vista. El color de cada rosal sale de su foto. <span class="ej">STOCK DE EJEMPLO</span></p>
+      <p class="cuenta" style="margin-top:18px">Los catálogos de rosales no traen precios, así que acá dicen "precio a confirmar". En el sistema se cargan una vez y quedan a la vista. El color de cada rosal sale de su foto. Lo que no tienen lo marcan como agotado con un toque. <span class="ej">LOS AGOTADOS SON DE EJEMPLO</span></p>
     </div>
   </section>
 
@@ -395,11 +411,22 @@ Lo retiro el sábado.</div>
       </div>
     </div>
   </section>
+  <section class="s compara" id="editor-s">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="tag-x" style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--leaf);margin-bottom:8px">Incluido en el Plan Inicial</span>
+        <h2>Los precios y lo agotado los cambian ustedes</h2>
+        <p>Desde el celular cambian un precio o marcan una planta como agotada o disponible, y el catálogo se actualiza al instante. Probalo: cambiá algo acá y mirá el celular de arriba.</p>
+      </div>
+      <div class="chips" id="ed-chips"></div>
+      <div class="tabla" id="ed-tabla"></div>
+    </div>
+  </section>
   <div class="cierre wrap">
-    <span class="tag-x">Extra</span>
-    <h2>Si más adelante quieren llevar el stock y los pedidos</h2>
-    <p>Un panel para ver los pedidos que entran, avisarle al cliente cuando está listo y que el stock se descuente solo.</p>
-    <button type="button" data-ir-panel>Ver el panel del vivero</button>
+    <span class="tag-x">Plan completo · opcional</span>
+    <h2>Si más adelante quieren llevar los pedidos y el stock</h2>
+    <p>Se suma un panel para seguir cada pedido, avisarle al cliente cuando está listo, ordenar los envíos y llevar el stock con cantidades. No hace falta para empezar.</p>
+    <button type="button" data-ir-panel>Ver el panel del plan completo</button>
   </div>
 </div>
 
@@ -412,6 +439,7 @@ Lo retiro el sábado.</div>
       <button type="button" data-p="reparto" aria-current="false">Envíos de la semana</button>
     </nav>
     <main class="pmain">
+      <div class="plan-av"><b>Esto es del plan completo.</b> El Plan Inicial es el catálogo con los pedidos por WhatsApp y el editor de precios y agotados. Este panel se suma solo si quieren seguir los pedidos y llevar el stock con cantidades.</div>
       <div id="p-pedidos">
         <h2>Pedidos</h2>
         <p class="sub">Los que entran desde el catálogo aparecen arriba. Cuando lo preparás, el cliente recibe el aviso. <span class="ej">PEDIDOS DE EJEMPLO</span></p>
@@ -431,7 +459,7 @@ Lo retiro el sábado.</div>
       </div>
       <div id="p-stock" hidden>
         <h2>Stock</h2>
-        <p class="sub">Se descuenta solo con cada pedido. Si algo se termina, el catálogo lo muestra sin stock. <span class="ej">CANTIDADES DE EJEMPLO</span></p>
+        <p class="sub">Las cantidades las cargan ustedes. Se descuentan solas con cada pedido online, y las ventas del mostrador se descuentan desde acá con un toque. Si algo llega a cero, el catálogo lo muestra agotado. <span class="ej">CANTIDADES DE EJEMPLO</span></p>
         <div class="chips" id="st-chips"></div>
         <div class="tabla" id="tabla-stock"></div>
       </div>
@@ -516,7 +544,8 @@ const prod=id=>P.find(p=>p.id===id);
 const src=f=>`img/${f}.jpg`;
 const fotoDe=(p,vi)=>(p.v[vi]&&p.v[vi][2])||p.img;
 const esMac=p=>p.cat==="Macetas";
-const stockTxt=s=>s===0?'<span class="stock no">Sin stock</span>':s<=2?`<span class="stock poco">Quedan ${s}</span>`:'<span class="stock ok">Hay stock</span>';
+// En el catálogo no se muestran cantidades: solo lo que el vivero marca como agotado.
+const stockTxt=s=>s===0?'<span class="stock no">Agotado</span>':'';
 const dotBg=c=>COL[c];
 
 const nuevoSt=()=>({paso:"cat",cat:"Todo",color:null,perf:false,det:null,vi:0,q:1,cart:[],ent:null,desde:"cat"});
@@ -567,15 +596,15 @@ function app(){
       <div class="det"><img class="det-img ${esMac(p)?"con":""}" src="${src(fotoDe(p,st.vi))}" alt="${esc(p.n)}${ros?"":" · "+esc(v[0])}">
       <h3>${esc(p.n)}</h3>
       ${ros?`<div class="pills"><span class="pill">${TIPOS[p.tipo][0]}</span><span class="pill"><i style="background:${dotBg(p.col)}"></i>${p.col}</span>${p.pf?'<span class="pill pf">Perfumada</span>':""}</div><p>${TIPOS[p.tipo][1]}</p>`:`<p>${esc(p.d||"")}</p>`}
-      ${ros?`<div class="aconf"><b>Precio a confirmar</b>El vivero te lo confirma por WhatsApp cuando recibe el pedido.</div><div style="margin-top:10px">${stockTxt(v[3])} <span class="ej">STOCK DE EJEMPLO</span></div>`
-        :`<div class="med">${p.med?`Medidas · ${p.med}`:p.med0||"Tamaño"}</div><div class="vars">${p.v.map((x,i)=>`<button type="button" class="var" data-vi="${i}" aria-pressed="${st.vi===i}" ${x[3]===0?"disabled":""}><b>${esc(x[0])}</b><span>${plata(x[1])}</span><small>${stockTxt(x[3])}</small></button>`).join("")}</div><div style="margin-top:8px"><span class="ej">STOCK DE EJEMPLO</span></div>`}
+      ${ros?`${v[1]==null?`<div class="aconf"><b>Precio a confirmar</b>El vivero te lo confirma por WhatsApp cuando recibe el pedido.</div>`:`<div class="aconf"><b>${plata(v[1])}</b>Precio por rosal.</div>`}${v[3]===0?`<div style="margin-top:10px">${stockTxt(0)}</div>`:""}`
+        :`<div class="med">${p.med?`Medidas · ${p.med}`:p.med0||"Tamaño"}</div><div class="vars">${p.v.map((x,i)=>`<button type="button" class="var" data-vi="${i}" aria-pressed="${st.vi===i}" ${x[3]===0?"disabled":""}><b>${esc(x[0])}</b><span>${plata(x[1])}</span>${x[3]===0?`<small>${stockTxt(0)}</small>`:""}</button>`).join("")}</div>`}
       ${v[3]>0?`<div class="qrow">Cantidad<span class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><span>${st.q}</span><button type="button" data-q="1" aria-label="Más">+</button></span></div>`:""}
       </div>`;
     $("[data-back]").onclick=()=>{st.paso="cat";app();};
     $$("#a-body [data-vi]").forEach(b=>b.onclick=()=>{st.vi=+b.dataset.vi;st.q=1;app();});
-    $$("#a-body [data-q]").forEach(b=>b.onclick=()=>{const n=st.q+ +b.dataset.q;if(n<1)return;if(n>v[3])return toast("No hay más stock de esa medida.");st.q=n;app();});
+    $$("#a-body [data-q]").forEach(b=>b.onclick=()=>{const n=st.q+ +b.dataset.q;if(n<1)return;st.q=n;app();});
     cta.className="cart"; cta.disabled=v[3]===0;
-    $("#a-cta-t").textContent=v[3]===0?"Sin stock":"Agregar al pedido";
+    $("#a-cta-t").textContent=v[3]===0?"Agotado":"Agregar al pedido";
     $("#a-cta-m").textContent=v[3]===0?"":v[1]==null?"A confirmar":plata(v[1]*st.q);
     cta.onclick=()=>{sumar(p.id,st.vi,st.q);};
   }
@@ -587,17 +616,19 @@ function app(){
       ${st.cart.length?`<div class="tot"><span>Total</span><b>${plata(carTot())}</b></div>${conf?'<div class="tot-n">Más los rosales, que te confirman por WhatsApp.</div>':""}
       <div class="entrega">
         <button type="button" class="ent" data-e="retiro" aria-pressed="${st.ent==="retiro"}"><b>Lo retiro en el vivero</b><small>Uriburu 1150. Lun a vie 8:30 a 13 y 14 a 17:30. Sáb 8:30 a 16</small></button>
-        <button type="button" class="ent" data-e="envio" aria-pressed="${st.ent==="envio"}"><b>Necesito envío</b><small>El costo y el día los coordinás con el vivero</small></button>
+        <button type="button" class="ent" data-e="envio" aria-pressed="${st.ent==="envio"}"><b>Necesito envío</b><small>Te pasan el costo según a dónde va</small></button>
       </div>
-      <label class="field">Tu nombre<input id="f-n" autocomplete="off" placeholder="Carolina"></label>`:""}`;
+      <label class="field">Tu nombre<input id="f-n" autocomplete="off" placeholder="Carolina" value="${esc(st.fn||"")}"></label>
+      ${st.ent==="envio"?`<label class="field">Dirección de entrega<input id="f-d" autocomplete="off" placeholder="Calle y número" value="${esc(st.fd||"")}"></label>
+      <label class="field">Barrio o localidad<input id="f-b" autocomplete="off" placeholder="Ej: Pilar centro, Del Viso, Manzanares" value="${esc(st.fb||"")}"></label>`:""}`:""}`;
     $("[data-back]").onclick=()=>{st.paso="cat";app();};
-    $$("#a-body [data-lq]").forEach(b=>b.onclick=()=>{const n=$("#f-n")?.value||"";const it=st.cart[+b.dataset.lq], d=+b.dataset.d, s=prod(it.id).v[it.vi][3];if(d>0&&it.q>=s)return toast("No hay más stock de esa medida.");it.q+=d;if(it.q<=0)st.cart.splice(+b.dataset.lq,1);app();if($("#f-n"))$("#f-n").value=n;valida();});
-    $$("#a-body [data-e]").forEach(b=>b.onclick=()=>{const n=$("#f-n").value;st.ent=b.dataset.e;app();$("#f-n").value=n;valida();});
-    const valida=()=>{cta.disabled=!(st.cart.length&&st.ent&&$("#f-n")&&$("#f-n").value.trim());};
-    if($("#f-n"))$("#f-n").oninput=valida;
+    $$("#a-body [data-lq]").forEach(b=>b.onclick=()=>{const it=st.cart[+b.dataset.lq];it.q+=+b.dataset.d;if(it.q<=0)st.cart.splice(+b.dataset.lq,1);app();});
+    $$("#a-body [data-e]").forEach(b=>b.onclick=()=>{st.ent=b.dataset.e;app();if(st.ent==="envio"&&!st.fd)$("#f-d").focus({preventScroll:true});});
+    const valida=()=>{cta.disabled=!(st.cart.length&&st.ent&&(st.fn||"").trim()&&(st.ent!=="envio"||((st.fd||"").trim()&&(st.fb||"").trim())));};
+    [["#f-n","fn"],["#f-d","fd"],["#f-b","fb"]].forEach(([s,k])=>{const el=$(s);if(el)el.oninput=()=>{st[k]=el.value;valida();};});
     cta.className="cart wa-btn"; valida();
     $("#a-cta-t").textContent="Enviar por WhatsApp"; $("#a-cta-m").textContent=carTot()?plata(carTot())+(conf?" +":""):"";
-    cta.onclick=()=>{st.nombre=$("#f-n").value.trim();st.msg=mensaje();registrar();st.paso="listo";app();};
+    cta.onclick=()=>{st.nombre=st.fn.trim();st.dir=st.ent==="envio"?`${st.fd.trim()}, ${st.fb.trim()}`:"";st.barrio=(st.fb||"").trim();st.msg=mensaje();registrar();st.paso="listo";app();};
   }
   if(st.paso==="listo"){
     const nom=st.nombre.split(" ")[0];
@@ -618,7 +649,7 @@ function tarjeta(p){
 }
 function tileRosa(p){
   const s=p.v[0][3];
-  return `<button type="button" class="rt ${s===0?"agot":""}" data-det="${p.id}"><img src="${src(p.img)}" alt="" loading="lazy">${p.pf?'<span class="pf">Perfumada</span>':""}<b>${esc(p.corto)}</b><small>${s===0?"Sin stock":TIPOS[p.tipo][0]}</small></button>`;
+  return `<button type="button" class="rt ${s===0?"agot":""}" data-det="${p.id}"><img src="${src(p.img)}" alt="" loading="lazy">${p.pf?'<span class="pf">Perfumada</span>':""}<b>${esc(p.corto)}</b><small>${s===0?"Agotado":p.v[0][1]!=null?plata(p.v[0][1]):TIPOS[p.tipo][0]}</small></button>`;
 }
 function lista(){
   if(st.cat==="Todo"){
@@ -631,7 +662,7 @@ function lista(){
   }
   if(st.cat==="Salvias"){
     const l=P.filter(p=>p.cat==="Salvias");
-    return `<div class="glabel">${l.length} salvias</div><div class="rgrid">${l.map(p=>{const s=p.v[0][3];return `<button type="button" class="rt ${s===0?"agot":""}" data-det="${p.id}"><img src="${src(p.img)}" alt="" loading="lazy"><b>${esc(p.corto)}</b><small>${s===0?"Sin stock":plata(p.v[0][1])}</small></button>`}).join("")}</div>`;
+    return `<div class="glabel">${l.length} salvias</div><div class="rgrid">${l.map(p=>{const s=p.v[0][3];return `<button type="button" class="rt ${s===0?"agot":""}" data-det="${p.id}"><img src="${src(p.img)}" alt="" loading="lazy"><b>${esc(p.corto)}</b><small>${s===0?"Agotado":plata(p.v[0][1])}</small></button>`}).join("")}</div>`;
   }
   if(st.cat==="Rosales"){
     const l=P.filter(p=>p.cat==="Rosales"&&(!st.color||p.col===st.color)&&(!st.perf||p.pf));
@@ -647,7 +678,7 @@ function abrir(id,vi){
 }
 function sumar(id,vi,q){
   const p=prod(id), k=id+"|"+vi, it=st.cart.find(i=>i.k===k), s=p.v[vi][3];
-  if((it?it.q:0)+q>s) return toast("No hay más stock de esa medida.");
+  if(s===0) return toast("Eso está agotado por ahora.");
   if(it) it.q+=q; else st.cart.push({k,id,vi,q});
   toast(`Sumaste ${q>1?q+" × ":""}${nomLinea({id,vi})} al pedido.`);
   st.paso="cat"; app();
@@ -655,12 +686,12 @@ function sumar(id,vi,q){
 function mensaje(){
   const lin=st.cart.map(i=>{const l=linea(i);return `• ${i.q} × ${nomLinea(i)}${l==null?"":" · "+plata(l)}`;}).join("\n");
   const tot=carTot(), conf=hayConf();
-  return `Hola! Soy ${st.nombre}. Quiero hacer este pedido:\n${lin}\n${tot?`Total: ${plata(tot)}${conf?" + los rosales":""}\n`:""}${conf?"¿Me confirman el precio de los rosales?\n":""}${st.ent==="retiro"?"Lo paso a retirar por el vivero.":"Necesito envío, ¿me pasan el costo?"}`;
+  return `Hola! Soy ${st.nombre}. Quiero hacer este pedido:\n${lin}\n${tot?`Total: ${plata(tot)}${conf?" + los rosales":""}\n`:""}${conf?"¿Me confirman el precio de los rosales?\n":""}${st.ent==="retiro"?"Lo paso a retirar por el vivero.":`Necesito envío a ${st.dir}. ¿Me pasan el costo?`}`;
 }
 function registrar(){
   st.cart.forEach(i=>{const v=prod(i.id).v[i.vi]; v[3]=Math.max(0,v[3]-i.q);});
   const items=st.cart.map(i=>`${i.q} ${nomLinea(i)}`).join(", ");
-  PEDIDOS.unshift({n:st.nombre,items,ent:st.ent,dia:st.ent==="retiro"?"A coordinar":"A coordinar",total:carTot(),conf:hayConf(),e:"nuevo"});
+  PEDIDOS.unshift({n:st.nombre,items,ent:st.ent,dia:"A coordinar",dir:st.dir,total:carTot(),conf:hayConf(),e:"nuevo"});
   const d=document.createElement("div");d.className="notif nuevo";
   d.innerHTML=`<small>Recién · desde el catálogo</small><b>${esc(st.nombre)}</b>${esc(st.msg.split("\n").slice(1).join("\n"))}`;
   $("#feed").prepend(d);
@@ -679,7 +710,7 @@ function rosas(){
   $("#f-tipo [data-pf]").onclick=()=>{rf.perf=!rf.perf;rosas();};
   const l=R.filter(p=>(!rf.col||p.col===rf.col)&&(!rf.tipo||p.tipo===rf.tipo)&&(!rf.perf||p.pf));
   $("#f-cuenta").textContent=l.length?`${l.length} ${l.length===1?"rosal":"rosales"}. Tocá uno para verlo en el celular.`:"No hay rosales con ese filtro.";
-  $("#rosas").innerHTML=l.map(p=>{const s=p.v[0][3];return `<button type="button" class="rt ${s===0?"agot":""}" data-r="${p.id}"><img src="${src(p.img)}" alt="" loading="lazy">${p.pf?'<span class="pf">Perfumada</span>':""}<b>${esc(p.corto)}</b><small>${TIPOS[p.tipo][0]} · ${s===0?"sin stock":p.col.toLowerCase()}</small></button>`}).join("");
+  $("#rosas").innerHTML=l.map(p=>{const s=p.v[0][3];return `<button type="button" class="rt ${s===0?"agot":""}" data-r="${p.id}"><img src="${src(p.img)}" alt="" loading="lazy">${p.pf?'<span class="pf">Perfumada</span>':""}<b>${esc(p.corto)}</b><small>${TIPOS[p.tipo][0]} · ${s===0?"agotado":p.col.toLowerCase()}</small></button>`}).join("");
   $$("#rosas [data-r]").forEach(b=>b.onclick=()=>{st.cat="Rosales";abrir(b.dataset.r);verCel();});
 }
 function verCel(){document.querySelector(".phone").scrollIntoView({behavior:"smooth",block:"center"});}
@@ -722,7 +753,7 @@ function panel(){
   const filas=[];
   P.filter(p=>p.cat===stCat).forEach(p=>p.v.forEach((v,i)=>filas.push({id:p.id,i,img:fotoDe(p,i),n:p.cat==="Rosales"?p.corto:p.n,sub:p.cat==="Rosales"?TIPOS[p.tipo][0]+" · precio a confirmar":`${v[0]} · ${plata(v[1])}`,s:v[3],con:esMac(p)})));
   $("#tabla-stock").innerHTML=filas.map(f=>`<div class="st"><img src="${src(f.img)}" alt="" loading="lazy" style="${f.con?"object-fit:contain;border:1px solid var(--line)":""}"><div><b>${esc(f.n)}</b><small>${esc(f.sub)}</small></div><span class="tg">${f.s===0?'<span class="tag nuevo">Sin stock</span>':f.s<=2?'<span class="tag prep">Queda poco</span>':'<span class="tag listo">OK</span>'}</span><span class="ctr"><button type="button" data-st="${f.id}" data-i="${f.i}" data-d="-1" aria-label="Menos">−</button><span>${f.s}</span><button type="button" data-st="${f.id}" data-i="${f.i}" data-d="1" aria-label="Más">+</button></span></div>`).join("");
-  $$("[data-st]").forEach(b=>b.onclick=()=>{const v=prod(b.dataset.st).v[+b.dataset.i];v[3]=Math.max(0,v[3]+ +b.dataset.d);panel();rosas();if(st.paso==="cat"||st.paso==="det")app();});
+  $$("[data-st]").forEach(b=>b.onclick=()=>{const v=prod(b.dataset.st).v[+b.dataset.i];v[3]=Math.max(0,v[3]+ +b.dataset.d);panel();rosas();editor();if(st.paso==="cat"||st.paso==="det")app();});
   const dias=["Martes","Jueves","Sábado"];
   $("#reparto").innerHTML=dias.map(d=>{const ps=PEDIDOS.filter(p=>p.ent==="envio"&&p.dia===d);return `<div class="dia"><h3>${d}</h3><small>${ps.length?`${ps.length} ${ps.length===1?"envío":"envíos"}`:"Sin envíos todavía"}</small>${ps.length?`<ol>${ps.map(p=>`<li>${esc(p.dir||"Sin dirección")} · ${esc(p.n)}</li>`).join("")}</ol>`:""}</div>`}).join("");
 }
@@ -750,13 +781,34 @@ $("[data-ir-panel]").onclick=()=>vista("panel");
 $$(".side button").forEach(b=>b.onclick=()=>{$$(".side button").forEach(x=>x.setAttribute("aria-current",x===b));["pedidos","stock","reparto"].forEach(p=>$("#p-"+p).hidden=p!==b.dataset.p);});
 
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3200);}
+// ---------- editor del Plan Inicial: precios y agotado/disponible ----------
+let edCat="Plantas";
+function editor(){
+  $("#ed-chips").innerHTML=["Plantas","Salvias","Macetas","Rosales"].map(c=>`<button type="button" data-ec="${c}" aria-pressed="${edCat===c}">${c}</button>`).join("");
+  $$("#ed-chips [data-ec]").forEach(b=>b.onclick=()=>{edCat=b.dataset.ec;editor();});
+  const filas=[];
+  P.filter(p=>p.cat===edCat).forEach(p=>p.v.forEach((v,i)=>filas.push({p,v,i})));
+  $("#ed-tabla").innerHTML=filas.map(({p,v,i})=>{const nom=p.cat==="Rosales"||p.cat==="Salvias"?p.corto:p.n, sub=p.cat==="Rosales"?TIPOS[p.tipo][0]:p.cat==="Salvias"?"Salvia":v[0];
+    return `<div class="ed"><img src="${src(fotoDe(p,i))}" alt="" loading="lazy" style="${esMac(p)?"object-fit:contain;border:1px solid var(--line)":""}"><div><b>${esc(nom)}</b><small>${esc(sub)}</small></div>
+    <label>$<input inputmode="numeric" data-ep="${p.id}" data-i="${i}" value="${v[1]==null?"":v[1].toLocaleString("es-AR")}" placeholder="Cargar precio" aria-label="Precio de ${esc(nom)}"></label>
+    <span class="tog" role="group" aria-label="Disponibilidad"><button type="button" class="si" data-et="${p.id}" data-i="${i}" data-a="0" aria-pressed="${v[3]>0}">Disponible</button><button type="button" class="no" data-et="${p.id}" data-i="${i}" data-a="1" aria-pressed="${v[3]===0}">Agotado</button></span></div>`}).join("");
+  $$("#ed-tabla [data-ep]").forEach(el=>el.oninput=()=>{const v=prod(el.dataset.ep).v[+el.dataset.i], n=parseInt(el.value.replace(/\D/g,""),10);
+    v[1]=isNaN(n)?(prod(el.dataset.ep).cat==="Rosales"?null:v[1]):n; refrescar(false);});
+  $$("#ed-tabla [data-ep]").forEach(el=>el.onblur=()=>{const v=prod(el.dataset.ep).v[+el.dataset.i];el.value=v[1]==null?"":v[1].toLocaleString("es-AR");});
+  $$("#ed-tabla [data-et]").forEach(b=>b.onclick=()=>{const p=prod(b.dataset.et), v=p.v[+b.dataset.i];
+    if(b.dataset.a==="1"){if(v[3]>0)v[4]=v[3];v[3]=0;toast(`${p.cat==="Rosales"||p.cat==="Salvias"?p.corto:p.n} quedó agotado en el catálogo.`);}
+    else{if(v[3]===0)v[3]=v[4]||5;toast("Vuelve a estar disponible en el catálogo.");}
+    refrescar(true);});
+}
+function refrescar(conEditor){app();rosas();fotos();panel();if(conEditor)editor();}
+
 // Las barras horizontales también se mueven con la ruedita del mouse.
 ["#cats","#rfil",".side"].forEach(s=>{const el=$(s);el.addEventListener("wheel",e=>{
   if(el.scrollWidth<=el.clientWidth+1||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   const antes=el.scrollLeft; el.scrollLeft+=e.deltaY;
   if(el.scrollLeft!==antes)e.preventDefault();
 },{passive:false});});
-app();rosas();fotos();panel();
+app();rosas();fotos();panel();editor();
 </script>
 </body>
 </html>
