@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ohana Cotillón · Armá tu pedido</title>
+<meta name="description" content="Boceto de Compila para Ohana Cotillón: el cliente arma el pedido del cumple desde el celu y a Ohana le llega ordenado, con la fecha y el total.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fde4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f9cfdd'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%231f2560'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --rosa:#fde4ec;--rosa2:#f9cfdd;--fucsia:#e5508a;--fucsia2:#c93a72;
+  --marino:#1f2560;--marino2:#2c3378;--celeste:#53c1d6;--celeste2:#d9f3f8;
+  --sol:#ffcf5c;--lila:#b79cf0;--menta:#7fd8b5;--crema:#fffaf3;
+  --ink:#1f2560;--dim:#6a6f93;--line:#ece4ef;--ok:#1f9d6a;--wa:#dcf8c6;
+  --disp:"Fredoka",system-ui,sans-serif;--ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"DM Serif Display",Georgia,serif;--script:"Dancing Script",cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--crema);color:var(--ink);font:16.5px/1.5 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.num{font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* guirnalda de flecos */
+.garland{height:62px;position:relative;overflow:hidden;pointer-events:none}
+.garland::before{content:"";position:absolute;left:-10px;right:-10px;top:-46px;height:60px;border-bottom:2px solid #d6c3d3;border-radius:0 0 50% 50%/0 0 100% 100%}
+.garland i{position:absolute;top:6px;width:13px;height:34px;border-radius:2px 2px 7px 7px;transform-origin:50% 0;
+  background:repeating-linear-gradient(90deg,var(--c) 0 2px,transparent 2px 3px),linear-gradient(var(--c),var(--c)) top/100% 6px no-repeat;
+  animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* header */
+.top{background:var(--rosa)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:4px;padding-bottom:6px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.mark{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--rosa2);display:grid;place-items:center;position:relative;flex:none}
+.mark b{font-family:var(--serif);font-size:17px;letter-spacing:.08em;line-height:1;color:var(--marino)}
+.mark em{position:absolute;bottom:10px;right:6px;font-family:var(--script);font-style:normal;color:var(--celeste);font-size:13px;line-height:1}
+.logo .t b{display:inline-block;font-family:var(--serif);font-size:28px;letter-spacing:.09em;line-height:1}
+.logo .t em{font-family:var(--script);font-style:normal;color:#2fa6bd;font-size:26px;line-height:1;margin-left:4px}
+.logo .t small{display:block;color:var(--dim);font-size:13.5px;margin-top:2px}
+.ig{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--marino);text-decoration:none;font-size:14.5px;font-weight:600;background:#fff;border-radius:999px;padding:8px 13px}
+@media (max-width:560px){.ig span{display:none}.ig{padding:10px}.logo .t small{display:none}}
+
+/* hero */
+.hero{background:var(--rosa);padding:18px 0 0;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--crema)}
+.hgrid{display:grid;grid-template-columns:1fr minmax(0,460px);gap:48px;position:relative;z-index:1;align-items:start}
+@media (max-width:940px){.hgrid{grid-template-columns:1fr;gap:24px}}
+.kick{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 13px 6px 8px;font-size:14px;font-weight:600}
+.kick i{width:22px;height:22px;border-radius:50%;background:var(--celeste);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(36px,6.2vw,62px);line-height:1;letter-spacing:-.025em;margin:16px 0 0}
+h1 .u{color:var(--fucsia);position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:14px}
+.lead{font-size:18.5px;color:#4a4f7a;max-width:30em;margin:20px 0 0}
+.how{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;max-width:470px}
+.how li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:11px 14px}
+.how li i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:700;font-size:19px;color:var(--marino)}
+.how li:nth-child(1) i{background:var(--sol)}.how li:nth-child(2) i{background:var(--celeste2)}.how li:nth-child(3) i{background:var(--rosa2)}
+.how li b{display:block;font-size:16.5px}
+.how li span{color:var(--dim);font-size:14.5px}
+@media (max-width:940px){.how{display:none}}
+
+/* app */
+.app{background:#fff;border-radius:28px;box-shadow:0 34px 70px -34px rgba(31,37,96,.45),0 0 0 1px rgba(31,37,96,.05);overflow:hidden;scroll-margin-top:12px;position:relative}
+.ahd{display:flex;align-items:center;gap:12px;padding:16px 18px 12px}
+.ahd .mark{width:44px;height:44px;box-shadow:0 0 0 3px var(--rosa)}
+.ahd .mark b{font-size:9.5px;letter-spacing:.04em;margin-top:-6px}.ahd .mark em{font-size:11px;bottom:6px;left:0;right:0;text-align:center}
+.ahd b.n{font-family:var(--disp);font-size:20px;display:block;line-height:1.1}
+.ahd small{color:var(--dim);font-size:13.5px}
+.steps{margin-left:auto;display:flex;gap:5px}
+.steps i{width:22px;height:6px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--fucsia)}
+.view{display:none}.view.on{display:block;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cats{display:flex;flex-wrap:wrap;gap:7px;padding:2px 18px 12px}
+.cat{border:0;border-radius:999px;padding:7px 11px;font-weight:600;font-size:14px;background:var(--crema);display:flex;align-items:center;gap:6px}
+.cat .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cat[aria-pressed="true"]{background:var(--marino);color:#fff}
+.list{padding:0 12px 6px;display:grid;gap:8px}
+.it{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:8px 10px 8px 8px;background:#fff}
+.it.has{border-color:var(--fucsia);background:#fff7fa}
+.ic{width:62px;height:62px;border-radius:15px;display:grid;place-items:center;background:var(--bg)}
+.ic svg{width:44px;height:44px}
+.it b{display:block;font-size:15.5px;line-height:1.25}
+.it .d{display:block;color:var(--dim);font-size:13px;line-height:1.35;margin-top:2px}
+.pr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-weight:700;font-size:15px}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:#fff1c9;color:#8a5a00}
+.tag.real{background:var(--celeste2);color:#18788a}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:12px;border:0;background:var(--crema);font-size:20px;line-height:1;font-weight:600}
+.qty button.add{background:var(--fucsia);color:#fff}
+.qty output{min-width:22px;text-align:center;font-weight:700}
+.qty.zero output,.qty.zero .rm{display:none}
+.var{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.var button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.var button[aria-pressed="true"]{border-color:var(--marino);background:var(--marino);color:#fff}
+.cart{position:sticky;bottom:0;padding:10px 12px 12px;background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+.cbtn{width:100%;border:0;border-radius:18px;background:var(--marino);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:700;font-size:16.5px}
+.cbtn .cnt{background:var(--sol);color:var(--marino);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14.5px;padding:0 7px}
+.cbtn .tt{margin-left:auto;font-family:var(--disp);font-size:20px}
+.cbtn:disabled{background:#cfd1e3;cursor:not-allowed}
+.cbtn:disabled .cnt{background:#fff}
+.pad{padding:4px 18px 18px}
+.q{font-family:var(--disp);font-weight:600;font-size:21px;margin:0;line-height:1.2}
+.qs{color:var(--dim);margin:4px 0 12px;font-size:14.5px}
+.lbl{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}
+.lbl small{font-weight:500;color:var(--dim)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (max-width:340px){.days{grid-template-columns:repeat(4,1fr)}}
+.day{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:7px 2px;text-align:center;line-height:1.15}
+.day small{display:block;font-size:12px;color:var(--dim)}
+.day b{display:block;font-family:var(--disp);font-size:22px}
+.day[aria-pressed="true"]{border-color:var(--fucsia);background:var(--fucsia);color:#fff}.day[aria-pressed="true"] small{color:#ffdbe8}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14.5px;font-weight:600}
+.chip[aria-pressed="true"]{border-color:var(--celeste);background:var(--celeste2);color:#106a7b}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:11px 12px;text-align:left;line-height:1.3}
+.op b{display:block;font-size:15.5px}
+.op small{color:var(--dim);font-size:13px}
+.op[aria-pressed="true"]{border-color:var(--marino);box-shadow:inset 0 0 0 1px var(--marino)}
+.field{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff}
+.field:focus{outline:none;border-color:var(--celeste)}
+.two-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:380px){.two-f{grid-template-columns:1fr}}
+.sum{background:var(--crema);border-radius:18px;padding:12px 14px;margin-top:18px}
+.sum .row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:2px 0}
+.sum .row span{color:#4a4f7a}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #e3d6e3;margin-top:8px;padding-top:8px;font-weight:700}
+.sum .tot b{font-family:var(--disp);font-size:26px}
+.err{color:var(--fucsia2);font-weight:700;font-size:14.5px;margin:10px 0 0}
+.nav{display:flex;gap:8px;margin-top:16px}
+.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:700;font-size:16px;flex:1}
+.btn.g{background:var(--crema);flex:0 0 auto}
+.btn.wa{background:#25a35a;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.p{background:var(--fucsia);color:#fff}
+.note{font-size:12.5px;color:var(--dim);margin:10px 0 0;text-align:center}
+.done{text-align:center;padding:14px 18px 22px}
+.done .ck{width:66px;height:66px;border-radius:50%;background:var(--menta);display:grid;place-items:center;margin:4px auto 10px}
+.done h3{font-family:var(--disp);font-size:26px;margin:0}
+.done p{color:var(--dim);margin:6px auto 14px;max-width:26em}
+
+/* secciones */
+.blk{padding:70px 0}
+.blk.r{background:var(--rosa)}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.02em;line-height:1.05;margin:0}
+h2 .u{color:var(--fucsia)}
+.sub{color:#4a4f7a;font-size:18px;max-width:34em;margin:12px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:44px;align-items:start;margin-top:36px}
+@media (max-width:880px){.duo{grid-template-columns:1fr;gap:28px}}
+
+/* whatsapp */
+.phone{background:#15183d;border-radius:42px;padding:10px;max-width:350px;width:100%;margin:0 auto;box-shadow:0 30px 60px -30px rgba(31,37,96,.55)}
+.scr{background:#efe7de;border-radius:33px;overflow:hidden}
+.wtop{background:#0b6b5c;color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px}
+.wtop .mark{width:36px;height:36px;box-shadow:none}
+.wtop .mark b{font-size:8px;letter-spacing:.03em}.wtop .mark em{display:none}
+.wtop b{display:block;font-size:15.5px;line-height:1.15}.wtop small{font-size:12px;opacity:.85}
+.chat{padding:14px 11px 18px;display:grid;gap:8px;min-height:330px;align-content:start}
+.bub{background:#fff;border-radius:12px;border-top-left-radius:3px;padding:9px 11px 6px;font-size:14px;line-height:1.45;max-width:96%;box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:pre-line}
+.bub .t{display:block;text-align:right;font-size:11px;color:#8b8b8b;margin-top:2px}
+.bub.new{box-shadow:0 0 0 3px var(--sol)}
+.day-h{justify-self:center;background:#e1f0f5;color:#4b6670;font-size:12px;border-radius:8px;padding:3px 10px}
+
+/* pedidos por fecha */
+.board{background:#fff;border-radius:24px;border:1.5px solid var(--line);overflow:hidden}
+.board h3{margin:0;padding:16px 18px;font-family:var(--disp);font-size:20px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--line)}
+.board h3 small{font-family:var(--ui);font-weight:500;color:var(--dim);font-size:13.5px}
+@media (max-width:520px){.board h3{display:block}.board h3 small{display:block;margin-top:2px}}
+.grp{padding:10px 18px 4px}
+.grp>p{margin:0 0 6px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.od{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:11px 12px;border-radius:14px;background:var(--crema);margin-bottom:8px}
+.od.new{background:#fff3d1;box-shadow:inset 0 0 0 2px var(--sol)}
+.od b{font-size:15.5px}
+.od .tot{font-family:var(--disp);font-weight:600;font-size:17px;text-align:right}
+.od span{color:var(--dim);font-size:13.5px;grid-column:1/-1}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-right:6px}
+.pill.re{background:var(--celeste2);color:#18788a}.pill.en{background:#efe6ff;color:#6a43c9}
+.gains{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.gains li{display:grid;grid-template-columns:30px 1fr;gap:10px}
+.gains i{width:30px;height:30px;border-radius:10px;background:var(--menta);display:grid;place-items:center}
+.gains b{display:block}.gains span{color:var(--dim);font-size:15.5px}
+
+/* rubros */
+.rub{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+@media (max-width:900px){.rub{grid-template-columns:repeat(2,1fr)}.rub div:last-child{grid-column:1/-1}}
+.rub div{background:#fff;border-radius:22px;padding:18px 16px}
+.rub .ic{width:56px;height:56px;margin-bottom:10px}
+.rub b{font-family:var(--disp);font-size:19px;display:block}
+.rub span{color:var(--dim);font-size:14.5px;line-height:1.4;display:block;margin-top:3px}
+
+footer{background:var(--marino);color:#c9cbe6;padding:34px 0 42px;font-size:14.5px}
+footer .wrap{display:grid;gap:12px}
+footer a{color:var(--sol)}
+footer .credit{font-size:13px;color:#a2a5cc;max-width:54em}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <span class="t"><b>OHANA</b> <em>Cotillón</em><small>Cotillón y repostería · Benavídez</small></span>
+    </a>
+    <a class="ig" href="https://www.instagram.com/ohana.cotillon.reposteria/" target="_blank" rel="noopener" aria-label="Instagram @ohana.cotillon.reposteria"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@ohana.cotillon.reposteria</span></a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <span class="kick"><i>✓</i>Lavalle 1683 · retiro o envío</span>
+      <h1>Armá todo tu cumple <span class="u">desde el celu.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 2, 80 13, 120 6 S 180 4, 198 8" fill="none" stroke="#53c1d6" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Elegís el cotillón, la piñata y lo de repostería, decís la fecha y la temática, y ves el total. El pedido le llega a Ohana completo, sin ir y venir de mensajes.</p>
+      <ol class="how" aria-label="Cómo funciona">
+        <li><i>1</i><div><b>Elegís lo que necesitás</b><span>Por rubro: cotillón, piñatas, repostería, regalos</span></div></li>
+        <li><i>2</i><div><b>Decís para cuándo</b><span>Fecha del evento, temática y retiro o envío</span></div></li>
+        <li><i>3</i><div><b>Se lo mandás armado</b><span>A Ohana le llega por WhatsApp, con fecha y total</span></div></li>
+      </ol>
+    </div>
+
+    <div class="app" id="app" aria-label="Ejemplo del catálogo de pedidos">
+      <div class="ahd">
+        <span class="mark" aria-hidden="true"><b>OHANA</b><em>Cotillón</em></span>
+        <div><b class="n" id="vt">Armá tu pedido</b><small id="vs">Paso 1 de 2 · tocá + para sumar</small></div>
+        <div class="steps"><i class="on"></i><i id="st2"></i></div>
+      </div>
+
+      <div class="view on" id="v1">
+        <div class="cats" id="cats" role="group" aria-label="Rubros"></div>
+        <div class="list" id="list"></div>
+        <div class="cart"><button class="cbtn" id="toCheck" disabled><span class="cnt num" id="cnt">0</span><span>Ver mi pedido</span><span class="tt num" id="tt">$0</span></button></div>
+      </div>
+
+      <div class="view" id="v2">
+        <div class="pad">
+          <p class="q">¿Para cuándo es?</p>
+          <p class="qs">Ohana lo tiene listo para ese día.</p>
+          <span class="lbl">Fecha del evento</span>
+          <div class="days" id="days"></div>
+          <span class="lbl">Temática <small>(para las piñatas y lo personalizado)</small></span>
+          <div class="chips" id="tem"></div>
+          <span class="lbl">¿Cómo lo recibís?</span>
+          <div class="opt">
+            <button class="op" data-e="retiro" aria-pressed="true"><b>Retiro en el local</b><small>Lavalle 1683, Benavídez</small></button>
+            <button class="op" data-e="envio" aria-pressed="false"><b>Envío</b><small>Te avisan el costo</small></button>
+          </div>
+          <div id="envF" hidden>
+            <label class="lbl" for="dir">Dirección y barrio</label>
+            <input class="field" id="dir" autocomplete="street-address" placeholder="Ej: Av. Benavídez 1234, Benavídez">
+          </div>
+          <div class="two-f">
+            <div><label class="lbl" for="nom">Tu nombre</label><input class="field" id="nom" autocomplete="given-name" placeholder="Ej: Caro"></div>
+            <div><label class="lbl" for="tel">Tu WhatsApp</label><input class="field" id="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345-6789"></div>
+          </div>
+          <div class="sum" id="sum"></div>
+          <p class="err" id="err" hidden></p>
+          <div class="nav"><button class="btn g" id="back">Volver</button><button class="btn wa" id="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>Mandar a Ohana</button></div>
+          <p class="note">Es una muestra: no se envía ningún mensaje.</p>
+        </div>
+      </div>
+
+      <div class="view" id="v3">
+        <div class="done">
+          <div class="ck"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>¡Pedido enviado!</h3>
+          <p id="doneTx"></p>
+          <div class="nav" style="margin-top:0"><button class="btn g" id="again">Armar otro</button><button class="btn p" id="see">Ver cómo le llega</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="llega">
+  <div class="wrap">
+    <h2>Y a Ohana le llega <span class="u">así de ordenado.</span></h2>
+    <p class="sub">Con todo lo que pidió, la fecha del cumple, la temática y si lo retira o va con envío. Y en tu lista los pedidos quedan acomodados por fecha, así sabés qué preparar primero.</p>
+    <div class="duo">
+      <div class="phone" aria-label="Ejemplo del mensaje que le llega a Ohana">
+        <div class="scr">
+          <div class="wtop"><span class="mark" aria-hidden="true"><b>OHANA</b><em></em></span><div><b>Pedidos Ohana</b><small>pedido armado desde el catálogo</small></div></div>
+          <div class="chat" id="chat"><span class="day-h">Hoy</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="board">
+          <h3><span>Tus pedidos por fecha</span><small>ordenados por el día del evento</small></h3>
+          <div id="board"></div>
+        </div>
+        <ul class="gains">
+          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>No preguntás todo de nuevo</b><span>Cantidades, temática, fecha y entrega vienen en el mismo mensaje.</span></div></li>
+          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>El total ya está hecho</b><span>El cliente ve cuánto sale antes de mandarlo, sin pedirte precio por precio.</span></div></li>
+          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Los precios los cambiás vos</b><span>Subís una promo o marcás algo agotado desde el celu y se actualiza al instante.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk r">
+  <div class="wrap">
+    <h2>Con todo lo que ya tenés en el local.</h2>
+    <p class="sub">El catálogo se arma con tus rubros y tus promos, como la de Pascua o las bandejas de la Semana de la Dulzura. Lo cargamos nosotros la primera vez.</p>
+    <div class="rub" id="rub"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">Ohana Cotillón</b> · cotillón y repostería · Lavalle 1683, Benavídez · <a href="https://www.instagram.com/ohana.cotillon.reposteria/" target="_blank" rel="noopener">@ohana.cotillon.reposteria</a></div>
+    <div class="credit">Ejemplo hecho por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a> para Ohana Cotillón. Los rubros y productos salen de su Instagram. Los precios marcados "de tu post" son los que Ohana publicó; los marcados "ejemplo", igual que las temáticas, los pedidos y los clientes, son de muestra. No se envía ningún mensaje.</div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>"$"+Math.round(n).toLocaleString("es-AR");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// guirnalda
+(()=>{const cols=["#e5508a","#53c1d6","#ffcf5c","#b79cf0","#7fd8b5","#f59bbb"];const g=$("#garland");let h="";for(let i=0;i<70;i++){const x=i*22+6;const y=10+Math.sin(i/70*Math.PI*6)*0;h+=`<i style="--c:${cols[i%cols.length]};left:${x}px;top:${y}px;animation-delay:${-(i%7)*.45}s"></i>`;}g.innerHTML=h;})();
+
+// íconos dibujados
+const I={
+ vaso:'<path d="M14 10h20l-3 28H17z" fill="#fff" stroke="#53c1d6" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 18h16l-2 18H18z" fill="#d9f3f8"/><circle cx="24" cy="26" r="4" fill="#e5508a"/>',
+ abanico:'<path d="M24 38L8 18a22 22 0 0 1 32 0z" fill="#f9cfdd" stroke="#e5508a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 38L14 13M24 38V10M24 38l10-25" stroke="#e5508a" stroke-width="2"/><circle cx="24" cy="38" r="3" fill="#1f2560"/>',
+ globo:'<ellipse cx="19" cy="18" rx="10" ry="12" fill="#e5508a"/><ellipse cx="30" cy="21" rx="9" ry="11" fill="#53c1d6"/><path d="M19 30c1 5-2 8 1 12M30 32c-1 4 2 7-1 10" stroke="#1f2560" stroke-width="1.6" fill="none"/><ellipse cx="15" cy="13" rx="2.5" ry="4" fill="#fff" opacity=".55"/>',
+ guirnalda:'<path d="M4 12q20 10 40 0" stroke="#1f2560" stroke-width="2" fill="none"/><path d="M8 14h5l-1 20h-3zM17 17h5l-1 22h-3zM26 17h5l-1 22h-3zM35 14h5l-1 20h-3z" fill="#e5508a"/><path d="M17 17h5l-1 22h-3z" fill="#53c1d6"/><path d="M26 17h5l-1 22h-3z" fill="#ffcf5c"/><path d="M35 14h5l-1 20h-3z" fill="#b79cf0"/>',
+ vela:'<path d="M17 18c0-5 4-8 8-8s7 3 7 7c0 6-9 9-9 16h9" fill="none" stroke="#e5508a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 3c3 3 1 5 0 5s-3-2 0-5z" fill="#ffcf5c"/><path d="M14 42h22" stroke="#1f2560" stroke-width="3" stroke-linecap="round"/>',
+ bonete:'<path d="M24 6L12 40h24z" fill="#53c1d6"/><path d="M18 23l12 6M15 32l18 6M21 14l6 4" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="6" r="4" fill="#ffcf5c"/>',
+ pinata:'<rect x="9" y="12" width="30" height="27" rx="13" fill="#c9a27e"/><circle cx="14" cy="14" r="4" fill="#a7805d"/><circle cx="34" cy="14" r="4" fill="#a7805d"/><ellipse cx="24" cy="30" rx="8" ry="6" fill="#8c6646"/><circle cx="18" cy="23" r="1.8" fill="#1f2560"/><circle cx="30" cy="23" r="1.8" fill="#1f2560"/><path d="M33 33c4-4 9-1 6 3-2 3-6 4-6 4z" fill="#e5508a"/><path d="M9 39h30" stroke="#ffcf5c" stroke-width="3"/><path d="M12 39v5M18 39v5M24 39v5M30 39v5M36 39v5" stroke="#e5508a" stroke-width="2"/>',
+ choco:'<rect x="10" y="8" width="28" height="34" rx="3" fill="#6b3b22"/><path d="M10 19h28M10 30h28M24 8v34" stroke="#4d2814" stroke-width="2"/><path d="M10 8h28v8L10 30z" fill="#e5508a" opacity=".9"/>',
+ confites:'<path d="M12 14h24v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#fff" stroke="#b79cf0" stroke-width="2.5"/><rect x="10" y="8" width="28" height="7" rx="3" fill="#b79cf0"/><circle cx="18" cy="24" r="2.6" fill="#e5508a"/><circle cx="26" cy="21" r="2.6" fill="#53c1d6"/><circle cx="30" cy="30" r="2.6" fill="#ffcf5c"/><circle cx="20" cy="33" r="2.6" fill="#7fd8b5"/><circle cx="25" cy="28" r="2.6" fill="#b79cf0"/>',
+ azucar:'<path d="M13 12h22l3 30H10z" fill="#fff" stroke="#1f2560" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 12l4-5h14l4 5" fill="#f9cfdd" stroke="#1f2560" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 25h14M17 31h10" stroke="#53c1d6" stroke-width="3" stroke-linecap="round"/>',
+ crema:'<path d="M18 6h12v6l4 6v22a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V18l4-6z" fill="#fff" stroke="#53c1d6" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="22" width="20" height="10" fill="#d9f3f8"/><path d="M18 6h12" stroke="#1f2560" stroke-width="4"/>',
+ corona:'<path d="M8 34l3-20 8 9 5-13 5 13 8-9 3 20z" fill="none" stroke="#d8a93b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="11" cy="13" r="3" fill="#fff" stroke="#d8a93b"/><circle cx="24" cy="9" r="3.4" fill="#fff" stroke="#d8a93b"/><circle cx="37" cy="13" r="3" fill="#fff" stroke="#d8a93b"/><path d="M8 37h32" stroke="#d8a93b" stroke-width="3"/><circle cx="16" cy="37" r="2.4" fill="#fff" stroke="#d8a93b"/><circle cx="24" cy="37" r="2.4" fill="#fff" stroke="#d8a93b"/><circle cx="32" cy="37" r="2.4" fill="#fff" stroke="#d8a93b"/>',
+ molde:'<ellipse cx="24" cy="25" rx="11" ry="15" fill="#d9f3f8" stroke="#53c1d6" stroke-width="2.5"/><path d="M15 22q9 6 18 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 30l5-3 5 3 5-3 5 3" stroke="#e5508a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>',
+ bandeja:'<rect x="6" y="14" width="36" height="24" rx="5" fill="#f9cfdd" stroke="#e5508a" stroke-width="2.5"/><rect x="11" y="19" width="10" height="7" rx="2" fill="#6b3b22"/><circle cx="29" cy="23" r="4" fill="#1f2560"/><rect x="11" y="29" width="12" height="5" rx="2" fill="#ffcf5c"/><path d="M28 31l4-3 4 3-4 3z" fill="#53c1d6"/><path d="M18 8l6 6 6-6" stroke="#e5508a" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ taza:'<path d="M10 14h22v18a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z" fill="#fff" stroke="#1f2560" stroke-width="2.5"/><path d="M32 18h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#1f2560" stroke-width="2.5"/><path d="M21 31s-6-3.5-6-7a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 3.5-6 7-6 7z" fill="#e5508a"/>',
+ tarjeta:'<rect x="7" y="12" width="34" height="26" rx="3" fill="#fff" stroke="#53c1d6" stroke-width="2.5"/><path d="M7 15l17 12 17-12" fill="none" stroke="#53c1d6" stroke-width="2.5" stroke-linejoin="round"/><circle cx="35" cy="14" r="6" fill="#ffcf5c"/><path d="M33 14l1.5 1.5L37.5 12" stroke="#1f2560" stroke-width="1.8" fill="none"/>',
+ vinilo:'<rect x="8" y="10" width="32" height="28" rx="4" fill="#efe6ff"/><path d="M14 31l6-8 5 5 4-4 6 7z" fill="#b79cf0"/><circle cx="18" cy="18" r="3" fill="#ffcf5c"/><path d="M40 10l-8 0 8 8z" fill="#fff" stroke="#b79cf0" stroke-width="1.5"/>',
+ pascua:'<ellipse cx="24" cy="26" rx="12" ry="15" fill="#8a4d2b"/><path d="M13 22q11 6 22 0M12.5 29q11.5 6 23 0" stroke="#e5508a" stroke-width="3" fill="none"/><circle cx="18" cy="17" r="1.6" fill="#ffcf5c"/><circle cx="29" cy="35" r="1.6" fill="#53c1d6"/>'
+};
+const ico=(k,bg)=>`<span class="ic" style="--bg:${bg}"><svg viewBox="0 0 48 48" aria-hidden="true">${I[k]}</svg></span>`;
+
+// catálogo. real:true = precio publicado por Ohana en IG/Facebook
+const CATS=[
+ {id:"cot",n:"Cotillón",c:"#e5508a",bg:"#fde4ec"},
+ {id:"pin",n:"Piñatas",c:"#c9a27e",bg:"#f6ece2"},
+ {id:"rep",n:"Repostería",c:"#53c1d6",bg:"#d9f3f8"},
+ {id:"reg",n:"Regalos",c:"#b79cf0",bg:"#efe6ff"},
+ {id:"pro",n:"Promos",c:"#ffcf5c",bg:"#fff3d1"}
+];
+const P=[
+ {id:"vasos",c:"cot",n:"Vasos transparentes",d:"Ideales para personalizar",i:"vaso",real:true,v:[["Unidad",1200],["Pack x5",5300]]},
+ {id:"abanicos",c:"cot",n:"Abanicos personalizados",d:"Para decorar el evento",i:"abanico",p:2500},
+ {id:"globos",c:"cot",n:"Globos de látex x25",d:"Colores a elección",i:"globo",p:4800},
+ {id:"guir",c:"cot",n:"Guirnalda de flecos",d:"3 metros, colores surtidos",i:"guirnalda",p:3900},
+ {id:"vela",c:"cot",n:"Vela número",d:"Del 0 al 9",i:"vela",p:2200},
+ {id:"bonetes",c:"cot",n:"Bonetes x10",d:"Con la temática del cumple",i:"bonete",p:3600},
+ {id:"pinata",c:"pin",n:"Piñata personalizada",d:"La hacen con la temática que elijas",i:"pinata",p:22000},
+ {id:"pinatam",c:"pin",n:"Piñata mediana",d:"Lista para llevar",i:"pinata",p:14000},
+ {id:"choco",c:"rep",n:"Chocolate Mapsa ½ kg",d:"Para bañar y moldear",i:"choco",p:7900},
+ {id:"conf",c:"rep",n:"Confites frutales 300 g",d:"Para decorar tortas y cupcakes",i:"confites",p:2800},
+ {id:"azu",c:"rep",n:"Azúcar impalpable 300 g",d:"",i:"azucar",p:1600},
+ {id:"crema",c:"rep",n:"Crema para batir",d:"La de la heladera del local",i:"crema",p:4500},
+ {id:"corona",c:"rep",n:"Corona de perlas",d:"Topper dorado para la torta",i:"corona",p:6500},
+ {id:"placa",c:"rep",n:"Placa de moldes",d:"Huevos, paletas y bombones",i:"molde",p:1900},
+ {id:"bandeja",c:"reg",n:"Bandeja candy",d:"Alfajor, Oreo bañada, Rhodesia, Tita, caramelo y gomita",i:"bandeja",p:6900},
+ {id:"taza",c:"reg",n:"Taza personalizada",d:"Con frase o foto",i:"taza",p:9500},
+ {id:"vinilo",c:"reg",n:"Vinilo personalizado",d:"Para tazas, botellas o cajas",i:"vinilo",p:1500},
+ {id:"tarj",c:"reg",n:"Tarjeta de dedicatoria",d:"",i:"tarjeta",p:800},
+ {id:"pascua",c:"pro",n:"Promo Pascua",d:"Placa de huevo N°10, placa de paletas conejito, ½ kg de chocolate Mapsa, 300 g de confites, 300 g de azúcar impalpable y 10 palitos",i:"pascua",real:true,p:15000}
+];
+const S={cat:"cot",q:{},vsel:{},day:null,tem:null,ent:"retiro"};
+P.forEach(p=>{if(p.v)S.vsel[p.id]=0;});
+const key=(p,vi)=>p.v?`${p.id}:${vi}`:p.id;
+const priceOf=(p,vi)=>p.v?p.v[vi][1]:p.p;
+const nameOf=(p,vi)=>p.v?`${p.n} · ${p.v[vi][0]}`:p.n;
+
+$("#cats").innerHTML=CATS.map(c=>`<button class="cat" data-c="${c.id}" style="--c:${c.c}" aria-pressed="${c.id===S.cat}"><span class="dot"></span>${c.n}</button>`).join("");
+$("#cats").addEventListener("click",e=>{const b=e.target.closest(".cat");if(!b)return;S.cat=b.dataset.c;document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed",x===b));drawList();});
+
+function item(p){
+  const cat=CATS.find(c=>c.id===p.c);const vi=S.vsel[p.id]||0;const k=key(p,vi);const n=S.q[k]||0;
+  return `<div class="it${n?" has":""}" data-id="${p.id}">${ico(p.i,cat.bg)}<div><b>${p.n}</b>${p.d?`<span class="d">${p.d}</span>`:""}
+  ${p.v?`<div class="var">${p.v.map((v,i)=>`<button data-vi="${i}" aria-pressed="${i===vi}">${v[0]}</button>`).join("")}</div>`:""}
+  <div class="pr num">${fmt(priceOf(p,vi))}<span class="tag${p.real?" real":""}">${p.real?"de tu post":"ejemplo"}</span></div></div>
+  <div class="qty${n?"":" zero"}"><button class="rm" aria-label="Quitar uno">−</button><output>${n}</output><button class="add" aria-label="Sumar uno">+</button></div></div>`;
+}
+function drawList(){$("#list").innerHTML=P.filter(p=>p.c===S.cat).map(item).join("");}
+$("#list").addEventListener("click",e=>{
+  const row=e.target.closest(".it");if(!row)return;const p=P.find(x=>x.id===row.dataset.id);
+  const vb=e.target.closest(".var button");
+  if(vb){S.vsel[p.id]=+vb.dataset.vi;row.outerHTML=item(p);return;}
+  const vi=S.vsel[p.id]||0;const k=key(p,vi);
+  if(e.target.closest(".add"))S.q[k]=(S.q[k]||0)+1;
+  else if(e.target.closest(".rm"))S.q[k]=Math.max(0,(S.q[k]||0)-1);
+  else return;
+  if(!S.q[k])delete S.q[k];
+  const sel=e.target.closest(".add")?".add":".rm";
+  row.outerHTML=item(p);
+  const nr=$(`.it[data-id="${p.id}"] ${sel}`)||$(`.it[data-id="${p.id}"] .add`);nr&&nr.focus({preventScroll:true});
+  cart();
+});
+function lines(){return Object.entries(S.q).map(([k,n])=>{const[id,vi]=k.split(":");const p=P.find(x=>x.id===id);return{n,name:nameOf(p,+vi||0),sub:priceOf(p,+vi||0)*n};});}
+const total=()=>lines().reduce((a,l)=>a+l.sub,0);
+function cart(){const c=lines().reduce((a,l)=>a+l.n,0);$("#cnt").textContent=c;$("#tt").textContent=fmt(total());$("#toCheck").disabled=!c;}
+
+// vistas
+function view(n){
+  ["#v1","#v2","#v3"].forEach((v,i)=>$(v).classList.toggle("on",i===n-1));
+  $("#st2").classList.toggle("on",n>1);
+  $("#vt").textContent=n===1?"Armá tu pedido":n===2?"Tu pedido":"Listo";
+  $("#vs").textContent=n===1?"Paso 1 de 2 · tocá + para sumar":n===2?"Paso 2 de 2 · fecha y entrega":"Le llegó a Ohana";
+  const r=$("#app").getBoundingClientRect();if(r.top<0)$("#app").scrollIntoView({block:"start"});
+}
+$("#toCheck").onclick=()=>{drawSum();view(2);};
+$("#back").onclick=()=>view(1);
+
+// fechas: próximos días, sin domingos (el local cierra)
+const DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];const DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const days=[];{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1);while(days.length<10){if(d.getDay()!==0)days.push(new Date(d));d.setDate(d.getDate()+1);}}
+const dlabel=d=>`${DL[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+$("#days").innerHTML=days.map((d,i)=>`<button class="day" data-i="${i}" aria-pressed="false"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("es-AR",{month:"short"}).replace(".","")}</small></button>`).join("");
+$("#days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=days[+b.dataset.i];document.querySelectorAll(".day").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#err").hidden=true;});
+const TEM=["Carpincho","Payaso","Unicornio","Dinosaurios","Fútbol","Sin temática"];
+$("#tem").innerHTML=TEM.map(t=>`<button class="chip" aria-pressed="false">${t}</button>`).join("");
+$("#tem").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.tem=b.textContent;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+document.querySelectorAll(".op").forEach(b=>b.onclick=()=>{S.ent=b.dataset.e;document.querySelectorAll(".op").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#envF").hidden=S.ent!=="envio";});
+function drawSum(){$("#sum").innerHTML=lines().map(l=>`<div class="row"><span>${l.n} × ${esc(l.name)}</span><b class="num">${fmt(l.sub)}</b></div>`).join("")+`<div class="tot"><span>Total${S.ent==="envio"?" + envío":""}</span><b class="num">${fmt(total())}</b></div>`;}
+document.querySelectorAll(".op").forEach(b=>b.addEventListener("click",drawSum));
+
+const hhmm=()=>{const n=new Date();return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");};
+function msg(o){
+  return `<b>🎉 Pedido nuevo · ${esc(o.nom)}</b>\n<b>Para el ${esc(dlabel(o.day))}</b>${o.tem?`\nTemática: ${esc(o.tem)}`:""}\n\n${o.lines.map(l=>`• ${l.n} × ${esc(l.name)} · ${fmt(l.sub)}`).join("\n")}\n\n<b>Total: ${fmt(o.tot)}</b>\n${o.ent==="envio"?`🚚 Envío a ${esc(o.dir||"(dirección)")}. ¿Cuánto sale el envío?`:"🏠 Retira en el local"}${o.tel?`\n📱 ${esc(o.tel)}`:""}<span class="t">${hhmm()}</span>`;
+}
+$("#send").onclick=()=>{
+  const nom=$("#nom").value.trim();const dir=$("#dir").value.trim();
+  const er=!S.day?"Elegí la fecha del evento.":!nom?"Escribí tu nombre.":(S.ent==="envio"&&!dir)?"Escribí la dirección para el envío.":"";
+  if(er){$("#err").textContent=er;$("#err").hidden=false;return;}
+  const o={nom,day:S.day,tem:S.tem&&S.tem!=="Sin temática"?S.tem:null,lines:lines(),tot:total(),ent:S.ent,dir,tel:$("#tel").value.trim(),isNew:true};
+  const b=document.createElement("div");b.className="bub new";b.innerHTML=msg(o);
+  document.querySelectorAll("#chat .bub.new").forEach(x=>x.classList.remove("new"));$("#chat").append(b);
+  ORD.forEach(x=>x.isNew=false);ORD.push({d:o.day,n:nom,what:o.lines.map(l=>`${l.n} ${l.name.toLowerCase()}`).join(", "),tot:o.tot,ent:o.ent,tem:o.tem,isNew:true});
+  drawBoard();
+  $("#doneTx").textContent=`Para el ${dlabel(o.day)}, ${o.ent==="envio"?"con envío":"para retirar en el local"}. Total ${fmt(o.tot)}${o.ent==="envio"?" más el envío":""}. Ohana te confirma por WhatsApp.`;
+  view(3);
+};
+$("#again").onclick=()=>{S.q={};S.day=null;S.tem=null;document.querySelectorAll(".day,.chip").forEach(x=>x.setAttribute("aria-pressed","false"));$("#nom").value="";$("#tel").value="";$("#dir").value="";cart();drawList();view(1);};
+$("#see").onclick=()=>$("#llega").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+
+// pedidos de ejemplo
+const ORD=[
+ {d:days[1],n:"Vale",what:"piñata personalizada, 2 packs de vasos, bonetes, vela",tot:38400,ent:"retiro",tem:"Carpincho"},
+ {d:days[1],n:"Martín",what:"3 bandejas candy, 3 tarjetas",tot:23100,ent:"envio"},
+ {d:days[3],n:"Sole",what:"chocolate Mapsa, confites, corona de perlas",tot:17200,ent:"retiro"},
+ {d:days[6],n:"Lu",what:"globos x25, guirnalda, vela número",tot:10900,ent:"envio",tem:"Unicornio"}
+];
+function drawBoard(){
+  const s=[...ORD].sort((a,b)=>a.d-b.d);const g={};s.forEach(o=>{const k=o.d.toDateString();(g[k]=g[k]||[]).push(o);});
+  $("#board").innerHTML=Object.values(g).map(list=>`<div class="grp"><p>${cap(dlabel(list[0].d))}</p>${list.map(o=>`<div class="od${o.isNew?" new":""}"><b>${esc(o.n)}${o.tem?` · ${esc(o.tem)}`:""}</b><span class="tot num">${fmt(o.tot)}</span><span><i class="pill ${o.ent==="envio"?"en":"re"}">${o.ent==="envio"?"Envío":"Retira"}</i>${esc(o.what)}</span></div>`).join("")}</div>`).join("");
+}
+drawBoard();
+// mensaje de ejemplo inicial
+(()=>{const o={nom:"Vale",day:days[1],tem:"Carpincho",lines:[{n:1,name:"Piñata personalizada",sub:22000},{n:2,name:"Vasos transparentes · Pack x5",sub:10600},{n:1,name:"Bonetes x10",sub:3600},{n:1,name:"Vela número",sub:2200}],tot:38400,ent:"retiro"};const b=document.createElement("div");b.className="bub";b.innerHTML=msg(o);$("#chat").append(b);})();
+
+// rubros
+$("#rub").innerHTML=[
+ ["globo","#fde4ec","Cotillón","Globos, guirnaldas, velas, bonetes, vasos y abanicos personalizados"],
+ ["pinata","#f6ece2","Piñatas","Personalizadas con la temática del cumple"],
+ ["confites","#d9f3f8","Repostería","Chocolate, confites, cremas, moldes y toppers"],
+ ["taza","#efe6ff","Regalos","Bandejas candy, tazas, vinilos y tarjetas"],
+ ["pascua","#fff3d1","Promos","Pascua, Día del Padre, Día de la Madre y lo que vayas armando"]
+].map(r=>`<div>${ico(r[0],r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`).join("");
+
+drawList();cart();
+</script>
+</body>
+</html>
