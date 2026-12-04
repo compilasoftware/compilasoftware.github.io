@@ -199,6 +199,39 @@ h2 .u{color:var(--fucsia)}
 .rub b{font-family:var(--disp);font-size:19px;display:block}
 .rub span{color:var(--dim);font-size:14.5px;line-height:1.4;display:block;margin-top:3px}
 
+/* agotado en el catálogo */
+.it.out{background:#faf8fb}
+.it.out .ic,.it.out b,.it.out .pr{opacity:.5}
+.tag.out{background:#ffe1e9;color:var(--fucsia2)}
+.tag.upd{background:#e2f6ec;color:#16794f}
+.soldout{font-size:13px;font-weight:700;color:var(--fucsia2);white-space:nowrap}
+
+/* editor */
+.blk.w{background:#fff}
+.incl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#18788a;background:var(--celeste2);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+.ed-duo{align-items:start}
+.ed{max-width:420px;width:100%;margin:0 auto;box-shadow:0 30px 60px -34px rgba(31,37,96,.4),0 0 0 1.5px var(--line)}
+.elist{padding:0 12px;display:grid;gap:8px}
+.er{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:8px 10px 8px 8px}
+.er .ic{width:44px;height:44px;border-radius:12px}.er .ic svg{width:32px;height:32px}
+.er.off{background:#faf8fb}.er.off .ic{opacity:.5}
+.er b{display:block;font-size:14.5px;line-height:1.25}
+.prs{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.pi{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 8px;height:34px}
+.pi:focus-within{border-color:var(--celeste)}
+.pi span{color:var(--dim);font-size:13px;margin-right:2px;white-space:nowrap}
+.pi input{border:0;outline:0;width:68px;font-weight:700;font-size:15px;background:transparent;padding:0}
+.sw{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:2px;font-size:11.5px;font-weight:700;color:var(--ok);min-width:62px}
+.sw i{width:44px;height:26px;border-radius:99px;background:var(--ok);position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked="false"]{color:var(--fucsia2)}
+.sw[aria-checked="false"] i{background:#e4dbe6}.sw[aria-checked="false"] i::after{left:3px}
+.add-p{width:100%;background:var(--crema);border:1.5px dashed #d9c9d9;color:var(--marino)}
+.newp{border-top:1.5px solid var(--line);margin-top:12px}
+.toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;background:var(--marino);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:9px 16px;white-space:nowrap;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.see-cat{background:var(--marino);color:#fff;margin-top:22px;flex:none;width:auto}
+
 footer{background:var(--marino);color:#c9cbe6;padding:34px 0 42px;font-size:14.5px}
 footer .wrap{display:grid;gap:12px}
 footer a{color:var(--sol)}
@@ -302,8 +335,50 @@ footer .credit{font-size:13px;color:#a2a5cc;max-width:54em}
         <ul class="gains">
           <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>No preguntás todo de nuevo</b><span>Cantidades, temática, fecha y entrega vienen en el mismo mensaje.</span></div></li>
           <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>El total ya está hecho</b><span>El cliente ve cuánto sale antes de mandarlo, sin pedirte precio por precio.</span></div></li>
-          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Los precios los cambiás vos</b><span>Subís una promo o marcás algo agotado desde el celu y se actualiza al instante.</span></div></li>
+          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Sabés cómo lo recibe</b><span>Si lo retira en el local o va con envío, y a qué dirección.</span></div></li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk w" id="editar">
+  <div class="wrap">
+    <span class="incl">Incluido en el plan base</span>
+    <h2>Y el catálogo <span class="u">lo manejás vos.</span></h2>
+    <p class="sub">Desde el celu cambiás un precio, marcás lo que se agotó y sumás lo que te entra nuevo. El catálogo de arriba se actualiza en el momento: probalo acá.</p>
+    <div class="duo ed-duo">
+      <div class="app ed" aria-label="Ejemplo del editor del catálogo">
+        <div class="ahd">
+          <span class="mark" aria-hidden="true"><b>OHANA</b><em>Cotillón</em></span>
+          <div><b class="n">Tu catálogo</b><small>Modo edición · solo lo ves vos</small></div>
+        </div>
+        <div class="cats" id="ecats" role="group" aria-label="Rubros a editar"></div>
+        <div class="elist" id="elist"></div>
+        <div class="pad" style="padding-top:8px">
+          <button class="btn add-p" id="openNew" aria-expanded="false">+ Sumar un producto</button>
+          <form class="newp" id="newp" hidden>
+            <label class="lbl" for="npN">Nombre</label>
+            <input class="field" id="npN" placeholder="Ej: Cortinas metalizadas" maxlength="40">
+            <span class="lbl">Rubro</span>
+            <div class="chips" id="npC"></div>
+            <div class="two-f">
+              <div><label class="lbl" for="npP">Precio</label><input class="field" id="npP" inputmode="numeric" placeholder="Ej: 3500"></div>
+              <div><label class="lbl" for="npD">Detalle <small>(opcional)</small></label><input class="field" id="npD" placeholder="Ej: 1 metro" maxlength="50"></div>
+            </div>
+            <p class="err" id="npE" hidden></p>
+            <div class="nav"><button type="button" class="btn g" id="npX">Cancelar</button><button type="submit" class="btn p">Guardar</button></div>
+          </form>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div>
+        <ul class="gains" style="margin-top:0">
+          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Cambiás un precio y listo</b><span>Lo escribís y el cliente ya ve el nuevo. Nada de avisar uno por uno.</span></div></li>
+          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Agotado o disponible, con un toque</b><span>Lo agotado se sigue viendo pero no se puede pedir. Cuando te entra, lo volvés a prender.</span></div></li>
+          <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Sumás lo nuevo cuando llega</b><span>Una promo del Día de la Madre, una temática nueva o lo que traigas: nombre, rubro, precio y aparece.</span></div></li>
+        </ul>
+        <button class="btn see-cat" id="seeCat">Ver cómo quedó el catálogo ↑</button>
       </div>
     </div>
   </div>
@@ -320,7 +395,7 @@ footer .credit{font-size:13px;color:#a2a5cc;max-width:54em}
 <footer>
   <div class="wrap">
     <div><b style="color:#fff">Ohana Cotillón</b> · cotillón y repostería · Lavalle 1683, Benavídez · <a href="https://www.instagram.com/ohana.cotillon.reposteria/" target="_blank" rel="noopener">@ohana.cotillon.reposteria</a></div>
-    <div class="credit">Ejemplo hecho por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a> para Ohana Cotillón. Los rubros y productos salen de su Instagram. Los precios marcados "de tu post" son los que Ohana publicó; los marcados "ejemplo", igual que las temáticas, los pedidos y los clientes, son de muestra. No se envía ningún mensaje.</div>
+    <div class="credit">Ejemplo hecho por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a> para Ohana Cotillón. Los rubros y productos salen de su Instagram. Los precios marcados "de tu post" son los que Ohana publicó; los marcados "ejemplo", igual que las temáticas, los pedidos y los clientes, son de muestra. Los cambios que hagas en el editor quedan solo en tu pantalla. No se envía ningún mensaje.</div>
   </div>
 </footer>
 
@@ -395,10 +470,11 @@ $("#cats").addEventListener("click",e=>{const b=e.target.closest(".cat");if(!b)r
 
 function item(p){
   const cat=CATS.find(c=>c.id===p.c);const vi=S.vsel[p.id]||0;const k=key(p,vi);const n=S.q[k]||0;
-  return `<div class="it${n?" has":""}" data-id="${p.id}">${ico(p.i,cat.bg)}<div><b>${p.n}</b>${p.d?`<span class="d">${p.d}</span>`:""}
+  const tag=p.out?'<span class="tag out">agotado</span>':p.upd?`<span class="tag upd">${p.upd}</span>`:`<span class="tag${p.real?" real":""}">${p.real?"de tu post":"ejemplo"}</span>`;
+  return `<div class="it${n?" has":""}${p.out?" out":""}" data-id="${p.id}">${ico(p.i,cat.bg)}<div><b>${esc(p.n)}</b>${p.d?`<span class="d">${esc(p.d)}</span>`:""}
   ${p.v?`<div class="var">${p.v.map((v,i)=>`<button data-vi="${i}" aria-pressed="${i===vi}">${v[0]}</button>`).join("")}</div>`:""}
-  <div class="pr num">${fmt(priceOf(p,vi))}<span class="tag${p.real?" real":""}">${p.real?"de tu post":"ejemplo"}</span></div></div>
-  <div class="qty${n?"":" zero"}"><button class="rm" aria-label="Quitar uno">−</button><output>${n}</output><button class="add" aria-label="Sumar uno">+</button></div></div>`;
+  <div class="pr num">${fmt(priceOf(p,vi))}${tag}</div></div>
+  ${p.out?'<span class="soldout">Sin stock</span>':`<div class="qty${n?"":" zero"}"><button class="rm" aria-label="Quitar uno">−</button><output>${n}</output><button class="add" aria-label="Sumar uno">+</button></div>`}</div>`;
 }
 function drawList(){$("#list").innerHTML=P.filter(p=>p.c===S.cat).map(item).join("");}
 $("#list").addEventListener("click",e=>{
@@ -486,6 +562,53 @@ $("#rub").innerHTML=[
  ["taza","#efe6ff","Regalos","Bandejas candy, tazas, vinilos y tarjetas"],
  ["pascua","#fff3d1","Promos","Pascua, Día del Padre, Día de la Madre y lo que vayas armando"]
 ].map(r=>`<div>${ico(r[0],r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`).join("");
+
+// editor del catálogo
+const DEF_I={cot:"globo",pin:"pinata",rep:"confites",reg:"taza",pro:"pascua"};
+let ecat="cot",npCat="cot",nid=0;
+$("#ecats").innerHTML=CATS.map(c=>`<button class="cat" data-c="${c.id}" style="--c:${c.c}" aria-pressed="${c.id===ecat}"><span class="dot"></span>${c.n}</button>`).join("");
+$("#ecats").addEventListener("click",e=>{const b=e.target.closest(".cat");if(!b)return;ecat=b.dataset.c;$("#ecats").querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed",x===b));drawEd();});
+function erow(p){
+  const cat=CATS.find(c=>c.id===p.c);
+  const prs=p.v?p.v.map((v,i)=>`<label class="pi"><span>${v[0]} $</span><input inputmode="numeric" data-vi="${i}" value="${v[1]}" aria-label="Precio ${esc(p.n)} ${v[0]}"></label>`).join(""):`<label class="pi"><span>$</span><input inputmode="numeric" value="${p.p}" aria-label="Precio ${esc(p.n)}"></label>`;
+  return `<div class="er${p.out?" off":""}" data-id="${p.id}">${ico(p.i,cat.bg)}<div><b>${esc(p.n)}</b><div class="prs">${prs}</div></div><button class="sw" role="switch" aria-checked="${!p.out}" aria-label="${esc(p.n)} disponible"><i></i>${p.out?"Agotado":"Disponible"}</button></div>`;
+}
+function drawEd(){$("#elist").innerHTML=P.filter(p=>p.c===ecat).map(erow).join("");}
+let tT;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("on"),1800);}
+function refresh(){drawList();cart();if($("#v2").classList.contains("on"))drawSum();}
+$("#elist").addEventListener("input",e=>{
+  const inp=e.target.closest(".pi input");if(!inp)return;const p=P.find(x=>x.id===inp.closest(".er").dataset.id);
+  const val=+inp.value.replace(/\D/g,"");if(inp.value!==String(val||""))inp.value=val||"";
+  if(!val)return;
+  if(p.v)p.v[+inp.dataset.vi][1]=val;else p.p=val;
+  p.upd="precio nuevo";refresh();
+});
+$("#elist").addEventListener("change",e=>{if(e.target.closest(".pi input"))toast("Precio actualizado en el catálogo");});
+$("#elist").addEventListener("click",e=>{
+  const sw=e.target.closest(".sw");if(!sw)return;const row=sw.closest(".er");const p=P.find(x=>x.id===row.dataset.id);
+  p.out=!p.out;
+  if(p.out)Object.keys(S.q).forEach(k=>{if(k.split(":")[0]===p.id)delete S.q[k];});
+  row.outerHTML=erow(p);$(`.er[data-id="${p.id}"] .sw`).focus({preventScroll:true});
+  refresh();toast(p.out?`${p.n}: agotado`:`${p.n}: disponible de nuevo`);
+});
+$("#npC").innerHTML=CATS.map(c=>`<button type="button" class="chip" data-c="${c.id}" aria-pressed="${c.id===npCat}">${c.n}</button>`).join("");
+$("#npC").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;npCat=b.dataset.c;$("#npC").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+const openNew=o=>{$("#newp").hidden=!o;$("#openNew").hidden=o;$("#openNew").setAttribute("aria-expanded",o);if(o){npCat=ecat;$("#npC").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===npCat));$("#npN").focus();}};
+$("#openNew").onclick=()=>openNew(true);
+$("#npX").onclick=()=>{openNew(false);$("#npE").hidden=true;};
+$("#newp").addEventListener("submit",e=>{
+  e.preventDefault();const n=$("#npN").value.trim();const pr=+$("#npP").value.replace(/\D/g,"");
+  const er=!n?"Escribí el nombre del producto.":!pr?"Poné el precio.":"";
+  if(er){$("#npE").textContent=er;$("#npE").hidden=false;return;}
+  $("#npE").hidden=true;
+  P.push({id:"n"+(++nid),c:npCat,n,d:$("#npD").value.trim(),i:DEF_I[npCat],p:pr,upd:"nuevo"});
+  $("#npN").value="";$("#npP").value="";$("#npD").value="";openNew(false);
+  ecat=npCat;$("#ecats").querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===ecat));drawEd();
+  S.cat=npCat;$("#cats").querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===S.cat));
+  refresh();toast(`${n} ya está en el catálogo`);
+});
+$("#seeCat").onclick=()=>{view(1);$("#app").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
+drawEd();
 
 drawList();cart();
 </script>
