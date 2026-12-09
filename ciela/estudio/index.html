@@ -73,10 +73,18 @@ textarea.fld{min-height:130px;resize:vertical;line-height:1.5}
 .up b{font-size:16px}.up small{display:block;color:var(--gris);font-size:14px}
 /* vista previa */
 .frame{background:#0e1220;padding:9px;border-radius:34px;box-shadow:0 30px 60px -28px rgba(29,39,66,.7);margin:0 auto;position:relative;max-width:330px}
-.frame canvas{width:100%;display:block;border-radius:26px;background:var(--noche)}
-.frame.post{border-radius:18px;max-width:380px}
-.frame.post canvas{border-radius:10px}
-.safe{position:absolute;inset:9px;border-radius:26px;pointer-events:none;display:none}
+.scr{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--noche);display:flex;flex-direction:column;justify-content:center}
+.frame canvas{width:100%;display:block;flex:none}
+.pt,.pb{display:none}
+.frame.post .scr{background:#fff;justify-content:flex-start;padding-top:12%}
+.frame.post .pt{display:flex;align-items:center;gap:7px;padding:0 10px 7px;font-size:11.5px;font-weight:700;color:#1d2742}
+.pt i{width:24px;height:24px;border-radius:50%;background:#1d2742 url(icono-192.png) center/cover;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #c9b27c;flex:none}
+.pt span{margin-left:auto;font-size:15px;letter-spacing:1px;color:#555b6e}
+.frame.post .pb{display:block;padding:8px 10px}
+.pb svg{width:19px;height:19px;margin-right:9px;vertical-align:middle}
+.pb p{margin:6px 0 0;height:7px;border-radius:4px;background:#e5e6ea}
+.pb p+p{width:62%}
+.safe{position:absolute;inset:0;border-radius:26px;pointer-events:none;display:none}
 .safe::before,.safe::after{content:"";position:absolute;left:0;right:0;background:repeating-linear-gradient(-45deg,rgba(220,70,70,.22) 0 8px,rgba(220,70,70,.1) 8px 16px)}
 .safe::before{top:0;height:13%;border-radius:26px 26px 0 0}
 .safe::after{bottom:0;height:17.5%;border-radius:0 0 26px 26px}
@@ -101,7 +109,7 @@ textarea.fld{min-height:130px;resize:vertical;line-height:1.5}
 .side,.col{display:contents}
 .b1{order:1}.b2{order:2}.b3{order:3}.frame{order:4}.b4{order:5}.b5{order:6}.instw{order:7}
 .frame{margin:4px auto}
-.frame{max-width:250px}.frame.post{max-width:300px}
+.frame{max-width:250px}
 .g2s{grid-template-columns:1fr}
 .asp .r{grid-template-columns:1fr;padding-right:34px}.asp .x{position:absolute;top:8px;right:6px}
 }
@@ -150,7 +158,7 @@ textarea.fld{min-height:130px;resize:vertical;line-height:1.5}
     </section>
   </div>
   <aside class="side">
-    <div class="frame" id="frame"><canvas id="cv" width="1080" height="1920" aria-label="Vista previa"></canvas><div class="safe" aria-hidden="true"></div></div>
+    <div class="frame" id="frame"><div class="scr"><div class="pt" aria-hidden="true"><i></i>ciela.astroytarot<span>···</span></div><canvas id="cv" width="1080" height="1920" aria-label="Vista previa"></canvas><div class="pb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2742" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#1d2742" stroke-width="2"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#1d2742" stroke-width="2"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><p></p><p></p></div><div class="safe" aria-hidden="true"></div></div></div>
     <div class="box b5" style="display:grid;gap:10px">
       <button class="btn n" id="share" hidden>Guardar o compartir</button>
       <button class="btn n" id="dl">Descargar la imagen</button>
