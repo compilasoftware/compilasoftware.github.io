@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Somos Barrio, del grano a tu taza</title>
+<meta name="description" content="Cómo se prepara un buen café, paso a paso, con el café de Somos Barrio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141b2b">
+<link rel="icon" href="../img/feca.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Geist:wght@400;500;600&display=swap">
+<style>
+/* Plan: la historia se dibuja como sus bolsas, con línea crema sobre azul noche.
+   El grano (feca) abre y cierra. Al final la página "se hace de día" y pasa al papel de su web, donde se pide. */
+:root{
+  --noche:#141b2b;--noche2:#1c2539;--crema:#f1dfb4;--crema2:#c9bb98;--dim:#8f8a7c;
+  --paper:#f3e8d6;--card:#fffaf1;--ink:#2c1a12;--ink2:#664c3e;--line:#dccab0;
+  --brick:#93391f;--brick-d:#782c16;--olive:#4b5330;--sun:#e2a948;
+  --disp:"Poppins",system-ui,sans-serif;--ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noche);color:var(--crema);font-family:var(--ui);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;background:var(--noche)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--sun);outline-offset:3px}
+
+/* aviso */
+.aviso{position:relative;z-index:45;font-size:12.5px;color:var(--crema2);text-align:center;padding:8px 16px;background:#0e1420}
+.aviso b{color:var(--crema);font-weight:600}
+.aviso a{color:var(--sun)}
+
+/* header fijo */
+.top{will-change:transform;position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:linear-gradient(var(--noche) 35%,rgba(20,27,43,0));transition:background .4s}
+.top img{height:30px;width:auto;filter:invert(.9) sepia(.35);transition:filter .4s}
+.top a.go{background:var(--crema);color:var(--noche);text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;transition:background .4s,color .4s}
+.top.light{background:linear-gradient(var(--paper) 35%,rgba(243,232,214,0))}
+.top.light img{filter:none}
+.top.light a.go{background:var(--ink);color:var(--paper)}
+
+/* progreso */
+.prog{will-change:transform;position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;padding:12px 28px 14px;font-size:13px;color:var(--crema2);background:linear-gradient(rgba(20,27,43,0),var(--noche) 70%);transition:opacity .4s}
+.prog b{color:var(--crema);font-weight:600}
+.prog .bar{flex:1;height:2px;background:rgba(241,223,180,.18);border-radius:2px;overflow:hidden}
+.prog .bar i{will-change:transform;display:block;height:100%;background:var(--sun);transform-origin:left;transform:scaleX(var(--g,0))}
+.prog.off{opacity:0;pointer-events:none}
+
+/* escenas */
+main{position:relative}
+.scene{position:relative}
+.stick{position:sticky;top:0;will-change:transform;contain:paint;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:80px 7vw 64px}
+.txt{max-width:30rem}
+.n{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--crema2);margin-bottom:18px}
+.n i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--crema2);border-radius:50%;font-weight:600;color:var(--crema);font-size:13px}
+h1,h2{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(30px,min(4.6vw,8.4vh),68px)}
+h2 .ln{display:block}
+.txt p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.6;color:var(--crema2);margin-top:18px;max-width:36ch}
+.txt p b{color:var(--crema);font-weight:500}
+.art{position:relative;height:100%;max-height:74svh;display:grid;place-items:center;min-height:0}
+.art svg{width:100%;height:100%;overflow:visible}
+.art{container-type:size}
+.sq{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.sq>svg,.sq>.ly{position:absolute;inset:0;width:100%;height:100%}
+.ly{will-change:transform,opacity;pointer-events:none}
+.ly svg{width:100%;height:100%;overflow:visible}
+#bean .bl{position:absolute;inset:0}
+
+/* lectura que cambia con el scroll */
+.read{margin-top:26px;border-top:1.5px solid rgba(241,223,180,.2);padding-top:16px;min-height:96px}
+.read .big{font-family:var(--disp);font-weight:600;font-size:clamp(24px,2.3vw,32px);color:var(--crema);letter-spacing:-.01em;line-height:1.15}
+.read .sm{font-size:15px;color:var(--crema2);margin-top:6px;line-height:1.5}
+.dots{display:inline-flex;gap:5px;vertical-align:middle;margin-left:10px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--crema)}
+.dots i.on{background:var(--crema)}
+.meter{display:flex;gap:28px;margin-top:6px}
+.meter div{contain:layout paint;min-width:3.2ch;font-family:var(--disp);font-weight:700;font-size:clamp(36px,min(5vw,9vh),74px);line-height:1;color:var(--crema);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.meter small{display:block;font-family:var(--ui);font-weight:400;font-size:14px;color:var(--crema2);letter-spacing:0;margin-top:6px}
+.scale{display:flex;gap:4px;margin-top:14px}
+.scale span{flex:1;font-size:12px;color:var(--dim);border-top:3px solid rgba(241,223,180,.16);padding-top:6px;transition:color .3s,border-color .3s;white-space:nowrap}
+.scale span.on{color:var(--crema);border-color:var(--sun)}
+
+/* hero */
+#s0{height:190vh}
+#s0 .stick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#s0 h1{font-size:clamp(48px,min(7.4vw,15vh),112px)}
+#s0 h1 span{display:block;will-change:transform}
+#s0 .txt{max-width:36rem}
+.hint{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:14px;color:var(--crema2)}
+.hint i{width:24px;height:38px;border:1.5px solid var(--crema2);border-radius:14px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--crema);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.feca{width:min(100%,520px);will-change:transform}
+.feca img{width:100%;height:auto}
+.ride-in{animation:rideIn 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rideIn{from{transform:translateX(-60vw)}}
+.road{position:absolute;left:-10vw;right:-10vw;bottom:9%;height:1.5px;background:repeating-linear-gradient(90deg,rgba(241,223,180,.35) 0 22px,transparent 22px 40px)}
+
+/* escenas: alturas */
+#s1{height:340vh}
+#s2{height:380vh}
+#s3{height:320vh}
+#s4{height:280vh}
+
+.flow{stroke:#8a5631;stroke-width:3.2;stroke-linecap:round}
+
+/* final: tu turno */
+#pedi{position:relative;background:var(--paper);color:var(--ink);padding:130px 7vw 60px}
+#pedi::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22vh;transform:translateY(-100%);background:linear-gradient(rgba(243,232,214,0),var(--paper));pointer-events:none}
+#pedi .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px;max-width:1180px;margin:0 auto 36px}
+#pedi h2{font-size:clamp(42px,5.4vw,80px);color:var(--ink)}
+#pedi .hd p{color:var(--ink2);font-size:17px;line-height:1.55;margin-top:14px;max-width:42ch}
+#pedi .hd img{width:min(30vw,230px);height:auto;filter:brightness(.25) sepia(1) hue-rotate(-10deg) saturate(2.2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1180px;margin:0 auto}
+.prod{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{aspect-ratio:16/11;display:grid;place-items:center;overflow:hidden}
+.prod .pic img{height:96%;width:auto;mix-blend-mode:multiply}
+.prod .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod .d{color:var(--ink2);font-size:15px;line-height:1.5}
+.prod .dots i{border-color:var(--ink);width:9px;height:9px}
+.prod .dots i.on{background:var(--ink)}
+.prod label{font-size:13px;color:var(--ink2);display:block;margin-bottom:4px}
+.prod .row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin-top:auto}
+.prod select{width:100%;padding:11px 32px 11px 12px;border:1.5px solid var(--line);border-radius:12px;background-color:#fff;-webkit-appearance:none;appearance:none;font-size:15px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232c1a12' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.prod .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.prod .pr{font-family:var(--disp);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brick);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 18px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:var(--brick-d)}
+.btn svg{width:18px;height:18px}
+.more{max-width:1180px;margin:30px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--olive);color:#f6efdc;border-radius:22px;padding:22px 26px}
+.more p{font-size:17px;line-height:1.45}
+.more p b{font-family:var(--disp);font-weight:600}
+.more a{background:#f6efdc;color:var(--olive);text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px}
+.nota{max-width:1180px;margin:46px auto 0;border-top:1.5px solid var(--line);padding-top:18px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.nota a{color:var(--brick)}
+
+@media (max-width:820px){
+  .top{padding:10px 16px}.top img{height:24px}.top a.go{font-size:13px;padding:8px 13px}
+  .prog{padding:10px 16px 12px;font-size:12px}
+  .stick{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:58px 20px 54px;align-items:stretch}
+  .art{order:-1;max-height:none}
+  .n{margin-bottom:8px;font-size:13px}.n i{width:26px;height:26px;font-size:12px}
+  h2{font-size:clamp(28px,8.4vw,40px)}
+  .txt p{font-size:15px;margin-top:8px;line-height:1.5}
+  .read{margin-top:12px;padding-top:10px;min-height:78px}
+  .read .big{font-size:21px}.read .sm{font-size:14px;margin-top:3px}
+  .meter{gap:22px}.meter div{font-size:42px}.meter small{font-size:12.5px;margin-top:3px}
+  .scale span{font-size:10.5px}
+  #s0 .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding-top:70px}
+  #s0 .art{order:0}
+  #s0 h1{font-size:clamp(44px,13.5vw,64px)}
+  .hint{margin-top:16px}
+  .s-hide{display:none}
+  #pedi{padding:96px 18px 40px}
+  #pedi .hd{grid-template-columns:1fr}
+  #pedi .hd img{display:none}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .prod .pic{aspect-ratio:16/9}
+}
+@media (max-width:820px) and (max-height:700px){ .txt p.s-opt{display:none} }
+
+/* movimiento: lo que sigue al scroll se queda (lo maneja quien baja); lo que se mueve solo, se apaga */
+@media (prefers-reduced-motion:reduce){
+  .hint i::after{animation:none!important}
+  .ride-in{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso"><b>Boceto para Somos Barrio</b> hecho por Compila, versión con animación. <a href="../">Ver la versión simple</a></div>
+
+<header class="top" id="top">
+  <a href="#s0" aria-label="Somos Barrio, inicio"><img src="../img/logo.webp" alt="Somos Barrio" width="520" height="220"></a>
+  <a class="go" href="#pedi">Pedir café</a>
+</header>
+
+<div class="prog" id="prog" aria-hidden="true"><span id="capNow"><b>Del grano a tu taza</b></span><span class="bar"><i></i></span></div>
+
+<main>
+
+<!-- hero -->
+<section class="scene" id="s0" aria-label="Inicio">
+  <div class="stick">
+    <div class="txt">
+      <h1><span data-i="1">Del grano</span><span data-i="2">a tu taza.</span></h1>
+      <p>Bajá despacio y te mostramos cómo se hace un buen café, paso a paso. Con el café de Somos Barrio, de Olivos a tu casa.</p>
+      <div class="hint"><i></i>Bajá para empezar</div>
+    </div>
+    <div class="art">
+      <span class="road" aria-hidden="true"></span>
+      <div class="feca" id="feca"><img class="ride-in" src="../img/feca.webp" alt="El grano de Somos Barrio en bici, con su taza de café" width="700" height="718"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1: tueste -->
+<section class="scene" id="s1" aria-label="El tueste">
+  <div class="stick">
+    <div class="txt">
+      <span class="n"><i>1</i>de 4</span>
+      <h2>Todo empieza en un grano.</h2>
+      <p class="s-opt">Llega verde y el tueste le da el color y el sabor. En sus bolsas lo marcan con puntitos, de uno a tres.</p>
+      <div class="read" aria-live="polite">
+        <div class="big" id="r1a">Verde</div>
+        <div class="sm" id="r1b">Así llega, todavía sin tostar.</div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="sq" role="img" aria-label="Un grano de café que se oscurece a medida que se tuesta">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="168" fill="none" stroke="#f1dfb4" stroke-width="1.5" opacity=".35" stroke-dasharray="2 9"/>
+        <g id="roastDots" transform="translate(200 385)">
+          <circle cx="-26" cy="0" r="7" fill="none" stroke="#f1dfb4" stroke-width="2"/>
+          <circle cx="0" cy="0" r="7" fill="none" stroke="#f1dfb4" stroke-width="2"/>
+          <circle cx="26" cy="0" r="7" fill="none" stroke="#f1dfb4" stroke-width="2"/>
+        </g>
+      </svg>
+      <div class="ly" id="heat" style="opacity:0"><svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#e2a948" stroke-width="3" stroke-linecap="round"><path d="M70 330 q-10 -16 0 -32 t0 -32"/><path d="M330 330 q-10 -16 0 -32 t0 -32"/><path d="M96 352 q-8 -12 0 -24"/><path d="M304 352 q-8 -12 0 -24"/></g></svg></div>
+      <div class="ly" id="bean"><div class="ly bl"><svg viewBox="0 0 400 400" aria-hidden="true"><g transform="rotate(-24 200 200)"><ellipse cx="200" cy="200" rx="104" ry="140" fill="#8b9a5c" stroke="#f1dfb4" stroke-width="4"/><path d="M200 64 C 168 120, 238 160, 200 200 C 162 240, 232 280, 200 336" fill="none" stroke="#f1dfb4" stroke-width="4" stroke-linecap="round"/></g></svg></div><div class="ly bl"><svg viewBox="0 0 400 400" aria-hidden="true"><g transform="rotate(-24 200 200)"><ellipse cx="200" cy="200" rx="104" ry="140" fill="#c6985e" stroke="#f1dfb4" stroke-width="4"/><path d="M200 64 C 168 120, 238 160, 200 200 C 162 240, 232 280, 200 336" fill="none" stroke="#f1dfb4" stroke-width="4" stroke-linecap="round"/></g></svg></div><div class="ly bl"><svg viewBox="0 0 400 400" aria-hidden="true"><g transform="rotate(-24 200 200)"><ellipse cx="200" cy="200" rx="104" ry="140" fill="#8a5631" stroke="#f1dfb4" stroke-width="4"/><path d="M200 64 C 168 120, 238 160, 200 200 C 162 240, 232 280, 200 336" fill="none" stroke="#f1dfb4" stroke-width="4" stroke-linecap="round"/></g></svg></div><div class="ly bl"><svg viewBox="0 0 400 400" aria-hidden="true"><g transform="rotate(-24 200 200)"><ellipse cx="200" cy="200" rx="104" ry="140" fill="#422718" stroke="#f1dfb4" stroke-width="4"/><path d="M200 64 C 168 120, 238 160, 200 200 C 162 240, 232 280, 200 336" fill="none" stroke="#f1dfb4" stroke-width="4" stroke-linecap="round"/><ellipse cx="160" cy="140" rx="16" ry="38" fill="#fff" opacity=".2" transform="rotate(18 160 140)"/></g></svg></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2: molienda -->
+<section class="scene" id="s2" aria-label="La molienda">
+  <div class="stick">
+    <div class="txt">
+      <span class="n"><i>2</i>de 4</span>
+      <h2>Cada cafetera, su molienda.</h2>
+      <p class="s-opt">Más gruesa cuanto más tiempo está el café en contacto con el agua; más fina cuanto más rápido sale. Te lo mandamos molido para la tuya, o en grano.</p>
+      <div class="read" aria-live="polite">
+        <div class="big" id="r2a">Cold brew</div>
+        <div class="sm" id="r2b">Molienda muy gruesa</div>
+        <div class="scale" id="scale"><span>Muy gruesa</span><span>Gruesa</span><span>Media</span><span>Fina-media</span><span>Fina</span></div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="sq" role="img" aria-label="Un molinillo de mano que muele el café cada vez más fino">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <pattern id="pg" patternUnits="userSpaceOnUse" width="16" height="14">
+            <circle id="pg1" cx="4" cy="3.5" r="3.6" fill="#7a4a2c" stroke="#f1dfb4" stroke-width="1"/>
+            <circle id="pg2" cx="12" cy="10.5" r="3.6" fill="#7a4a2c" stroke="#f1dfb4" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <g fill="none" stroke="#f1dfb4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <!-- molinillo -->
+          <path d="M150 70 h100 l-8 34 h-84 z" fill="#1c2539"/>
+          <rect x="146" y="104" width="108" height="112" rx="10" fill="#1c2539"/>
+          <path d="M160 132 h80 M160 150 h80" stroke-width="2.5" opacity=".5"/>
+          <path d="M184 216 h32 l-4 18 h-24 z" fill="#1c2539"/>
+        </g>
+        <path d="M44 368 C 110 300, 160 296, 200 296 C 240 296, 290 300, 356 368 Z" fill="url(#pg)" stroke="#f1dfb4" stroke-width="2" stroke-opacity=".25"/>
+        <path d="M30 370 h340" stroke="#f1dfb4" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="ly" id="crank" style="transform-origin:50% 14.5%"><svg viewBox="0 0 400 400" aria-hidden="true"><g stroke="#f1dfb4" stroke-width="4" stroke-linecap="round"><path d="M200 58 h70"/><circle cx="270" cy="58" r="11" fill="#93391f"/><circle cx="200" cy="58" r="7" fill="#f1dfb4"/></g></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: extracción -->
+<section class="scene" id="s3" aria-label="La extracción">
+  <div class="stick">
+    <div class="txt">
+      <span class="n"><i>3</i>de 4</span>
+      <h2><span class="ln">18 gramos,</span> <span class="ln">25 a 30 segundos.</span></h2>
+      <p class="s-opt">Para un espresso: 18 g de café molido fino y 36 g en la taza. Si tarda mucho, molienda más gruesa; si sale rápido, más fina.</p>
+      <div class="read">
+        <div class="meter"><div><span id="secs">0</span> s<small>de extracción</small></div><div><span id="grs">0</span> g<small>en la taza</small></div></div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="sq" role="img" aria-label="Una taza que se llena de espresso">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M128 236 h144 l-10 86 a26 26 0 0 1 -26 22 h-72 a26 26 0 0 1 -26 -22 z" fill="#5a3522"/></svg>
+      <div class="ly" id="cover"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="122" y="120" width="156" height="226" fill="#141b2b"/></svg></div>
+      <div class="ly" id="crema" style="opacity:0"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="134" y="340" width="132" height="6" rx="3" fill="#c98d55"/></svg></div>
+      <div class="ly" id="stream" style="opacity:0"><svg viewBox="0 0 400 400" aria-hidden="true"><line class="flow" x1="184" y1="130" x2="184" y2="336"/><line class="flow" x1="216" y1="130" x2="216" y2="336"/></svg></div>
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <g fill="none" stroke="#f1dfb4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="120" y="40" width="160" height="34" rx="8" fill="#1c2539"/>
+          <path d="M136 74 h128 v26 a14 14 0 0 1 -14 14 h-100 a14 14 0 0 1 -14 -14 z" fill="#1c2539"/>
+          <path d="M264 86 h96" stroke-width="10"/>
+          <path d="M184 114 v14 M216 114 v14"/>
+          <path d="M128 236 h144 l-10 86 a26 26 0 0 1 -26 22 h-72 a26 26 0 0 1 -26 -22 z"/>
+          <path d="M270 256 a22 22 0 0 1 0 44 h-10"/>
+          <path d="M88 360 h224"/>
+        </g>
+      </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: leche -->
+<section class="scene" id="s4" aria-label="La leche">
+  <div class="stick">
+    <div class="txt">
+      <span class="n"><i>4</i>de 4</span>
+      <h2>Y si va con leche, un corazón arriba.</h2>
+      <p class="s-opt">Leche espumada, la taza inclinada y, al final, un hilo fino que lo cruza para dibujarlo. Sale con práctica.</p>
+      <div class="read" aria-live="polite">
+        <div class="big" id="r4a">Espresso en la taza</div>
+        <div class="sm" id="r4b">La base de un cortado o un capuchino.</div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="sq" role="img" aria-label="Vista de arriba de una taza: la leche dibuja un corazón">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="180" fill="#1c2539" stroke="#f1dfb4" stroke-width="4"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#f1dfb4" stroke-width="2" opacity=".35"/>
+        <path d="M342 150 a40 40 0 0 1 0 100" fill="none" stroke="#f1dfb4" stroke-width="4"/>
+        <circle cx="200" cy="200" r="132" fill="#f1dfb4"/>
+        <circle cx="200" cy="200" r="122" fill="#5a3522"/>
+        <circle cx="200" cy="200" r="113" fill="none" stroke="#a86a3c" stroke-width="18" opacity=".55"/>
+      </svg>
+      <div class="ly" id="heart" style="transform-origin:50% 54%;transform:scale(0)"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M200 300 C 140 262, 104 222, 116 176 C 126 136, 176 126, 200 166 C 224 126, 274 136, 284 176 C 296 222, 260 262, 200 300 Z" fill="#f6ead6"/></svg></div>
+      <div class="ly" id="cut" style="transform-origin:50% 24%;transform:scaleY(0)"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M200 96 V 306" stroke="#f6ead6" stroke-width="7" stroke-linecap="round" fill="none"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- final -->
+<section id="pedi" aria-label="Pedí tu café">
+  <div class="hd">
+    <div>
+      <h2>Ahora, el tuyo.</h2>
+      <p>Elegí el café, el tamaño y para qué cafetera lo querés molido. El pedido te llega armado por WhatsApp.</p>
+    </div>
+    <img src="../img/feca.webp" alt="" width="700" height="718">
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more">
+    <p><b>¿Team mate?</b> También está la yerba Sol y Lluvia Barbacuá y los combos con café.</p>
+    <a href="../#tienda">Ver la tienda completa</a>
+  </div>
+  <p class="nota">Boceto hecho por <a href="https://compilasoftware.com" target="_blank" rel="noopener">Compila Software</a> con lo que Somos Barrio muestra en su catálogo y sus redes. Son suyos los cafés, los precios, los puntitos de tueste, las fotos de las bolsas, el logo y el grano en bici. Los dibujos de la preparación los hicimos nosotros, y los datos de cada método (molienda, gramos y tiempos) son los de la guía de café de la versión simple. Por ahora los pedidos van al WhatsApp de Caro.</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+  var WA="5491140961998"; // por ahora el de Caro
+  var VAR=[
+    {k:"brasil",n:"Brasil Raudal",d:"Origen Brasil, 100% arábica. Tueste suave.",t:1,bg:"#dfe0cc",img:"../img/prod-brasil.webp",p:{125:12800,250:22800,500:44500}},
+    {k:"colombia",n:"Colombia Montaña Alta",d:"Dulce y afrutado. Origen Colombia.",t:2,bg:"#f1d3c3",img:"../img/prod-colombia.webp",p:{125:13500,250:25500,500:48500}},
+    {k:"blend",n:"Blend Italiano",d:"Arábica, al estilo italiano. Tueste intenso.",t:3,bg:"#d5dce6",img:"../img/prod-blend.webp",p:{125:12500,250:23000,500:43500}}
+  ];
+  var GR=["En grano","Molido para italiana","Molido para filtro","Molido para prensa francesa","Molido para espresso","Molido para cold brew"];
+  var money=function(n){return "$"+n.toLocaleString("es-AR")};
+  var dots=function(t){var s='<span class="dots" aria-label="Tueste '+t+' de 3">';for(var i=1;i<=3;i++)s+='<i class="'+(i<=t?"on":"")+'"></i>';return s+"</span>"};
+  var WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>';
+  var grid=$("#grid");
+  VAR.forEach(function(v){
+    var a=document.createElement("article"); a.className="prod";
+    a.innerHTML='<div class="pic" style="background:'+v.bg+'"><img src="'+v.img+'" alt="Bolsa de café '+v.n+'" loading="lazy" width="640" height="720"></div>'+
+      '<div class="bd"><h3>'+v.n+dots(v.t)+'</h3><p class="d">'+v.d+'</p>'+
+      '<div class="row"><div><label for="t-'+v.k+'">Tamaño</label><select id="t-'+v.k+'"><option value="125">125 g</option><option value="250" selected>250 g</option><option value="500">500 g</option></select></div>'+
+      '<div><label for="m-'+v.k+'">¿Cómo lo querés?</label><select id="m-'+v.k+'">'+GR.map(function(g){return "<option>"+g+"</option>"}).join("")+'</select></div></div>'+
+      '<div class="buy"><span class="pr" id="p-'+v.k+'"></span><a class="btn" id="b-'+v.k+'" target="_blank" rel="noopener">'+WAI+'Pedir</a></div></div>';
+    grid.appendChild(a);
+    var ts=a.querySelector("#t-"+v.k), ms=a.querySelector("#m-"+v.k), pr=a.querySelector("#p-"+v.k), b=a.querySelector("#b-"+v.k);
+    function upd(){ var g=+ts.value, $p=v.p[g]; pr.textContent=money($p);
+      var msg="Hola Somos Barrio! Quiero pedir:\n1 × "+v.n+" "+g+" g, "+ms.value.toLowerCase()+" ("+money($p)+")\n¿Cuándo me llegaría?";
+      b.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg); b.setAttribute("aria-label","Pedir "+v.n+" "+g+" g por WhatsApp"); }
+    ts.addEventListener("change",upd); ms.addEventListener("change",upd); upd();
+  });
+
+  /* ===== escenas ===== */
+  var S=["s0","s1","s2","s3","s4"].map(function(id){return document.getElementById(id)});
+  var pedi=$("#pedi"), top=$("#top"), progEl=$("#prog"), bar=progEl.querySelector(".bar i"), capNow=$("#capNow");
+  var NAMES=["Del grano a tu taza","El tueste, 1 de 4","La molienda, 2 de 4","La extracción, 3 de 4","La leche, 4 de 4"];
+  var clamp=function(x){return x<0?0:x>1?1:x}, seg=function(p,a,b){return clamp((p-a)/(b-a))};
+  var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+  function prog(sec){ var r=sec.getBoundingClientRect(), span=sec.offsetHeight-innerHeight; return span<=0?0:clamp(-r.top/span); }
+
+  // 0: hero
+  var feca=$("#feca"), h1s=document.querySelectorAll("#s0 h1 span");
+  // 1: tueste
+  var bean=$("#bean"), bl=bean.querySelectorAll(".bl"), heat=$("#heat"), rd=document.querySelectorAll("#roastDots circle"), r1a=$("#r1a"), r1b=$("#r1b");
+  var R1=[["Verde","Así llega, todavía sin tostar."],
+          ["Tueste suave","Como el Brasil Raudal: un puntito."],
+          ["Tueste medio","Como el Colombia Montaña Alta: dos puntitos."],
+          ["Tueste intenso","Como el Blend Italiano: tres puntitos."]];
+  var last1=-1;
+  // 2: molienda
+  var STG=[["Cold brew","Molienda muy gruesa",7.2],["Prensa francesa","Molienda gruesa",5.6],["Filtro o V60","Molienda media",4.3],["Italiana","Molienda fina-media",3.3],["Espresso","Molienda fina",2.4]];
+  var crank=$("#crank"), pg=$("#pg"), pg1=$("#pg1"), pg2=$("#pg2"), r2a=$("#r2a"), r2b=$("#r2b"), sc=document.querySelectorAll("#scale span"), last2=-1;
+  function grind(i){
+    var r=STG[i][2], w=r*2.25, h=w*.87;
+    pg.setAttribute("width",w.toFixed(2)); pg.setAttribute("height",h.toFixed(2));
+    pg1.setAttribute("cx",(w*.25).toFixed(2)); pg1.setAttribute("cy",(h*.25).toFixed(2));
+    pg2.setAttribute("cx",(w*.75).toFixed(2)); pg2.setAttribute("cy",(h*.75).toFixed(2));
+    [pg1,pg2].forEach(function(c){c.setAttribute("r",r)});
+    r2a.textContent=STG[i][0]; r2b.textContent=STG[i][1];
+    Array.prototype.forEach.call(sc,function(s,j){s.classList.toggle("on",j===i)});
+  }
+  // 3: extracción
+  var lastS=-1, lastG=-1, crema=$("#crema"), cover=$("#cover"), stream=$("#stream"), secs=$("#secs"), grs=$("#grs");
+  // 4: leche
+  var heart=$("#heart"), cut=$("#cut"), r4a=$("#r4a"), r4b=$("#r4b"), last4=-1;
+  var R4=[["Espresso en la taza","La base de un cortado o un capuchino."],["Entra la leche","Desde arriba primero, después bien cerca de la taza."],["Un hilo que lo cruza","Y queda el corazón."]];
+
+  var aviso=$(".aviso"), lastAb=-1, lastCap=-1, ticking=false;
+  function vis(sec){ var r=sec.getBoundingClientRect(); return r.bottom>0 && r.top<innerHeight; }
+  function frame(){
+    ticking=false;
+    var H=document.documentElement.scrollHeight-innerHeight, g=H>0?scrollY/H:0;
+    bar.style.transform="scaleX("+g.toFixed(4)+")";
+
+    var ab=Math.max(0,Math.round(aviso.getBoundingClientRect().bottom)); if(ab!==lastAb){ lastAb=ab; top.style.transform="translate3d(0,"+ab+"px,0)"; }
+    // 0
+    if(vis(S[0])){ var p0=prog(S[0]);
+    feca.style.transform="translate3d("+(ease(seg(p0,.15,1))*70).toFixed(2)+"vw,0,0)";
+    if(innerWidth>=820){ h1s[0].style.transform="translate3d("+(-p0*16).toFixed(1)+"px,0,0)"; h1s[1].style.transform="translate3d("+(-p0*36).toFixed(1)+"px,0,0)"; } }
+
+    // 1: el grano se tuesta
+    if(vis(S[1])){ var p1=prog(S[1]), t=seg(p1,.08,.88)*3;
+    // cada color es una capa: se funden con opacidad, sin repintar
+    for(var j=1;j<4;j++) bl[j].style.opacity=clamp(t-(j-1)).toFixed(3);
+    bean.style.transform="rotate("+(p1*30).toFixed(2)+"deg)";
+    heat.style.opacity=(Math.sin(seg(p1,.05,.95)*Math.PI)*.9).toFixed(3);
+    var lvl=p1<.2?0:p1<.45?1:p1<.7?2:3;
+    if(lvl!==last1){ last1=lvl; r1a.innerHTML=R1[lvl][0]+(lvl?dots(lvl):""); r1b.textContent=R1[lvl][1];
+      Array.prototype.forEach.call(rd,function(c,j){c.setAttribute("fill",j<lvl?"#f1dfb4":"none")}); } }
+
+    // 2: molienda
+    if(vis(S[2])){ var p2=prog(S[2]);
+    crank.style.transform="rotate("+(p2*1440).toFixed(1)+"deg)";
+    var st=Math.min(4,Math.floor(seg(p2,.04,.96)*5)); if(st!==last2){ last2=st; grind(st); } }
+
+    // 3: extracción (25 a 30 s, 36 g)
+    if(vis(S[3])){ var p3=prog(S[3]), e=seg(p3,.12,.86), lvl3=e*96;
+    cover.style.transform="translate3d(0,"+(-lvl3/4).toFixed(3)+"%,0)";
+    crema.style.transform=cover.style.transform; crema.style.opacity=e>0?1:0;
+    stream.style.opacity=e>0&&e<1?1:0;
+    var sv=Math.round(e*28), gv=Math.round(e*36); if(sv!==lastS){ lastS=sv; secs.textContent=sv; } if(gv!==lastG){ lastG=gv; grs.textContent=gv; } }
+
+    // 4: leche
+    if(vis(S[4])){ var p4=prog(S[4]), m=ease(seg(p4,.18,.66)), c=seg(p4,.7,.9);
+    heart.style.transform="scale("+m.toFixed(4)+")";
+    cut.style.transform="scaleY("+c.toFixed(4)+")";
+    var l4=p4<.18?0:p4<.7?1:2; if(l4!==last4){ last4=l4; r4a.textContent=R4[l4][0]; r4b.textContent=R4[l4][1]; } }
+
+    // header, progreso y capítulo
+    var pr=pedi.getBoundingClientRect().top;
+    top.classList.toggle("light",pr<70);
+    progEl.classList.toggle("off",pr<innerHeight*.8);
+    var cc=0; S.forEach(function(s,j){ if(s.getBoundingClientRect().top<=innerHeight*.5) cc=j; });
+    if(cc!==lastCap){ lastCap=cc; capNow.innerHTML="<b>"+NAMES[cc]+"</b>"; }
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+  addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll);
+  grind(0); frame();
+})();
+</script>
+</body>
+</html>
