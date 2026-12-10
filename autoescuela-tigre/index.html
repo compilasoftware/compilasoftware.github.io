@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoescuela Tigre · Reservá tu clase de manejo (ejemplo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b2d31">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#d7261e; --rojo-2:#b51c15; --rojo-bg:#fde6e4;
+  --asf:#2b2d31; --asf-2:#3a3d43; --asf-3:#4b4f57;
+  --amar:#ffc824; --amar-bg:#fff4cc;
+  --paper:#ffffff; --bg:#f2f2f0; --line:#e1e1dd; --ink:#1c1d20; --muted:#5b5e66; --soft:#8b8e96;
+  --ok:#1e7a46; --ok-bg:#def2e5; --warn:#8a5a00; --warn-bg:#fbefd2;
+  --wa:#e2f7cb;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amar);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em;color:var(--asf)}
+.disp{font-style:italic;font-weight:900;font-stretch:118%;font-variation-settings:"wdth" 118;letter-spacing:-.02em;text-transform:none}
+.ej{display:inline-block;font:700 11px/1 var(--f);letter-spacing:.02em;background:var(--amar-bg);color:var(--warn);padding:4px 7px;border-radius:6px;vertical-align:middle;font-style:normal}
+[hidden]{display:none!important}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--asf);min-width:0}
+.brand img{height:34px;width:auto;display:block;border-radius:3px}
+.brand small{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:500}
+.switch{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;flex:0 0 auto}
+.switch button{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.switch button[aria-pressed="true"]{background:var(--asf);color:#fff}
+.nota-ej{background:var(--amar-bg);color:#5c4300;font-size:13px;border-bottom:1px solid #f1e2a8}
+.nota-ej .wrap{padding-block:8px}
+
+/* hero: asfalto con la línea de la ruta */
+.hero{background:var(--asf);color:#fff;padding:48px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% + 40px);width:8px;background:repeating-linear-gradient(to bottom,var(--amar) 0 46px,transparent 46px 86px);opacity:.9;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 28px,var(--rojo) 28px 56px)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 350px minmax(0,280px);gap:40px;align-items:center}
+.hero-grid > *{min-width:0}
+.hero h1{color:#fff;font-size:clamp(32px,3.7vw,50px);line-height:1;max-width:12ch}
+.hero p.lead{color:#cfd1d6;font-size:18px;max-width:36ch;margin:20px 0 0}
+.servs{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;max-width:460px}
+.servs li{background:var(--asf-2);border:1px solid var(--asf-3);border-radius:8px;padding:6px 11px;font-size:14px;font-weight:600;color:#eceef1}
+.rating{margin-top:26px;display:flex;align-items:center;gap:12px;color:#b9bcc3;font-size:14px}
+.rating b{font-size:34px;line-height:1;color:var(--amar);font-style:italic;font-weight:900}
+.rating q{display:block;color:#e8e9ec;font-style:italic;quotes:"“" "”"}
+
+.phone{width:350px;max-width:100%;margin:0 auto;background:#121315;border-radius:44px;padding:10px;box-shadow:0 30px 70px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
+.screen{aspect-ratio:9/16;background:var(--paper);color:var(--ink);border-radius:35px;display:flex;flex-direction:column;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:11px 22px 4px;font-size:12px;font-weight:700}
+.sbar i{width:86px;height:22px;background:#121315;border-radius:12px;display:block}
+.apphead{padding:6px 16px 10px;border-bottom:1px solid var(--line)}
+.apphead .mini{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.apphead .mini img{height:18px;border-radius:2px}
+.apphead .mini span{font-size:11.5px;color:var(--soft);font-weight:600}
+.apphead h2{font-size:21px;line-height:1.1;margin-top:8px}
+.prog{display:flex;gap:4px;margin-top:9px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--rojo)}
+.appbody{flex:1;overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.appfoot{padding:10px 14px 14px;border-top:1px solid var(--line);background:var(--paper)}
+.back{border:0;background:none;color:var(--rojo);font-weight:700;font-size:13px;padding:0;margin-bottom:8px}
+.lbl{font:700 12.5px/1.2 var(--f);color:var(--muted);margin:12px 2px 7px}
+.lbl:first-child{margin-top:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:9px 6px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--asf);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.opt{width:100%;text-align:left;display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 12px;margin-bottom:7px}
+.opt .ic{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--asf)}
+.opt b{display:block;font-size:14.5px;color:var(--asf);line-height:1.25}
+.opt small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.opt[aria-pressed="true"]{border-color:var(--rojo);box-shadow:inset 0 0 0 1px var(--rojo);background:#fff7f6}
+.opt[aria-pressed="true"] .ic{background:var(--rojo);color:#fff}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 0;width:52px;text-align:center;line-height:1.15}
+.days button small{display:block;font-size:11px;color:var(--soft);font-weight:600}
+.days button b{display:block;font-size:17px;color:var(--asf)}
+.days button[aria-pressed="true"]{background:var(--asf);border-color:var(--asf)}
+.days button[aria-pressed="true"] small{color:#c4c6cc}
+.days button[aria-pressed="true"] b{color:#fff}
+.inst{display:flex;gap:6px;flex-wrap:wrap}
+.inst button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;color:var(--muted)}
+.inst button[aria-pressed="true"]{background:var(--asf);border-color:var(--asf);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 4px;text-align:center;line-height:1.15}
+.slot b{display:block;font-size:15px;color:var(--asf)}
+.slot small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.slot[disabled]{background:var(--bg);border-color:transparent;cursor:not-allowed}
+.slot[disabled] b{color:#b4b6bb;text-decoration:line-through}
+.slot[disabled] small{color:#b4b6bb}
+.slot[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo)}
+.slot[aria-pressed="true"] b,.slot[aria-pressed="true"] small{color:#fff}
+.hint{font-size:12px;color:var(--muted);margin:8px 2px 0;line-height:1.4}
+.field{display:grid;gap:5px;margin-bottom:10px;font-size:12.5px;font-weight:700;color:var(--asf)}
+.field input{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;font-weight:400;font-size:15px;min-height:44px;width:100%}
+.mini-res{background:var(--bg);border-radius:13px;padding:10px 12px;font-size:13.5px;margin-top:4px}
+.mini-res div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.mini-res span{color:var(--muted)}
+.mini-res b{text-align:right}
+.cta{width:100%;border:0;border-radius:13px;background:var(--rojo);color:#fff;font-weight:800;font-size:15px;min-height:48px}
+.cta[disabled]{background:#e4e4e1;color:#9a9da4;cursor:not-allowed}
+.done{text-align:center;padding-top:6px}
+.check{width:58px;height:58px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
+.done h2{font-size:21px}
+.done > p{color:var(--muted);font-size:13.5px;margin:4px 0 12px}
+.wa{background:#efeae2;border-radius:15px;padding:10px;text-align:left}
+.wa small{display:block;font-size:11px;color:var(--soft);margin:0 0 5px}
+.wa small + .bubble{margin-bottom:0}
+.wa .bubble + small{margin-top:10px}
+.bubble{background:var(--wa);border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+
+.recibe h3{color:#fff;font-size:20px}
+.recibe > p{color:#b9bcc3;font-size:14px;margin:6px 0 14px}
+.feed{display:grid;gap:9px}
+.notif{background:var(--asf-2);border:1px solid var(--asf-3);border-radius:14px;padding:11px 13px;color:#dcdee2;font-size:14px;line-height:1.45}
+.notif b{color:#fff;display:block}
+.notif small{color:#a3a6ad;font-size:12px}
+.notif.nuevo{background:var(--amar);border-color:var(--amar);color:var(--asf);animation:entra .45s ease}
+.notif.nuevo b{color:var(--asf)}.notif.nuevo small{color:#5c4300}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.vacio{color:#a3a6ad;font-size:14px;border:1px dashed var(--asf-3);border-radius:14px;padding:12px 13px}
+
+/* secciones */
+section.s{padding:80px 0}
+.s-head{max-width:640px;margin-bottom:30px}
+.s-head h2{font-size:clamp(26px,3vw,38px);line-height:1.05}
+.s-head p{color:var(--muted);font-size:17px;margin:12px 0 0}
+
+/* semana por instructor */
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.dtabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--muted)}
+.dtabs button[aria-pressed="true"]{background:var(--asf);border-color:var(--asf);color:#fff}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.icol{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.icol header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.av{flex:0 0 42px;height:42px;border-radius:50%;background:var(--asf);color:#fff;display:grid;place-items:center;font-weight:900;font-style:italic;font-size:18px}
+.icol header b{display:block;font-size:17px;color:var(--asf)}
+.icol header small{display:block;font-size:13px;color:var(--muted)}
+.icol header .libres{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--ok);white-space:nowrap}
+.hrs{padding:8px 10px 10px;display:grid;gap:4px}
+.hr{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:6px 8px;border-radius:9px;font-size:14px}
+.hr span{font-weight:700;color:var(--asf);font-variant-numeric:tabular-nums}
+.hr em{font-style:normal;color:var(--soft)}
+.hr.libre{background:#f3faf5}
+.hr.libre em{color:var(--ok);font-weight:700}
+.hr.libre:hover{background:var(--ok-bg)}
+.hr.ocup{cursor:default}
+.hr.vos{background:var(--amar-bg)}
+.hr.vos em{color:#5c4300;font-weight:700}
+
+/* cuenta del alumno */
+.cuenta{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.c-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--bg);border-radius:22px;padding:24px}
+.alumno{display:flex;align-items:center;gap:14px}
+.alumno h3{font-size:21px}
+.alumno p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.quedan{margin-top:22px;background:var(--asf);color:#fff;border-radius:18px;padding:18px 18px 20px}
+.quedan .q{display:flex;align-items:baseline;gap:10px}
+.quedan .q b{font-size:46px;line-height:1;color:var(--amar);font-style:italic;font-weight:900}
+.quedan .q span{font-size:16px;color:#e3e4e7;font-weight:600}
+.quedan p{margin:4px 0 14px;color:#b9bcc3;font-size:14px}
+.ruta{display:flex;gap:6px}
+.ruta i{flex:1;height:8px;border-radius:2px;background:var(--amar)}
+.ruta i.usada{background:var(--asf-3)}
+.ruta-ref{display:flex;justify-content:space-between;font-size:12px;color:#a3a6ad;margin-top:8px}
+.prox{display:grid;gap:8px;margin-top:18px}
+.px{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 12px}
+.px .f{flex:0 0 50px;text-align:center;border-radius:10px;background:var(--rojo-bg);color:var(--rojo-2);padding:5px 0;font-size:11px;font-weight:700;line-height:1.1}
+.px .f b{display:block;font-size:20px;font-weight:900}
+.px b{color:var(--asf)}
+.px small{display:block;color:var(--muted);font-size:13px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lista li:last-child{border-bottom:0}
+.lista small{display:block;color:var(--soft);font-size:12.5px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.debe{background:var(--rojo-bg);color:var(--rojo-2)}.tag.pocas{background:var(--amar-bg);color:var(--warn)}.tag.new{background:var(--amar);color:var(--asf)}
+.h4{font-weight:800;font-size:17px;color:var(--asf);margin:22px 0 8px}
+
+.antes{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.antes > div{padding:28px}
+.antes > div + div{background:var(--asf);color:#dcdee2}
+.antes h3{font-size:21px;margin-bottom:14px}
+.antes > div + div h3{color:#fff}
+.antes ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
+.antes li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.antes li::before{content:"–";color:var(--soft)}
+.antes > div + div li::before{content:"✓";color:var(--amar);font-weight:800}
+
+.local{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}
+.local img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}
+.local h2{font-size:clamp(26px,3vw,38px);line-height:1.05}
+.local p{color:var(--muted);font-size:17px;margin:12px 0 0;max-width:48ch}
+.local .btn{margin-top:22px;border:0;background:var(--rojo);color:#fff;border-radius:999px;padding:14px 26px;font-weight:800;font-size:15px}
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* panel */
+.panel{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 100px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:22px 14px}
+.side h3{font-size:15px;padding:0 10px;margin-bottom:4px}
+.side p{font-size:12.5px;color:var(--soft);padding:0 10px;margin:0 0 14px}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:transparent;border-radius:10px;padding:10px;font-weight:700;font-size:14px;color:var(--muted);text-align:left}
+.side button[aria-current="true"]{background:var(--bg);color:var(--asf)}
+.badge{background:var(--rojo);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px;min-width:20px;text-align:center}
+.badge:empty{display:none}
+.pmain{padding:26px 28px 60px;min-width:0}
+.pmain h2{font-size:30px}
+.pmain .sub{color:var(--muted);margin:4px 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-weight:900;color:var(--asf);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.alert b{color:var(--rojo)}
+.pcol .hr{grid-template-columns:50px minmax(0,1fr) auto;cursor:pointer}
+.pcol .hr.ocup{background:#fff;border:1px solid var(--line);cursor:pointer}
+.pcol .hr.ocup:hover{border-color:var(--asf-3)}
+.pcol .hr.libre{cursor:default}
+.pcol .hr.nueva{background:var(--amar-bg);border-color:#f1d77a}
+.pcol .hr b{display:block;font-size:14px;color:var(--asf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcol .hr small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcol .hr .n{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--asf);border-color:var(--asf);color:#fff}
+.rows{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 130px 112px;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:15px}
+.row small{color:var(--soft);font-size:12.5px}
+.row .ruta{gap:3px}
+.row .ruta i{height:6px;background:var(--rojo)}
+.row .ruta i.usada{background:#d9d9d5}
+.row .qn{font-size:12.5px;color:var(--muted);margin-top:4px;display:block}
+.row .tag{justify-self:start}
+.act{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--asf);white-space:nowrap;justify-self:end}
+.act.fill{background:var(--asf);color:#fff;border-color:var(--asf)}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rec{background:#efeae2;border-radius:16px;padding:12px}
+.rec small{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.auto{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.auto b{color:var(--asf)}
+.tgl{margin-left:auto;flex:0 0 46px;height:26px;border-radius:999px;border:0;background:var(--ok);position:relative}
+.tgl::after{content:"";position:absolute;top:3px;left:23px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.tgl[aria-pressed="false"]{background:#c9cac6}
+.tgl[aria-pressed="false"]::after{left:3px}
+
+.modal{position:fixed;inset:0;background:rgba(28,29,32,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.on{display:flex}
+.modal .card{max-width:410px;width:100%;background:#fff}
+.modal h3{font-size:20px}
+.modal .meta{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.modal dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14px}
+.modal dt{color:var(--muted)}
+.modal dd{margin:0;font-weight:600;color:var(--asf)}
+.modal .acts{display:flex;gap:8px;margin-top:14px}
+.modal .acts button{flex:1;min-height:46px;border-radius:12px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--asf)}
+.modal .acts button.fill{background:var(--asf);color:#fff;border-color:var(--asf)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 350px}
+  .recibe{grid-column:1/-1}
+  .feed{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .hero::before{left:auto;right:400px}
+}
+@media (max-width:860px){
+  .hero{padding:32px 0 52px}
+  .hero::before{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .cols3,.c-grid,.antes,.local{grid-template-columns:1fr}
+  .local img{max-width:340px}
+  .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:6px;overflow-x:auto}
+  .side h3,.side p{display:none}
+  .side button{width:auto;white-space:nowrap;gap:8px}
+  .pmain{padding:22px 16px 60px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi b{font-size:24px}
+  .row{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .row .rcol{grid-column:1/-1}
+  .row .tag{justify-self:start}
+  section.s{padding:56px 0}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .brand small{display:none}
+  .servs{gap:6px}
+  .servs li{font-size:13px;padding:5px 9px}
+  .hero p.lead{font-size:17px}
+  .brand img{height:28px}
+  .switch button{padding:8px 11px;font-size:13px}
+  .switch .lg{display:none}
+  .phone{padding:8px;border-radius:40px}
+  .screen{border-radius:32px}
+  .card{padding:18px}
+  .antes > div{padding:22px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Autoescuela Tigre"><img src="logo.webp" alt="Autoescuela Tigre" width="160" height="34"><small>Sucursal Virreyes</small></a>
+    <div class="switch" role="group" aria-label="Cambiar vista">
+      <button type="button" data-v="alumnos" aria-pressed="true">Alumnos</button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de la escuela</span></button>
+    </div>
+  </div>
+</header>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila armado con los servicios reales de Autoescuela Tigre. Horarios, precios, packs y alumnos son de ejemplo para mostrar cómo funciona.</div></div>
+
+<!-- ================= ALUMNOS ================= -->
+<div id="v-alumnos">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="disp">Reservá tu clase de manejo desde el celu</h1>
+        <p class="lead">El alumno elige el día, el horario libre y si lo pasan a buscar. Le llega la confirmación por WhatsApp y un recordatorio el día antes.</p>
+        <ul class="servs">
+          <li>Clases de 1 hora</li><li>Práctica en tránsito</li><li>Estacionamiento</li><li>Caja manual y automática</li><li>Autos con doble comando</li><li>Te pasamos a buscar</li><li>Te acompañamos al examen</li>
+        </ul>
+        <div class="rating"><b>4.8</b><span>en Google, 26 opiniones<q>Muy buen trato y súper flexibles con el tema horarios.</q></span></div>
+      </div>
+
+      <div class="phone" aria-label="Ejemplo de la reserva en el celular">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="apphead">
+            <div class="mini"><img src="logo.webp" alt="" width="84" height="18"><span>Reservar clase</span></div>
+            <h2 id="a-tit">Qué clase querés?</h2>
+            <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i></div>
+          </div>
+          <div class="appbody" id="a-body"></div>
+          <div class="appfoot" id="a-foot"><button class="cta" id="a-cta" type="button" disabled>Elegí una clase</button></div>
+        </div>
+      </div>
+
+      <div class="recibe">
+        <h3>Lo que le llega a la escuela</h3>
+        <p>Reservá una clase en el celu y mirá cómo aparece acá.</p>
+        <div class="feed" id="feed">
+          <div class="vacio" id="feed-vacio">Todavía no entró ninguna reserva desde el celu hoy.</div>
+          <div class="notif"><small>Hoy · 8:12</small><b>Clase reservada · viernes 9:00</b>Brenda S. con Luis · caja manual <span class="ej">EJEMPLO</span></div>
+          <div class="notif"><small>Ayer · 22:40</small><b>Compró el pack de 10 clases</b>Ramiro T. · pagó por transferencia <span class="ej">EJEMPLO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Los horarios libres de cada instructor, a la vista</h2>
+        <p>Nadie tiene que preguntar "tenés algo el sábado?". Tocás un horario libre y se abre la reserva. Los horarios y qué auto maneja cada uno son de ejemplo.</p>
+      </div>
+      <div class="dtabs" id="dtabs" role="group" aria-label="Elegir día"></div>
+      <div class="cols3" id="semana"></div>
+    </div>
+  </section>
+
+  <section class="s cuenta">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Cada alumno sabe cuántas clases le quedan</h2>
+        <p>Ve su pack, sus próximas clases y lo que pagó. Si no puede ir, cancela desde el celu y el horario queda libre para otro.</p>
+      </div>
+      <div class="c-grid">
+        <div class="card">
+          <div class="alumno"><div class="av">C</div><div><h3>Camila R. <span class="ej">EJEMPLO</span></h3><p>Pack de 10 clases · caja manual · con Luis</p></div></div>
+          <div class="quedan">
+            <div class="q"><b id="q-n">4</b><span>clases te quedan</span></div>
+            <p>Ya hiciste 6 de 10. Cada raya es una clase.</p>
+            <div class="ruta" id="ruta-cami" aria-hidden="true"></div>
+            <div class="ruta-ref"><span>Arrancaste el 3/11</span><span>Examen práctico</span></div>
+          </div>
+          <div class="prox">
+            <div class="px"><div class="f">VIE<b>11</b></div><div><b>10:00 · Estacionamiento</b><small>Con Luis · te buscamos en tu casa</small></div></div>
+            <div class="px"><div class="f">MAR<b>15</b></div><div><b>18:00 · Práctica en tránsito</b><small>Con Luis · desde la sucursal</small></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:20px">El recordatorio del día antes</h3>
+          <p style="color:var(--muted);font-size:14px;margin:4px 0 14px">Sale solo por WhatsApp. Si responde que no puede, el turno se libera.</p>
+          <div class="wa"><small>WhatsApp de Autoescuela Tigre · jueves 19:00</small><div class="bubble">Hola Camila! Te recordamos tu clase de mañana viernes a las 10:00 con Luis. Te pasamos a buscar por tu casa. Si no podés, avisanos por acá 🚗</div></div>
+          <p class="h4">Pagos</p>
+          <ul class="lista">
+            <li><span><b>Pack de 10 clases</b><small>Pagado el 3/11 · transferencia</small></span><span class="tag ok">Pagado</span></li>
+            <li><span><b>Clase extra de estacionamiento</b><small>11/12 · <span class="ej">EJEMPLO</span></small></span><button class="act fill" type="button" id="pagar">Pagar</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head"><h2>Del "tenés un horario?" a la clase confirmada</h2></div>
+      <div class="antes">
+        <div><h3>Hoy</h3><ul>
+          <li>El alumno escribe por WhatsApp y espera que le pasen los horarios.</li>
+          <li>Cada instructor lleva su agenda por su lado.</li>
+          <li>Las clases que le quedan a cada uno se cuentan a mano.</li>
+          <li>Si alguien falta sin avisar, la hora se pierde.</li></ul></div>
+        <div><h3>Con este sistema</h3><ul>
+          <li>Ve los horarios libres y reserva en el momento, a cualquier hora.</li>
+          <li>La escuela ve la agenda de Víctor, Luis y Facu en una pantalla.</li>
+          <li>El pack descuenta solo cada clase y avisa cuando quedan pocas.</li>
+          <li>El recordatorio sale solo el día antes, y si cancela, la hora se libera.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s cuenta">
+    <div class="wrap local">
+      <img src="local-virreyes.webp" alt="Frente de Autoescuela Tigre en Brandsen 2195, Virreyes" width="300" height="300" loading="lazy">
+      <div>
+        <h2>Brandsen 2195, Virreyes</h2>
+        <p>La reserva funciona para la sucursal de Virreyes y se puede sumar Casa Central y Benavidez, cada una con sus instructores y sus autos.</p>
+        <button class="btn" type="button" data-ir-panel>Ver el panel de la escuela</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="v-panel" hidden>
+  <div class="panel">
+    <nav class="side" aria-label="Secciones del panel">
+      <h3>Autoescuela Tigre</h3>
+      <p>Sucursal Virreyes</p>
+      <button type="button" data-p="agenda" aria-current="true">Agenda <span class="badge" id="b-agenda"></span></button>
+      <button type="button" data-p="alumnos" aria-current="false">Alumnos y pagos <span class="badge" id="b-alumnos"></span></button>
+      <button type="button" data-p="recordatorios" aria-current="false">Recordatorios</button>
+    </nav>
+    <main class="pmain">
+      <div id="p-agenda">
+        <h2 class="disp">Agenda por instructor</h2>
+        <p class="sub">Tocá una clase para ver al alumno, cuántas le quedan y si pagó.</p>
+        <div class="kpis">
+          <div class="kpi"><b id="k-clases">0</b><span>clases este día</span></div>
+          <div class="kpi"><b id="k-libres">0</b><span>horas libres</span></div>
+          <div class="kpi"><b id="k-busca">0</b><span>a buscar a domicilio</span></div>
+          <div class="kpi alert"><b id="k-deben">0</b><span>alumnos que deben</span></div>
+        </div>
+        <div class="dtabs" id="pdtabs" role="group" aria-label="Elegir día"></div>
+        <div class="cols3 pcol" id="pagenda"></div>
+      </div>
+      <div id="p-alumnos" hidden>
+        <h2 class="disp">Alumnos y pagos</h2>
+        <p class="sub">Cada raya es una clase del pack. Cuando quedan 2 o menos, le podés ofrecer otro pack con un toque.</p>
+        <div class="chips" id="chips">
+          <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-f="pocas" aria-pressed="false">Les quedan pocas</button>
+          <button type="button" data-f="deben" aria-pressed="false">Deben</button>
+        </div>
+        <div class="rows" id="rows"></div>
+      </div>
+      <div id="p-recordatorios" hidden>
+        <h2 class="disp">Recordatorios de mañana</h2>
+        <p class="sub">Salen solos por WhatsApp a las 19:00 del día anterior. No tenés que mandar nada.</p>
+        <div class="auto"><span><b>Envío automático</b><br><small style="color:var(--muted)">Todos los días a las 19:00</small></span><button class="tgl" type="button" id="tgl" aria-pressed="true" aria-label="Envío automático de recordatorios"></button></div>
+        <div class="recs" id="recs"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer><div class="wrap">Ejemplo hecho por Compila Software para Autoescuela Tigre, sucursal Virreyes (Brandsen 2195 · 11 6117-0042). Los servicios salen de su web y del cartel del local, y los nombres de los instructores, de las opiniones de Google. Horarios, precios, packs, alumnos y qué auto maneja cada instructor son de ejemplo. No se envía ningún mensaje real.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="card">
+    <h3 id="m-t"></h3>
+    <p class="meta" id="m-meta"></p>
+    <dl id="m-dl"></dl>
+    <div class="wa"><small id="m-wa-t"></small><div class="bubble" id="m-msg"></div></div>
+    <div class="acts"><button type="button" id="m-no">Cerrar</button><button type="button" class="fill" id="m-ok">Mandar</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Servicios reales (web y cartel del local). Instructores: nombres de las opiniones de Google.
+// Horarios, precios, packs, alumnos y autos por instructor: EJEMPLO.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const plata=n=>"$ "+n.toLocaleString("es-AR");
+
+const INST=[
+  {id:"victor",n:"Víctor",ini:"V",caja:"manual",auto:"Auto con caja manual"},
+  {id:"luis",n:"Luis",ini:"L",caja:"manual",auto:"Auto con caja manual"},
+  {id:"facu",n:"Facu",ini:"F",caja:"auto",auto:"Auto automático"}
+];
+const DIAS=[
+  {c:"Jue",d:10,full:"jueves 10/12",sab:false,hoy:true},
+  {c:"Vie",d:11,full:"viernes 11/12",sab:false},
+  {c:"Sáb",d:12,full:"sábado 12/12",sab:true},
+  {c:"Lun",d:14,full:"lunes 14/12",sab:false},
+  {c:"Mar",d:15,full:"martes 15/12",sab:false},
+  {c:"Mié",d:16,full:"miércoles 16/12",sab:false},
+  {c:"Jue",d:17,full:"jueves 17/12",sab:false}
+];
+const HS=d=>DIAS[d].sab?[9,10,11,12]:[8,9,10,11,12,14,15,16,17,18,19];
+const hh=h=>(h<10?"0":"")+h+":00";
+const TIPOS=[
+  {id:"transito",n:"Práctica en tránsito",s:"Calle, rotondas y avenidas",ic:'<path d="M4 20 9 4M20 20 15 4M12 6v2M12 11v2M12 16v2"/>'},
+  {id:"estac",n:"Estacionamiento",s:"Paralelo, en batería y maniobras",ic:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>'},
+  {id:"examen",n:"Práctica para el examen",s:"El recorrido y las maniobras que te toman",ic:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'}
+];
+const PAGOS=[
+  {id:"pack",n:"Uso una clase de mi pack",s:"Te quedan 4 de 10",p:0},
+  {id:"suelta",n:"Clase suelta",s:"Pagás por transferencia o en la sucursal",p:28000},
+  {id:"pack10",n:"Pack de 10 clases",s:"La primera es esta",p:250000}
+];
+const ALUMNOS=[
+  {n:"Camila R.",tot:10,us:6,pago:"ok",caja:"manual",dom:"Te buscamos · Virreyes"},
+  {n:"Joaquín P.",tot:10,us:9,pago:"ok",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Marta G.",tot:5,us:2,pago:"debe",caja:"auto",dom:"Te buscamos · San Fernando"},
+  {n:"Lucas F.",tot:10,us:3,pago:"ok",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Brenda S.",tot:5,us:4,pago:"ok",caja:"manual",dom:"Te buscamos · Virreyes"},
+  {n:"Ramiro T.",tot:10,us:1,pago:"ok",caja:"manual",dom:"Te buscamos · Tigre"},
+  {n:"Sol A.",tot:5,us:3,pago:"debe",caja:"auto",dom:"Desde la sucursal"},
+  {n:"Diego M.",tot:10,us:8,pago:"ok",caja:"manual",dom:"Te buscamos · Virreyes"},
+  {n:"Paula V.",tot:5,us:1,pago:"ok",caja:"auto",dom:"Te buscamos · Beccar"},
+  {n:"Nahuel C.",tot:10,us:5,pago:"debe",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Agustina L.",tot:5,us:4,pago:"ok",caja:"auto",dom:"Te buscamos · Victoria"},
+  {n:"Hernán B.",tot:10,us:7,pago:"ok",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Florencia D.",tot:10,us:2,pago:"ok",caja:"manual",dom:"Te buscamos · Virreyes"},
+  {n:"Tomás Q.",tot:5,us:3,pago:"ok",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Valeria N.",tot:10,us:5,pago:"ok",caja:"auto",dom:"Te buscamos · San Fernando"},
+  {n:"Gustavo E.",tot:5,us:2,pago:"ok",caja:"manual",dom:"Te buscamos · Tigre"},
+  {n:"Micaela J.",tot:10,us:4,pago:"ok",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Rocío P.",tot:5,us:1,pago:"ok",caja:"auto",dom:"Desde la sucursal"},
+  {n:"Franco Z.",tot:10,us:6,pago:"ok",caja:"manual",dom:"Te buscamos · Virreyes"},
+  {n:"Lorena K.",tot:5,us:3,pago:"ok",caja:"auto",dom:"Te buscamos · Victoria"},
+  {n:"Ezequiel O.",tot:10,us:8,pago:"ok",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Julieta H.",tot:5,us:2,pago:"ok",caja:"manual",dom:"Te buscamos · Beccar"},
+  {n:"Bruno W.",tot:10,us:3,pago:"ok",caja:"manual",dom:"Desde la sucursal"},
+  {n:"Carla I.",tot:5,us:4,pago:"ok",caja:"auto",dom:"Te buscamos · Virreyes"}
+];
+// la ocupación sale de una semilla fija para que siempre se vea igual
+const RES={};
+function hash(a,b,c){let x=(a*73856093)^(b*19349663)^(c*83492791);x=(x^(x>>>13))*1274126177;return Math.abs(x^(x>>>16));}
+// cada alumno tiene como mucho una clase por día
+const SCHED={};
+DIAS.forEach((dd,d)=>{
+  const ptr={manual:d*5,auto:d*2};
+  INST.forEach((x,i)=>HS(d).forEach(h=>{
+    const r=hash(d+3,i+7,h+11);
+    if(r%100<(dd.sab?70:55)){
+      const pool=ALUMNOS.filter(a=>a.caja===x.caja);
+      const a=pool[ptr[x.caja]++%pool.length];
+      SCHED[d+"|"+i+"|"+h]={a,tipo:TIPOS[(r>>4)%3].id,nueva:false};
+    }
+  }));
+});
+function quien(d,i,h){const k=d+"|"+i+"|"+h;return RES[k]||SCHED[k]||null;}
+const tipoN=id=>TIPOS.find(t=>t.id===id).n;
+const ico=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const rutaHTML=(tot,us)=>Array.from({length:tot},(_,k)=>`<i class="${k<us?"usada":""}"></i>`).join("");
+
+// ---------- app del celular ----------
+let st;
+const reset=()=>{st={paso:1,caja:"manual",tipo:null,dia:1,inst:"todos",slot:null,dom:"suc",pago:"pack",datos:null};};
+reset();
+function instsCaja(){return INST.map((x,i)=>({...x,i})).filter(x=>x.caja===st.caja);}
+function app(){
+  const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
+  $$("#a-prog i").forEach((i,k)=>i.classList.toggle("on",k<Math.min(st.paso,3)));
+  $("#a-foot").hidden=st.paso===4;
+  if(st.paso===1){
+    tit.textContent="Qué clase querés?";
+    body.innerHTML=`<p class="lbl">Caja del auto</p>
+      <div class="seg" role="group" aria-label="Caja del auto"><button type="button" data-caja="manual" aria-pressed="${st.caja==="manual"}">Manual</button><button type="button" data-caja="auto" aria-pressed="${st.caja==="auto"}">Automática</button></div>
+      <p class="lbl">Tipo de clase · 1 hora</p>`+
+      TIPOS.map(t=>`<button type="button" class="opt" data-t="${t.id}" aria-pressed="${st.tipo===t.id}"><span class="ic">${ico(t.ic)}</span><span><b>${t.n}</b><small>${t.s}</small></span></button>`).join("")+
+      `<p class="hint">Todos los autos tienen doble comando.</p>`;
+    $$("[data-caja]").forEach(b=>b.onclick=()=>{st.caja=b.dataset.caja;st.inst="todos";st.slot=null;app();});
+    $$("[data-t]").forEach(b=>b.onclick=()=>{st.tipo=b.dataset.t;app();});
+    cta.disabled=!st.tipo; cta.textContent=st.tipo?"Ver horarios libres":"Elegí el tipo de clase";
+    cta.onclick=()=>{st.paso=2;app();};
+  }
+  if(st.paso===2){
+    tit.textContent="Elegí día y horario";
+    const ins=instsCaja();
+    const vis=st.inst==="todos"?ins:ins.filter(x=>x.id===st.inst);
+    const slots=[];
+    HS(st.dia).forEach(h=>{const libre=vis.find(x=>!quien(st.dia,x.i,h));slots.push({h,x:libre||null});});
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar clase</button>
+      <div class="days" role="group" aria-label="Día">${DIAS.slice(1).map((d,k)=>`<button type="button" data-d="${k+1}" aria-pressed="${st.dia===k+1}"><small>${d.c}</small><b>${d.d}</b></button>`).join("")}</div>
+      <p class="lbl">Instructor</p>
+      <div class="inst" role="group" aria-label="Instructor">${ins.length>1?`<button type="button" data-i="todos" aria-pressed="${st.inst==="todos"}">Cualquiera</button>`:""}${ins.map(x=>`<button type="button" data-i="${x.id}" aria-pressed="${st.inst===x.id||ins.length===1}">${x.n}</button>`).join("")}</div>
+      <p class="lbl">Horarios · ${DIAS[st.dia].full}</p>
+      <div class="slots">${slots.map(s=>{const sel=st.slot&&st.slot.d===st.dia&&st.slot.h===s.h;
+        return `<button type="button" class="slot" ${s.x?`data-h="${s.h}" data-x="${s.x.i}"`:"disabled"} aria-pressed="${!!sel}"><b>${hh(s.h)}</b><small>${s.x?s.x.n:"Ocupado"}</small></button>`}).join("")}</div>
+      <p class="hint">${st.caja==="auto"?"Con caja automática maneja Facu.":"Con caja manual manejan Víctor y Luis."} Horarios de ejemplo.</p>`;
+    $("[data-back]").onclick=()=>{st.paso=1;app();};
+    $$("[data-d]").forEach(b=>b.onclick=()=>{st.dia=+b.dataset.d;st.slot=null;app();});
+    $$("[data-i]").forEach(b=>b.onclick=()=>{st.inst=b.dataset.i;st.slot=null;app();});
+    $$(".slot[data-h]").forEach(b=>b.onclick=()=>{st.slot={d:st.dia,h:+b.dataset.h,i:+b.dataset.x};app();});
+    cta.disabled=!st.slot; cta.textContent=st.slot?`Seguir con ${hh(st.slot.h)} · ${INST[st.slot.i].n}`:"Elegí un horario";
+    cta.onclick=()=>{st.paso=3;app();};
+  }
+  if(st.paso===3){
+    tit.textContent="Dónde arrancás?";
+    const p=PAGOS.find(x=>x.id===st.pago);
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar horario</button>
+      <button type="button" class="opt" data-dom="casa" aria-pressed="${st.dom==="casa"}"><span class="ic">${ico('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>')}</span><span><b>Te pasamos a buscar</b><small>Por tu casa, sin costo extra</small></span></button>
+      <button type="button" class="opt" data-dom="suc" aria-pressed="${st.dom==="suc"}"><span class="ic">${ico('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>')}</span><span><b>Voy a la sucursal</b><small>Brandsen 2195, Virreyes</small></span></button>
+      ${st.dom==="casa"?`<label class="field">Dirección<input id="f-dir" autocomplete="off" placeholder="Calle y número, barrio"></label>`:""}
+      <label class="field">Nombre y apellido<input id="f-n" autocomplete="off" placeholder="Camila Rodríguez"></label>
+      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"></label>
+      <p class="lbl">Cómo la pagás <span class="ej">EJEMPLO</span></p>
+      ${PAGOS.map(x=>`<button type="button" class="opt" data-pago="${x.id}" aria-pressed="${st.pago===x.id}"><span><b>${x.n}${x.p?" · "+plata(x.p):""}</b><small>${x.s}</small></span></button>`).join("")}
+      <div class="mini-res"><div><span>Clase</span><b>${tipoN(st.tipo)}</b></div><div><span>Cuándo</span><b>${DIAS[st.slot.d].c} ${DIAS[st.slot.d].d} · ${hh(st.slot.h)}</b></div><div><span>Instructor</span><b>${INST[st.slot.i].n}</b></div></div>`;
+    $("[data-back]").onclick=()=>{st.paso=2;app();};
+    $$("[data-dom]").forEach(b=>b.onclick=()=>{guarda();st.dom=b.dataset.dom;app();});
+    $$("[data-pago]").forEach(b=>b.onclick=()=>{guarda();st.pago=b.dataset.pago;app();});
+    if(st._f){Object.entries(st._f).forEach(([k,v])=>{const el=$("#"+k);if(el)el.value=v;});}
+    const valida=()=>{const dir=$("#f-dir");cta.disabled=!($("#f-n").value.trim()&&$("#f-t").value.trim()&&(!dir||dir.value.trim()));};
+    $$("#a-body input").forEach(i=>i.oninput=valida); valida();
+    cta.textContent="Reservar la clase";
+    cta.onclick=()=>{guarda();st.datos={n:$("#f-n").value.trim(),dir:$("#f-dir")?$("#f-dir").value.trim():""};st.paso=4;registrar();app();};
+  }
+  if(st.paso===4){
+    const nom=st.datos.n.split(" ")[0], d=DIAS[st.slot.d], x=INST[st.slot.i], prev=DIAS[st.slot.d-1];
+    const donde=st.dom==="casa"?`Te pasamos a buscar por ${esc(st.datos.dir)}.`:"Te esperamos en Brandsen 2195.";
+    tit.textContent="Clase reservada";
+    body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>${d.c} ${d.d} · ${hh(st.slot.h)}</h2>
+      <p>${tipoN(st.tipo)} con ${x.n} · caja ${st.caja==="auto"?"automática":"manual"}</p>
+      <div class="wa"><small>WhatsApp de Autoescuela Tigre · ahora</small><div class="bubble">Hola ${esc(nom)}! Quedó reservada tu clase del ${d.full} a las ${hh(st.slot.h)} con ${x.n}. ${donde}${st.pago==="pack"?" Te quedan 3 clases del pack.":""}</div>
+      <small>${prev.hoy?"Hoy":prev.c+" "+prev.d} · 19:00, sale solo</small><div class="bubble">Hola ${esc(nom)}! Te recordamos tu clase de mañana a las ${hh(st.slot.h)} con ${x.n}. Si no podés, avisanos por acá 🚗</div></div>
+      <button class="back" type="button" id="otra" style="margin-top:16px">Reservar otra clase</button></div>`;
+    $("#otra").onclick=()=>{reset();app();};
+  }
+  body.scrollTop=0;
+}
+function guarda(){st._f={};$$("#a-body input").forEach(i=>st._f[i.id]=i.value);}
+let nuevas=0;
+function registrar(){
+  const s=st.slot, x=INST[s.i];
+  const a={n:st.datos.n,tot:st.pago==="suelta"?1:10,us:st.pago==="pack"?7:1,pago:st.pago==="suelta"?"debe":"ok",caja:st.caja,dom:st.dom==="casa"?"Te buscamos · "+st.datos.dir:"Desde la sucursal",nueva:true};
+  RES[s.d+"|"+s.i+"|"+s.h]={a,tipo:st.tipo,nueva:true};
+  ALUMNOS.unshift(a); nuevas++;
+  $("#feed-vacio").hidden=true;
+  const el=document.createElement("div");el.className="notif nuevo";
+  el.innerHTML=`<small>Recién · desde el celu</small><b>Clase reservada · ${DIAS[s.d].full.split(" ")[0]} ${hh(s.h)}</b>${esc(st.datos.n)} con ${x.n} · ${tipoN(st.tipo).toLowerCase()} · ${st.dom==="casa"?"hay que buscarlo":"en la sucursal"}`;
+  $("#feed").insertBefore(el,$("#feed").children[1]);
+  pdia=s.d; sdia=s.d;
+  semana(); panel();
+}
+
+// ---------- semana por instructor (vista alumno) ----------
+let sdia=1;
+function tabs(sel,cur,from,fn){
+  $(sel).innerHTML=DIAS.slice(from).map((d,k)=>`<button type="button" data-k="${k+from}" aria-pressed="${cur===k+from}">${d.hoy?"Hoy":d.c+" "+d.d}</button>`).join("");
+  $$(sel+" button").forEach(b=>b.onclick=()=>fn(+b.dataset.k));
+}
+function semana(){
+  tabs("#dtabs",sdia,1,k=>{sdia=k;semana();});
+  $("#semana").innerHTML=INST.map((x,i)=>{
+    const hs=HS(sdia), libres=hs.filter(h=>!quien(sdia,i,h)).length;
+    return `<div class="icol"><header><span class="av">${x.ini}</span><span><b>${x.n}</b><small>${x.auto}</small></span><span class="libres">${libres===0?"Completo":libres===1?"1 libre":libres+" libres"}</span></header>
+      <div class="hrs">${hs.map(h=>{const q=quien(sdia,i,h);
+        if(!q) return `<button type="button" class="hr libre" data-si="${i}" data-sh="${h}"><span>${hh(h)}</span><em>Libre · reservar</em></button>`;
+        if(q.nueva) return `<div class="hr vos"><span>${hh(h)}</span><em>Tu clase</em></div>`;
+        return `<div class="hr ocup"><span>${hh(h)}</span><em>Ocupado</em></div>`;}).join("")}</div></div>`;
+  }).join("");
+  $$("#semana .libre").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.si;
+    st={...st,paso:st.tipo?3:1,caja:INST[i].caja,tipo:st.tipo,dia:sdia,inst:INST[i].id,slot:{d:sdia,h:+b.dataset.sh,i}};
+    if(!st.tipo){st.paso=1;}
+    app();
+    $(".phone").scrollIntoView({behavior:"smooth",block:"center"});
+    if(!st.tipo) toast(`Elegí el tipo de clase y seguís con ${INST[i].n} a las ${hh(+b.dataset.sh)}.`);
+  });
+}
+
+// ---------- cuenta ----------
+$("#ruta-cami").innerHTML=rutaHTML(10,6);
+$("#pagar").onclick=()=>toast("Acá se abre el pago (Mercado Pago o transferencia) y queda anotado solo.");
+
+// ---------- panel ----------
+let pdia=0, filtro="todos", pend=null;
+function panel(){
+  tabs("#pdtabs",pdia,0,k=>{pdia=k;panel();});
+  const hs=HS(pdia); let clases=0, libres=0, busca=0;
+  $("#pagenda").innerHTML=INST.map((x,i)=>{
+    const filas=hs.map(h=>{const q=quien(pdia,i,h);
+      if(!q){libres++;return `<div class="hr libre"><span>${hh(h)}</span><em>Libre</em><span></span></div>`;}
+      clases++; if(q.a.dom.startsWith("Te buscamos")) busca++;
+      return `<button type="button" class="hr ocup ${q.nueva?"nueva":""}" data-pi="${i}" data-ph="${h}"><span>${hh(h)}</span><span style="min-width:0"><b>${esc(q.a.n)}</b><small>${tipoN(q.tipo)} · ${q.a.dom.startsWith("Te buscamos")?"buscar":"sucursal"}</small></span><span class="n">${q.nueva?'<span class="tag new">Nueva</span>':`${Math.min(q.a.us+1,q.a.tot)}/${q.a.tot}`}</span></button>`;}).join("");
+    return `<div class="icol"><header><span class="av">${x.ini}</span><span><b>${x.n}</b><small>${x.auto}</small></span></header><div class="hrs">${filas}</div></div>`;
+  }).join("");
+  $$("#pagenda [data-pi]").forEach(b=>b.onclick=()=>detalle(pdia,+b.dataset.pi,+b.dataset.ph));
+  const deben=ALUMNOS.filter(a=>a.pago==="debe");
+  $("#k-clases").textContent=clases; $("#k-libres").textContent=libres; $("#k-busca").textContent=busca; $("#k-deben").textContent=deben.length;
+  $("#b-agenda").textContent=nuevas||"";
+  $("#b-alumnos").textContent=deben.length||"";
+  // alumnos
+  const quedan=a=>a.tot-a.us;
+  const lista=ALUMNOS.filter(a=>filtro==="todos"||(filtro==="pocas"?quedan(a)<=2:a.pago==="debe"));
+  $("#rows").innerHTML=lista.map(a=>{const k=ALUMNOS.indexOf(a), q=quedan(a);
+    const tag=a.pago==="debe"?'<span class="tag debe">Debe</span>':q<=2?'<span class="tag pocas">Quedan pocas</span>':'<span class="tag ok">Al día</span>';
+    const act=a.pago==="debe"?`<button class="act" type="button" data-rp="${k}">Recordar pago</button>`:q<=2?`<button class="act fill" type="button" data-op="${k}">Ofrecer pack</button>`:"<span></span>";
+    return `<div class="row"><div><b>${esc(a.n)}${a.nueva?' <span class="tag new">Nueva</span>':""}</b><small>Caja ${a.caja==="auto"?"automática":"manual"} · ${esc(a.dom)}</small></div><div class="rcol"><div class="ruta" aria-hidden="true">${rutaHTML(a.tot,a.us)}</div><span class="qn">${a.us} de ${a.tot} hechas · ${q===1?"le queda 1":`le quedan ${q}`}</span></div>${tag}${act}</div>`;}).join("");
+  $$("[data-rp]").forEach(b=>b.onclick=()=>mensaje("pago",ALUMNOS[+b.dataset.rp]));
+  $$("[data-op]").forEach(b=>b.onclick=()=>mensaje("pack",ALUMNOS[+b.dataset.op]));
+  // recordatorios de mañana
+  const man=pdiaMan();
+  const recs=[];
+  INST.forEach((x,i)=>HS(man).forEach(h=>{const q=quien(man,i,h); if(q) recs.push({x,h,q});}));
+  recs.sort((a,b)=>a.h-b.h);
+  $("#recs").innerHTML=recs.map(r=>`<div class="rec"><small>Para ${esc(r.q.a.n)} · ${hh(r.h)} con ${r.x.n}</small><div class="bubble">Hola ${esc(r.q.a.n.split(" ")[0])}! Te recordamos tu clase de mañana a las ${hh(r.h)} con ${r.x.n}. ${r.q.a.dom.startsWith("Te buscamos")?"Te pasamos a buscar por tu casa.":"Te esperamos en Brandsen 2195."} Si no podés, avisanos por acá 🚗</div></div>`).join("");
+}
+const pdiaMan=()=>1;
+function detalle(d,i,h){
+  const q=quien(d,i,h), a=q.a, x=INST[i], nom=esc(a.n.split(" ")[0]), qu=a.tot-a.us;
+  pend={tipo:"rec",a};
+  $("#m-t").textContent=a.n;
+  $("#m-meta").textContent=`${DIAS[d].full} · ${hh(h)} con ${x.n}`;
+  $("#m-dl").innerHTML=`<dt>Clase</dt><dd>${tipoN(q.tipo)}</dd><dt>Auto</dt><dd>${x.auto}</dd><dt>Dónde</dt><dd>${esc(a.dom)}</dd><dt>Pack</dt><dd>${a.us} de ${a.tot} hechas · ${qu===1?"queda 1":`quedan ${qu}`}</dd><dt>Pago</dt><dd>${a.pago==="debe"?'<span class="tag debe">Debe</span>':'<span class="tag ok">Pagado</span>'}</dd>`;
+  $("#m-wa-t").textContent="Recordatorio · sale solo el día antes a las 19:00";
+  $("#m-msg").innerHTML=`Hola ${nom}! Te recordamos tu clase ${DIAS[d].hoy?"de hoy":"del "+DIAS[d].full} a las ${hh(h)} con ${x.n}. Si no podés, avisanos por acá 🚗`;
+  $("#m-ok").textContent="Mandarlo ahora";
+  abrir();
+}
+function mensaje(tipo,a){
+  const nom=esc(a.n.split(" ")[0]);
+  pend={tipo,a};
+  $("#m-t").textContent=tipo==="pago"?"Recordar el pago":"Ofrecer otro pack";
+  $("#m-meta").textContent=`Para ${a.n}`;
+  $("#m-dl").innerHTML="";
+  $("#m-wa-t").textContent="WhatsApp de Autoescuela Tigre";
+  $("#m-msg").innerHTML=tipo==="pago"
+    ?`Hola ${nom}! Te recordamos que quedó pendiente el pago de tu pack de ${a.tot} clases. Podés pagarlo desde este link o en la sucursal. Gracias!`
+    :`Hola ${nom}! Te ${a.tot-a.us===1?"queda 1 clase":`quedan ${a.tot-a.us} clases`} del pack. Si querés seguir practicando para el examen, el pack de 5 clases lo reservás desde este link.`;
+  $("#m-ok").textContent="Mandar";
+  abrir();
+}
+function abrir(){$("#modal").classList.add("on");$("#m-ok").focus();}
+const cerrar=()=>$("#modal").classList.remove("on");
+$("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerrar()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+$("#m-ok").onclick=()=>{cerrar();toast("En el sistema real este mensaje sale por WhatsApp. En este ejemplo no se envía.");};
+$$("#chips button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));panel();});
+$("#tgl").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);toast(on?"Los recordatorios salen solos a las 19:00.":"Recordatorios en pausa. Podés mandarlos a mano desde la agenda.");};
+
+function vista(v){$$(".switch button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("#v-alumnos").hidden=v!=="alumnos";$("#v-panel").hidden=v!=="panel";window.scrollTo({top:0});}
+$$(".switch button").forEach(b=>b.onclick=()=>vista(b.dataset.v));
+$("[data-ir-panel]").onclick=()=>vista("panel");
+$$(".side button").forEach(b=>b.onclick=()=>{$$(".side button").forEach(x=>x.setAttribute("aria-current",x===b));["agenda","alumnos","recordatorios"].forEach(p=>$("#p-"+p).hidden=p!==b.dataset.p);});
+
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3400);}
+app();semana();panel();
+</script>
+</body>
+</html>
