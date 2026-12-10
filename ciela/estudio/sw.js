@@ -1,6 +1,6 @@
 // Ciela Estudio: funciona sin internet una vez abierto.
 // Para que el celu tome una versión nueva, cambiar VERSION.
-const VERSION = 'ciela-estudio-v2';
+const VERSION = 'ciela-estudio-v3';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 
 self.addEventListener('install', (e) => {

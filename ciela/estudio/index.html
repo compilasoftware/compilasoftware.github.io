@@ -52,6 +52,11 @@ button{cursor:pointer}
 .sw{border:1.5px solid var(--linea);background:#fff;border-radius:14px;padding:6px 6px 8px;display:grid;gap:6px;font-size:14px;font-weight:600;text-align:center}
 .sw canvas{width:100%;aspect-ratio:4/5;border-radius:9px;display:block}
 .sw[aria-pressed="true"]{border-color:var(--noche);box-shadow:0 0 0 2px var(--noche)}
+.inkl{display:block;font-weight:600;font-size:15.5px;margin:16px 0 8px}
+.inks{display:flex;flex-wrap:wrap;gap:8px}
+.ink{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 14px 8px 9px;font-size:15px;font-weight:600}
+.ink b{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:none}
+.ink[aria-pressed="true"]{border-color:var(--noche);box-shadow:0 0 0 2px var(--noche)}
 /* campos */
 .lbl{display:block;font-weight:600;font-size:15.5px;margin:14px 0 6px}
 .lbl:first-child{margin-top:0}
@@ -130,7 +135,7 @@ textarea.fld{min-height:130px;resize:vertical;line-height:1.5}
       </div>
     </section>
     <section class="box b2"><h2 class="st"><i>2</i>Elegí la plantilla</h2><div class="tpls" id="tpls"></div></section>
-    <section class="box b3"><h2 class="st"><i>3</i>Elegí el estilo</h2><div class="sts" id="sts"></div></section>
+    <section class="box b3"><h2 class="st"><i>3</i>Elegí el estilo</h2><div class="sts" id="sts"></div><span class="inkl">Color de la letra</span><div class="inks" id="inks"></div></section>
     <section class="box b4"><h2 class="st"><i>4</i>Escribí lo tuyo</h2>
       <div id="fCielo" hidden>
         <div class="g2 g2s"><div><label class="lbl" for="cFecha">Fecha</label><input class="fld" id="cFecha" maxlength="40"></div>
@@ -202,8 +207,9 @@ var STY=[
   {id:"crep",n:"Crepúsculo",dark:1,ink:"#fbf3ea",soft:"#efe0d8",acc:"#f0d3a6",card:"rgba(255,255,255,.1)",btn:"#fbf3ea",btnT:"#3b2f4d"},
   {id:"papel",n:"Papel",ink:"#1d2742",soft:"#3a4462",acc:"#a8884f",card:"#fffdf8",btn:"#1d2742",btnT:"#fffdf8"}
 ];
+var INKS=[["auto","Automático","conic-gradient(#1d2742 0 50%,#f1efe8 0)"],["#f6f1e8","Crema"],["#1d2742","Azul noche"],["#c9a96a","Dorado"],["#2a2a2e","Carbón"]];
 var FMT={story:{W:1080,H:1920,T:250,B:1580,firm:1570,s:1},post:{W:1080,H:1350,T:120,B:1190,firm:1262,s:.8}};
-var ST={f:store.get("f","story"),tp:TP[0],sty:STY.find(function(s){return s.id===store.get("sty","noche")})||STY[0],img:null,asp:[{a:"Luna",k:"trig",b:"Venus"},{a:"Mercurio",k:"retro",b:"Sagitario"}]};
+var ST={f:store.get("f","story"),tp:TP[0],sty:STY.find(function(s){return s.id===store.get("sty","noche")})||STY[0],ink:store.get("ink","auto"),img:null,asp:[{a:"Luna",k:"trig",b:"Venus"},{a:"Mercurio",k:"retro",b:"Sagitario"}]};
 
 /* ---------- canvas: utilidades ---------- */
 var cv=$("#cv"),X=cv.getContext("2d");
@@ -261,7 +267,7 @@ function draw(){
   var F=FMT[ST.f],W=F.W,H=F.H,s=F.s,sty=ST.sty,c=X,PAD=96;
   if(cv.height!==H){cv.width=W;cv.height=H}
   c.clearRect(0,0,W,H);paintBg(c,W,H,sty);
-  var INK=sty.ink,SOFT=sty.soft,ACC=sty.acc,dark=!!sty.dark;
+  var INK=sty.ink,SOFT=sty.soft,ACC=sty.acc,dark=!!sty.dark;if(ST.ink!=="auto"){INK=ST.ink;SOFT=ST.ink+"e0"}
   var tit=$("#tTit").value.trim(),txt=$("#tTxt").value.trim(),id=ST.tp.id;
   $("#cnt").textContent=txt.length+"/480 · la letra se achica sola si escribís más";
   var top=F.T+40*s,bot=F.B-(ST.f==="story"?110:70),AV=bot-top,CG='"Cormorant Garamond"';
@@ -340,6 +346,8 @@ function selTp(i){ST.tp=TP[i];document.querySelectorAll(".tp").forEach(function(
   if(id==="temp")$("#sSig").value="Sagitario";if(id==="luna")$("#sSig").value="Géminis";
   var d=store.get("draft."+id,null);$("#tTit").value=d?d.t:ST.tp.t;$("#tTxt").value=d?d.x:ST.tp.x;draw()}
 $("#tpls").onclick=function(e){var b=e.target.closest(".tp");if(b)selTp(+b.dataset.i)};
+$("#inks").innerHTML=INKS.map(function(k){return '<button class="ink" data-k="'+k[0]+'" aria-pressed="'+(ST.ink===k[0])+'"><b style="background:'+(k[2]||k[0])+'"></b>'+k[1]+'</button>'}).join("");
+$("#inks").onclick=function(e){var b=e.target.closest(".ink");if(!b)return;ST.ink=b.dataset.k;store.set("ink",ST.ink);document.querySelectorAll(".ink").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()};
 $("#sts").onclick=function(e){var b=e.target.closest(".sw");if(!b)return;ST.sty=STY.find(function(s){return s.id===b.dataset.s});store.set("sty",ST.sty.id);document.querySelectorAll(".sw").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()};
 function selFmt(f){ST.f=f;store.set("f",f);document.querySelectorAll(".fm").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.f===f)});$("#frame").classList.toggle("post",f==="post");$("#sfw").hidden=f==="post";$("#dl").textContent=f==="post"?"Descargar la publicación":"Descargar la historia";draw()}
 $("#fmts").onclick=function(e){var b=e.target.closest(".fm");if(b)selFmt(b.dataset.f)};
