@@ -229,7 +229,20 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
 .pcol .hr{grid-template-columns:50px minmax(0,1fr) auto;cursor:pointer}
 .pcol .hr.ocup{background:#fff;border:1px solid var(--line);cursor:pointer}
 .pcol .hr.ocup:hover{border-color:var(--asf-3)}
-.pcol .hr.libre{cursor:default}
+.pcol .hr.libre{cursor:pointer}
+.pcol .hr.libre .n{color:var(--ok);opacity:0;transition:opacity .15s}
+.pcol .hr.libre:hover .n,.pcol .hr.libre:focus-visible .n{opacity:1}
+@media (hover:none){.pcol .hr.libre .n{opacity:.8}}
+.pcol .hr.bloq{background:repeating-linear-gradient(135deg,#ecece9 0 8px,#f5f5f3 8px 16px);cursor:pointer}
+.pcol .hr.bloq em{color:var(--muted);font-weight:700}
+.pcol .hr.ocup .n{color:var(--ok)}
+.switch button small,.side button small{display:block;font-size:10.5px;font-weight:600;opacity:.75;line-height:1.1;margin-top:1px}
+.switch button{line-height:1.15}
+.bubble.out{background:#d9fdd3;border-radius:12px 12px 4px 12px;margin-left:14px}
+.plan-av{background:var(--amar-bg);color:#5c4300;border:1px solid #f1e2a8;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:20px;max-width:760px}
+.plan-av b{color:#5c4300}
+.tag-x{display:inline-block;font-size:12.5px;font-weight:800;color:var(--rojo-2);background:var(--rojo-bg);border-radius:8px;padding:5px 10px;margin-bottom:12px}
+.tag-x.ini{color:var(--ok);background:var(--ok-bg)}
 .pcol .hr.nueva{background:var(--amar-bg);border-color:#f1d77a}
 .pcol .hr b{display:block;font-size:14px;color:var(--asf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcol .hr small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -318,12 +331,12 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   <div class="wrap">
     <a class="brand" href="#" aria-label="Autoescuela Tigre"><img src="logo.webp" alt="Autoescuela Tigre" width="160" height="34"><small>Sucursal Virreyes</small></a>
     <div class="switch" role="group" aria-label="Cambiar vista">
-      <button type="button" data-v="alumnos" aria-pressed="true">Alumnos</button>
-      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de la escuela</span></button>
+      <button type="button" data-v="alumnos" aria-pressed="true">Alumnos<small>Plan Inicial</small></button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de la escuela</span><small>Inicial y completo</small></button>
     </div>
   </div>
 </header>
-<div class="nota-ej"><div class="wrap">Ejemplo de Compila armado con los servicios reales de Autoescuela Tigre. Horarios, precios, packs y alumnos son de ejemplo para mostrar cómo funciona.</div></div>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila del Plan Inicial, armado con los servicios reales de Autoescuela Tigre. Lo marcado como "Plan completo" es lo que se suma en el plan siguiente. Horarios y alumnos son de ejemplo.</div></div>
 
 <!-- ================= ALUMNOS ================= -->
 <div id="v-alumnos">
@@ -331,7 +344,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
     <div class="wrap hero-grid">
       <div>
         <h1 class="disp">Reservá tu clase de manejo desde el celu</h1>
-        <p class="lead">El alumno elige el día, el horario libre y si lo pasan a buscar. Le llega la confirmación por WhatsApp y un recordatorio el día antes.</p>
+        <p class="lead">El alumno elige el día, el horario libre y si lo pasan a buscar. La reserva le llega a la escuela por WhatsApp y el horario queda tomado en la agenda.</p>
         <ul class="servs">
           <li>Clases de 1 hora</li><li>Práctica en tránsito</li><li>Estacionamiento</li><li>Caja manual y automática</li><li>Autos con doble comando</li><li>Te pasamos a buscar</li><li>Te acompañamos al examen</li>
         </ul>
@@ -357,7 +370,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
         <div class="feed" id="feed">
           <div class="vacio" id="feed-vacio">Todavía no entró ninguna reserva desde el celu hoy.</div>
           <div class="notif"><small>Hoy · 8:12</small><b>Clase reservada · viernes 9:00</b>Brenda S. con Luis · caja manual <span class="ej">EJEMPLO</span></div>
-          <div class="notif"><small>Ayer · 22:40</small><b>Compró el pack de 10 clases</b>Ramiro T. · pagó por transferencia <span class="ej">EJEMPLO</span></div>
+          <div class="notif"><small>Ayer · 22:40</small><b>Clase reservada · sábado 10:00</b>Ramiro T. con Víctor · hay que buscarlo <span class="ej">EJEMPLO</span></div>
         </div>
       </div>
     </div>
@@ -366,6 +379,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   <section class="s">
     <div class="wrap">
       <div class="s-head">
+        <span class="tag-x ini">Incluido en el Plan Inicial</span>
         <h2>Los horarios libres de cada instructor, a la vista</h2>
         <p>Nadie tiene que preguntar "tenés algo el sábado?". Tocás un horario libre y se abre la reserva. Los horarios y qué auto maneja cada uno son de ejemplo.</p>
       </div>
@@ -374,11 +388,30 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
     </div>
   </section>
 
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head"><h2>Del "tenés un horario?" a la clase confirmada</h2></div>
+      <div class="antes">
+        <div><h3>Hoy</h3><ul>
+          <li>El alumno escribe por WhatsApp y espera que le pasen los horarios.</li>
+          <li>Cada instructor lleva su agenda por su lado.</li>
+          <li>Hay que pasar los horarios libres uno por uno.</li>
+          <li>Si alguien se olvida de la clase, la hora se pierde.</li></ul></div>
+        <div><h3>Con el Plan Inicial</h3><ul>
+          <li>Ve los horarios libres y reserva en el momento, a cualquier hora.</li>
+          <li>La reserva llega por WhatsApp y el horario queda tomado solo.</li>
+          <li>La escuela ve la agenda de Víctor, Luis y Facu en una pantalla y bloquea las horas que no da.</li>
+          <li>El recordatorio del día antes sale con un toque desde la agenda.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
   <section class="s cuenta">
     <div class="wrap">
       <div class="s-head">
-        <h2>Cada alumno sabe cuántas clases le quedan</h2>
-        <p>Ve su pack, sus próximas clases y lo que pagó. Si no puede ir, cancela desde el celu y el horario queda libre para otro.</p>
+        <span class="tag-x">Plan completo · opcional</span>
+        <h2>Con el plan completo, cada alumno sabe cuántas clases le quedan</h2>
+        <p>Se suman los packs que se descuentan solos, los pagos y el recordatorio que sale solo el día antes. Así lo vería el alumno:</p>
       </div>
       <div class="c-grid">
         <div class="card">
@@ -409,29 +442,11 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   </section>
 
   <section class="s">
-    <div class="wrap">
-      <div class="s-head"><h2>Del "tenés un horario?" a la clase confirmada</h2></div>
-      <div class="antes">
-        <div><h3>Hoy</h3><ul>
-          <li>El alumno escribe por WhatsApp y espera que le pasen los horarios.</li>
-          <li>Cada instructor lleva su agenda por su lado.</li>
-          <li>Las clases que le quedan a cada uno se cuentan a mano.</li>
-          <li>Si alguien falta sin avisar, la hora se pierde.</li></ul></div>
-        <div><h3>Con este sistema</h3><ul>
-          <li>Ve los horarios libres y reserva en el momento, a cualquier hora.</li>
-          <li>La escuela ve la agenda de Víctor, Luis y Facu en una pantalla.</li>
-          <li>El pack descuenta solo cada clase y avisa cuando quedan pocas.</li>
-          <li>El recordatorio sale solo el día antes, y si cancela, la hora se libera.</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="s cuenta">
     <div class="wrap local">
       <img src="local-virreyes.webp" alt="Frente de Autoescuela Tigre en Brandsen 2195, Virreyes" width="300" height="300" loading="lazy">
       <div>
         <h2>Brandsen 2195, Virreyes</h2>
-        <p>La reserva funciona para la sucursal de Virreyes y se puede sumar Casa Central y Benavidez, cada una con sus instructores y sus autos.</p>
+        <p>La reserva funciona para la sucursal de Virreyes y se pueden sumar Casa Central y Benavidez, cada una con sus instructores y sus autos.</p>
         <button class="btn" type="button" data-ir-panel>Ver el panel de la escuela</button>
       </div>
     </div>
@@ -444,24 +459,25 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
     <nav class="side" aria-label="Secciones del panel">
       <h3>Autoescuela Tigre</h3>
       <p>Sucursal Virreyes</p>
-      <button type="button" data-p="agenda" aria-current="true">Agenda <span class="badge" id="b-agenda"></span></button>
-      <button type="button" data-p="alumnos" aria-current="false">Alumnos y pagos <span class="badge" id="b-alumnos"></span></button>
-      <button type="button" data-p="recordatorios" aria-current="false">Recordatorios</button>
+      <button type="button" data-p="agenda" aria-current="true"><span>Agenda<small>Plan Inicial</small></span><span class="badge" id="b-agenda"></span></button>
+      <button type="button" data-p="alumnos" aria-current="false"><span>Alumnos y pagos<small>Plan completo</small></span><span class="badge" id="b-alumnos"></span></button>
+      <button type="button" data-p="recordatorios" aria-current="false"><span>Recordatorios automáticos<small>Plan completo</small></span></button>
     </nav>
     <main class="pmain">
       <div id="p-agenda">
         <h2 class="disp">Agenda por instructor</h2>
-        <p class="sub">Tocá una clase para ver al alumno, cuántas le quedan y si pagó.</p>
+        <p class="sub">Tocá una clase para ver al alumno y mandarle el recordatorio por WhatsApp. Tocá una hora libre para bloquearla.</p>
         <div class="kpis">
           <div class="kpi"><b id="k-clases">0</b><span>clases este día</span></div>
           <div class="kpi"><b id="k-libres">0</b><span>horas libres</span></div>
           <div class="kpi"><b id="k-busca">0</b><span>a buscar a domicilio</span></div>
-          <div class="kpi alert"><b id="k-deben">0</b><span>alumnos que deben</span></div>
+          <div class="kpi"><b id="k-nuevas">0</b><span>reservas nuevas desde el celu</span></div>
         </div>
         <div class="dtabs" id="pdtabs" role="group" aria-label="Elegir día"></div>
         <div class="cols3 pcol" id="pagenda"></div>
       </div>
       <div id="p-alumnos" hidden>
+        <div class="plan-av"><b>Esto es del plan completo.</b> El Plan Inicial es la reserva desde el celu y la agenda por instructor. Esto se suma si quieren llevar los packs, cuántas clases le quedan a cada alumno y quién pagó.</div>
         <h2 class="disp">Alumnos y pagos</h2>
         <p class="sub">Cada raya es una clase del pack. Cuando quedan 2 o menos, le podés ofrecer otro pack con un toque.</p>
         <div class="chips" id="chips">
@@ -472,6 +488,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
         <div class="rows" id="rows"></div>
       </div>
       <div id="p-recordatorios" hidden>
+        <div class="plan-av"><b>Esto es del plan completo.</b> Con el Plan Inicial el recordatorio se manda con un toque desde la agenda. Acá salen solos, sin que nadie los mande.</div>
         <h2 class="disp">Recordatorios de mañana</h2>
         <p class="sub">Salen solos por WhatsApp a las 19:00 del día anterior. No tenés que mandar nada.</p>
         <div class="auto"><span><b>Envío automático</b><br><small style="color:var(--muted)">Todos los días a las 19:00</small></span><button class="tgl" type="button" id="tgl" aria-pressed="true" aria-label="Envío automático de recordatorios"></button></div>
@@ -481,7 +498,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   </div>
 </div>
 
-<footer><div class="wrap">Ejemplo hecho por Compila Software para Autoescuela Tigre, sucursal Virreyes (Brandsen 2195 · 11 6117-0042). Los servicios salen de su web y del cartel del local, y los nombres de los instructores, de las opiniones de Google. Horarios, precios, packs, alumnos y qué auto maneja cada instructor son de ejemplo. No se envía ningún mensaje real.</div></footer>
+<footer><div class="wrap">Ejemplo hecho por Compila Software para Autoescuela Tigre, sucursal Virreyes (Brandsen 2195 · 11 6117-0042). Los servicios salen de su web y del cartel del local, y los nombres de los instructores, de las opiniones de Google. La reserva y la agenda son el Plan Inicial; lo marcado como Plan completo se suma en el plan siguiente. Horarios, packs, alumnos y qué auto maneja cada instructor son de ejemplo. No se envía ningún mensaje real.</div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
   <div class="card">
@@ -521,11 +538,6 @@ const TIPOS=[
   {id:"transito",n:"Práctica en tránsito",s:"Calle, rotondas y avenidas",ic:'<path d="M4 20 9 4M20 20 15 4M12 6v2M12 11v2M12 16v2"/>'},
   {id:"estac",n:"Estacionamiento",s:"Paralelo, en batería y maniobras",ic:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>'},
   {id:"examen",n:"Práctica para el examen",s:"El recorrido y las maniobras que te toman",ic:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'}
-];
-const PAGOS=[
-  {id:"pack",n:"Uso una clase de mi pack",s:"Te quedan 4 de 10",p:0},
-  {id:"suelta",n:"Clase suelta",s:"Pagás por transferencia o en la sucursal",p:28000},
-  {id:"pack10",n:"Pack de 10 clases",s:"La primera es esta",p:250000}
 ];
 const ALUMNOS=[
   {n:"Camila R.",tot:10,us:6,pago:"ok",caja:"manual",dom:"Te buscamos · Virreyes"},
@@ -569,19 +581,20 @@ DIAS.forEach((dd,d)=>{
     }
   }));
 });
-function quien(d,i,h){const k=d+"|"+i+"|"+h;return RES[k]||SCHED[k]||null;}
+const BLOQ={};
+function quien(d,i,h){const k=d+"|"+i+"|"+h;return RES[k]||(BLOQ[k]?{bloq:true}:null)||SCHED[k]||null;}
 const tipoN=id=>TIPOS.find(t=>t.id===id).n;
 const ico=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const rutaHTML=(tot,us)=>Array.from({length:tot},(_,k)=>`<i class="${k<us?"usada":""}"></i>`).join("");
 
 // ---------- app del celular ----------
 let st;
-const reset=()=>{st={paso:1,caja:"manual",tipo:null,dia:1,inst:"todos",slot:null,dom:"suc",pago:"pack",datos:null};};
+const reset=()=>{st={paso:1,caja:"manual",tipo:null,dia:1,inst:"todos",slot:null,dom:"suc",datos:null};};
 reset();
 function instsCaja(){return INST.map((x,i)=>({...x,i})).filter(x=>x.caja===st.caja);}
 // al tocar algo dentro del mismo paso, la pantalla del celu queda donde estaba (y la página no se mueve)
 let ultPaso=null;
-const KEYS=["data-t","data-caja","data-d","data-i","data-h","data-dom","data-pago"];
+const KEYS=["data-t","data-caja","data-d","data-i","data-h","data-dom"];
 function app(){
   const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
   const mismo=ultPaso===st.paso, top=body.scrollTop, pageY=window.scrollY;
@@ -630,19 +643,15 @@ function pintar(body,cta,tit){
   }
   if(st.paso===3){
     tit.textContent="Dónde arrancás?";
-    const p=PAGOS.find(x=>x.id===st.pago);
     body.innerHTML=`<button class="back" type="button" data-back>← Cambiar horario</button>
       <button type="button" class="opt" data-dom="casa" aria-pressed="${st.dom==="casa"}"><span class="ic">${ico('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>')}</span><span><b>Te pasamos a buscar</b><small>Por tu casa, sin costo extra</small></span></button>
       <button type="button" class="opt" data-dom="suc" aria-pressed="${st.dom==="suc"}"><span class="ic">${ico('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>')}</span><span><b>Voy a la sucursal</b><small>Brandsen 2195, Virreyes</small></span></button>
       ${st.dom==="casa"?`<label class="field">Dirección<input id="f-dir" autocomplete="off" placeholder="Calle y número, barrio"></label>`:""}
       <label class="field">Nombre y apellido<input id="f-n" autocomplete="off" placeholder="Camila Rodríguez"></label>
       <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"></label>
-      <p class="lbl">Cómo la pagás <span class="ej">EJEMPLO</span></p>
-      ${PAGOS.map(x=>`<button type="button" class="opt" data-pago="${x.id}" aria-pressed="${st.pago===x.id}"><span><b>${x.n}${x.p?" · "+plata(x.p):""}</b><small>${x.s}</small></span></button>`).join("")}
       <div class="mini-res"><div><span>Clase</span><b>${tipoN(st.tipo)}</b></div><div><span>Cuándo</span><b>${DIAS[st.slot.d].c} ${DIAS[st.slot.d].d} · ${hh(st.slot.h)}</b></div><div><span>Instructor</span><b>${INST[st.slot.i].n}</b></div></div>`;
     $("[data-back]").onclick=()=>{st.paso=2;app();};
     $$("[data-dom]").forEach(b=>b.onclick=()=>{guarda();st.dom=b.dataset.dom;app();});
-    $$("[data-pago]").forEach(b=>b.onclick=()=>{guarda();st.pago=b.dataset.pago;app();});
     if(st._f){Object.entries(st._f).forEach(([k,v])=>{const el=$("#"+k);if(el)el.value=v;});}
     const valida=()=>{const dir=$("#f-dir");cta.disabled=!($("#f-n").value.trim()&&$("#f-t").value.trim()&&(!dir||dir.value.trim()));};
     $$("#a-body input").forEach(i=>i.oninput=valida); valida();
@@ -650,15 +659,15 @@ function pintar(body,cta,tit){
     cta.onclick=()=>{guarda();st.datos={n:$("#f-n").value.trim(),dir:$("#f-dir")?$("#f-dir").value.trim():""};st.paso=4;registrar();app();};
   }
   if(st.paso===4){
-    const nom=st.datos.n.split(" ")[0], d=DIAS[st.slot.d], x=INST[st.slot.i], prev=DIAS[st.slot.d-1];
-    const donde=st.dom==="casa"?`Te pasamos a buscar por ${esc(st.datos.dir)}.`:"Te esperamos en Brandsen 2195.";
+    const d=DIAS[st.slot.d], x=INST[st.slot.i];
+    const donde=st.dom==="casa"?`Me buscan en ${esc(st.datos.dir)}.`:"Voy a la sucursal.";
     tit.textContent="Clase reservada";
     body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>${d.c} ${d.d} · ${hh(st.slot.h)}</h2>
       <p>${tipoN(st.tipo)} con ${x.n} · caja ${st.caja==="auto"?"automática":"manual"}</p>
-      <div class="wa"><small>WhatsApp de Autoescuela Tigre · ahora</small><div class="bubble">Hola ${esc(nom)}! Quedó reservada tu clase del ${d.full} a las ${hh(st.slot.h)} con ${x.n}. ${donde}${st.pago==="pack"?" Te quedan 3 clases del pack.":""}</div>
-      <small>${prev.hoy?"Hoy":prev.c+" "+prev.d} · 19:00, sale solo</small><div class="bubble">Hola ${esc(nom)}! Te recordamos tu clase de mañana a las ${hh(st.slot.h)} con ${x.n}. Si no podés, avisanos por acá 🚗</div></div>
-      <button class="back" type="button" id="otra" style="margin-top:16px">Reservar otra clase</button></div>`;
+      <div class="wa"><small>Se abre WhatsApp con tu reserva para la escuela</small><div class="bubble out">Hola! Reservé una clase de ${tipoN(st.tipo).toLowerCase()} el ${d.full} a las ${hh(st.slot.h)} con ${x.n}, caja ${st.caja==="auto"?"automática":"manual"}. ${donde} Soy ${esc(st.datos.n)}.</div></div>
+      <p class="hint">El horario ya quedó tomado en la agenda de la escuela.</p>
+      <button class="back" type="button" id="otra" style="margin-top:14px">Reservar otra clase</button></div>`;
     $("#otra").onclick=()=>{reset();app();};
   }
 }
@@ -666,9 +675,9 @@ function guarda(){st._f={};$$("#a-body input").forEach(i=>st._f[i.id]=i.value);}
 let nuevas=0;
 function registrar(){
   const s=st.slot, x=INST[s.i];
-  const a={n:st.datos.n,tot:st.pago==="suelta"?1:10,us:st.pago==="pack"?7:1,pago:st.pago==="suelta"?"debe":"ok",caja:st.caja,dom:st.dom==="casa"?"Te buscamos · "+st.datos.dir:"Desde la sucursal",nueva:true};
+  const a={n:st.datos.n,tot:10,us:0,pago:"debe",caja:st.caja,dom:st.dom==="casa"?"Te buscamos · "+st.datos.dir:"Desde la sucursal",nueva:true};
   RES[s.d+"|"+s.i+"|"+s.h]={a,tipo:st.tipo,nueva:true};
-  ALUMNOS.unshift(a); nuevas++;
+  nuevas++;
   $("#feed-vacio").hidden=true;
   const el=document.createElement("div");el.className="notif nuevo";
   el.innerHTML=`<small>Recién · desde el celu</small><b>Clase reservada · ${DIAS[s.d].full.split(" ")[0]} ${hh(s.h)}</b>${esc(st.datos.n)} con ${x.n} · ${tipoN(st.tipo).toLowerCase()} · ${st.dom==="casa"?"hay que buscarlo":"en la sucursal"}`;
@@ -714,14 +723,16 @@ function panel(){
   const hs=HS(pdia); let clases=0, libres=0, busca=0;
   $("#pagenda").innerHTML=INST.map((x,i)=>{
     const filas=hs.map(h=>{const q=quien(pdia,i,h);
-      if(!q){libres++;return `<div class="hr libre"><span>${hh(h)}</span><em>Libre</em><span></span></div>`;}
+      if(!q){libres++;return `<button type="button" class="hr libre" data-bq="${i}" data-bh="${h}"><span>${hh(h)}</span><em>Libre</em><span class="n">Bloquear</span></button>`;}
+      if(q.bloq) return `<button type="button" class="hr bloq" data-bq="${i}" data-bh="${h}"><span>${hh(h)}</span><em>Bloqueado</em><span class="n">Liberar</span></button>`;
       clases++; if(q.a.dom.startsWith("Te buscamos")) busca++;
-      return `<button type="button" class="hr ocup ${q.nueva?"nueva":""}" data-pi="${i}" data-ph="${h}"><span>${hh(h)}</span><span style="min-width:0"><b>${esc(q.a.n)}</b><small>${tipoN(q.tipo)} · ${q.a.dom.startsWith("Te buscamos")?"buscar":"sucursal"}</small></span><span class="n">${q.nueva?'<span class="tag new">Nueva</span>':`${Math.min(q.a.us+1,q.a.tot)}/${q.a.tot}`}</span></button>`;}).join("");
+      return `<button type="button" class="hr ocup ${q.nueva?"nueva":""}" data-pi="${i}" data-ph="${h}"><span>${hh(h)}</span><span style="min-width:0"><b>${esc(q.a.n)}</b><small>${tipoN(q.tipo)} · ${q.a.dom.startsWith("Te buscamos")?"buscar":"sucursal"}</small></span><span class="n">${q.nueva?'<span class="tag new">Nueva</span>':"Recordar"}</span></button>`;}).join("");
     return `<div class="icol"><header><span class="av">${x.ini}</span><span><b>${x.n}</b><small>${x.auto}</small></span></header><div class="hrs">${filas}</div></div>`;
   }).join("");
   $$("#pagenda [data-pi]").forEach(b=>b.onclick=()=>detalle(pdia,+b.dataset.pi,+b.dataset.ph));
+  $$("#pagenda [data-bq]").forEach(b=>b.onclick=()=>{const k=pdia+"|"+b.dataset.bq+"|"+b.dataset.bh;const on=!BLOQ[k];if(on)BLOQ[k]=1;else delete BLOQ[k];panel();semana();if(st.paso===2)app();toast(on?`Bloqueaste las ${hh(+b.dataset.bh)} de ${INST[+b.dataset.bq].n}. Ya no aparece para reservar.`:"El horario volvió a quedar libre para reservar.");});
   const deben=ALUMNOS.filter(a=>a.pago==="debe");
-  $("#k-clases").textContent=clases; $("#k-libres").textContent=libres; $("#k-busca").textContent=busca; $("#k-deben").textContent=deben.length;
+  $("#k-clases").textContent=clases; $("#k-libres").textContent=libres; $("#k-busca").textContent=busca; $("#k-nuevas").textContent=nuevas;
   $("#b-agenda").textContent=nuevas||"";
   $("#b-alumnos").textContent=deben.length||"";
   // alumnos
@@ -736,20 +747,20 @@ function panel(){
   // recordatorios de mañana
   const man=pdiaMan();
   const recs=[];
-  INST.forEach((x,i)=>HS(man).forEach(h=>{const q=quien(man,i,h); if(q) recs.push({x,h,q});}));
+  INST.forEach((x,i)=>HS(man).forEach(h=>{const q=quien(man,i,h); if(q&&!q.bloq) recs.push({x,h,q});}));
   recs.sort((a,b)=>a.h-b.h);
   $("#recs").innerHTML=recs.map(r=>`<div class="rec"><small>Para ${esc(r.q.a.n)} · ${hh(r.h)} con ${r.x.n}</small><div class="bubble">Hola ${esc(r.q.a.n.split(" ")[0])}! Te recordamos tu clase de mañana a las ${hh(r.h)} con ${r.x.n}. ${r.q.a.dom.startsWith("Te buscamos")?"Te pasamos a buscar por tu casa.":"Te esperamos en Brandsen 2195."} Si no podés, avisanos por acá 🚗</div></div>`).join("");
 }
 const pdiaMan=()=>1;
 function detalle(d,i,h){
-  const q=quien(d,i,h), a=q.a, x=INST[i], nom=esc(a.n.split(" ")[0]), qu=a.tot-a.us;
+  const q=quien(d,i,h), a=q.a, x=INST[i], nom=esc(a.n.split(" ")[0]);
   pend={tipo:"rec",a};
   $("#m-t").textContent=a.n;
   $("#m-meta").textContent=`${DIAS[d].full} · ${hh(h)} con ${x.n}`;
-  $("#m-dl").innerHTML=`<dt>Clase</dt><dd>${tipoN(q.tipo)}</dd><dt>Auto</dt><dd>${x.auto}</dd><dt>Dónde</dt><dd>${esc(a.dom)}</dd><dt>Pack</dt><dd>${a.us} de ${a.tot} hechas · ${qu===1?"queda 1":`quedan ${qu}`}</dd><dt>Pago</dt><dd>${a.pago==="debe"?'<span class="tag debe">Debe</span>':'<span class="tag ok">Pagado</span>'}</dd>`;
-  $("#m-wa-t").textContent="Recordatorio · sale solo el día antes a las 19:00";
+  $("#m-dl").innerHTML=`<dt>Clase</dt><dd>${tipoN(q.tipo)}</dd><dt>Auto</dt><dd>${x.auto}</dd><dt>Dónde</dt><dd>${esc(a.dom)}</dd><dt>WhatsApp</dt><dd>11 ···· ···· <span class="ej">EJEMPLO</span></dd>`;
+  $("#m-wa-t").textContent="Se abre WhatsApp con el recordatorio escrito";
   $("#m-msg").innerHTML=`Hola ${nom}! Te recordamos tu clase ${DIAS[d].hoy?"de hoy":"del "+DIAS[d].full} a las ${hh(h)} con ${x.n}. Si no podés, avisanos por acá 🚗`;
-  $("#m-ok").textContent="Mandarlo ahora";
+  $("#m-ok").textContent="Abrir WhatsApp";
   abrir();
 }
 function mensaje(tipo,a){
@@ -769,7 +780,7 @@ function abrir(){$("#modal").classList.add("on");$("#m-ok").focus();}
 const cerrar=()=>$("#modal").classList.remove("on");
 $("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerrar()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
-$("#m-ok").onclick=()=>{cerrar();toast("En el sistema real este mensaje sale por WhatsApp. En este ejemplo no se envía.");};
+$("#m-ok").onclick=()=>{cerrar();toast(pend&&pend.tipo==="rec"?"Se abre WhatsApp con el mensaje escrito y lo mandás con un toque. En este ejemplo no se envía.":"Con el plan completo este mensaje sale por WhatsApp. En este ejemplo no se envía.");};
 $$("#chips button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));panel();});
 $("#tgl").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);toast(on?"Los recordatorios salen solos a las 19:00.":"Recordatorios en pausa. Podés mandarlos a mano desde la agenda.");};
 
