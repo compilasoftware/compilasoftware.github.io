@@ -33,6 +33,17 @@ button{cursor:pointer}
 h1,h2,h3{font-family:var(--d);font-weight:800;color:var(--carbon);margin:0;letter-spacing:-.02em}
 .ej{display:inline-block;font:700 11px/1 var(--s);letter-spacing:.02em;background:var(--warn-bg);color:var(--warn);padding:4px 7px;border-radius:6px;vertical-align:middle}
 [hidden]{display:none!important}
+.switch button{line-height:1.15}
+.switch button small,.side button small{display:block;font-size:10.5px;font-weight:600;opacity:.75;line-height:1.1;margin-top:1px}
+.tag-x{display:inline-block;font-size:12.5px;font-weight:800;color:var(--vio-2);background:var(--lila);border-radius:8px;padding:5px 10px;margin-bottom:12px}
+.tag-x.ini{color:var(--ok);background:var(--ok-bg)}
+.plan-av{background:var(--lila-2);color:var(--vio-3);border:1px solid var(--lila);border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:20px;max-width:780px}
+.plan-av b{color:var(--vio-2)}
+.bubble.out{background:#d9fdd3;border-radius:12px 12px 4px 12px;margin-left:14px}
+.cupo{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.cupo button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--vio-2);line-height:1;padding:0}
+.cupo b{min-width:18px;text-align:center;color:var(--carbon)}
+.drawer .wa-btn{border:0;background:none;color:var(--vio);font-weight:700;font-size:12px;padding:0}
 
 /* barra */
 .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
@@ -72,8 +83,7 @@ h1,h2,h3{font-family:var(--d);font-weight:800;color:var(--carbon);margin:0;lette
 .appbody{flex:1;overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch;min-height:0}
 .appfoot{padding:11px 14px 14px;border-top:1px solid var(--line);background:var(--paper)}
 .back{border:0;background:none;color:var(--vio);font-weight:600;font-size:13px;padding:0;margin-bottom:8px}
-.cats{display:flex;gap:6px;overflow-x:auto;margin:0 -14px 10px;padding:0 14px 2px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .cats button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
 .cats button[aria-pressed="true"]{background:var(--carbon);border-color:var(--carbon);color:#fff}
 .opt{width:100%;text-align:left;display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:7px}
@@ -320,12 +330,12 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   <div class="wrap">
     <a class="brand" href="#" aria-label="Balaio Escuela de Danzas"><img src="logo.webp" alt="Balaio Escuela de Danzas" width="410" height="120"><small>Sede San Fernando</small></a>
     <div class="switch" role="group" aria-label="Cambiar vista">
-      <button type="button" data-v="alumnos" aria-pressed="true">Alumnos</button>
-      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de la escuela</span></button>
+      <button type="button" data-v="alumnos" aria-pressed="true">Alumnos<small>Plan Inicial</small></button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de la escuela</span><small>Inicial y completo</small></button>
     </div>
   </div>
 </header>
-<div class="nota-ej"><div class="wrap">Ejemplo de Compila con las clases, los días y los profes de la grilla de San Fernando que Balaio publica en su web. Cupos, cuotas y alumnos son inventados para mostrar cómo funciona.</div></div>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila del Plan Inicial, con las clases, los días y los profes de la grilla de San Fernando que Balaio publica en su web. Lo marcado como "Plan completo" es lo que se suma en el plan siguiente. Cupos y alumnos son de ejemplo.</div></div>
 
 <!-- ================= ALUMNOS ================= -->
 <div id="v-alumnos">
@@ -334,11 +344,11 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
       <div>
         <img class="espiral" src="espiral.webp" alt="" width="58" height="58">
         <h1>Inscribite a tu clase desde el celular</h1>
-        <p class="lead">Elegís qué querés bailar, ves los días, el profe y los lugares libres, y te anotás sin esperar respuesta.</p>
+        <p class="lead">Elegís qué querés bailar, ves los días, el profe y los lugares libres, y te anotás en el momento. La inscripción le llega a la escuela por WhatsApp.</p>
         <ul>
           <li><i style="background:var(--c-mora)"></i>Urbanas y K-pop, ballet, jazz, contemporáneo, ritmos latinos, árabe y más.</li>
-          <li><i style="background:var(--c-verde)"></i>Cada alumno ve su clase y si tiene la cuota al día.</li>
-          <li><i style="background:var(--c-naranja)"></i>La confirmación llega por WhatsApp.</li>
+          <li><i style="background:var(--c-verde)"></i>El lugar queda tomado solo y la clase se cierra cuando se llena.</li>
+          <li><i style="background:var(--c-naranja)"></i>La escuela ve los alumnos de cada clase en una pantalla.</li>
         </ul>
         <div class="nota-g"><b>4.7</b>en Google, con 68 opiniones</div>
       </div>
@@ -362,7 +372,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
         <div class="feed" id="feed">
           <div class="vacio" id="feed-vacio">Todavía no entró ninguna inscripción hoy.</div>
           <div class="notif"><small>Ayer · 22:15</small><b>Inscripción: K-pop Princ.</b>Juana, 12 años · viernes 19:00 con Prof. Mili <span class="ej">EJEMPLO</span></div>
-          <div class="notif"><small>Ayer · 18:40</small><b>Pagó la cuota de diciembre</b>Valentina C. · Hip-Hop <span class="ej">EJEMPLO</span></div>
+          <div class="notif"><small>Ayer · 18:40</small><b>Inscripción: Hip-Hop</b>Valentina C., 15 años · viernes 18:00 con Prof. Cande <span class="ej">EJEMPLO</span></div>
         </div>
       </div>
     </div>
@@ -371,6 +381,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   <section class="s">
     <div class="wrap">
       <div class="s-head">
+        <span class="tag-x ini">Incluido en el Plan Inicial</span>
         <h2>La grilla de San Fernando, con los lugares libres</h2>
         <p>Es la misma grilla que tienen en la web, pero cada clase dice cuántos lugares le quedan. Tocás una y te anotás.</p>
       </div>
@@ -380,11 +391,30 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
     </div>
   </section>
 
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head"><h2>De la consulta al lugar reservado</h2></div>
+      <div class="cols">
+        <div><h3>Hoy</h3><ul>
+          <li>El alumno escribe por WhatsApp, pregunta horarios y espera la respuesta.</li>
+          <li>Los lugares de cada clase se cuentan a mano.</li>
+          <li>Las inscripciones llegan sueltas y hay que pasarlas a mano.</li>
+          <li>Para saber quién está en cada clase hay que buscar en el chat o en una planilla.</li></ul></div>
+        <div><h3>Con el Plan Inicial</h3><ul>
+          <li>Ve la grilla con lugares libres y se anota a cualquier hora.</li>
+          <li>Cada clase sabe cuántos lugares le quedan y se cierra sola cuando se llena.</li>
+          <li>La inscripción llega por WhatsApp con todos los datos escritos.</li>
+          <li>La escuela ve los alumnos de cada clase y cambia el cupo con un toque.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
   <section class="s cuenta">
     <div class="wrap">
       <div class="s-head">
-        <h2>Cada alumno tiene su cuenta</h2>
-        <p>Ve su clase, su asistencia y si la cuota está al día. Si es chico, lo ve la familia. Paga desde ahí y queda anotado solo.</p>
+        <span class="tag-x">Plan completo · opcional</span>
+        <h2>Con el plan completo, cada alumno tiene su cuenta</h2>
+        <p>Se suman las cuotas, el pago desde el celu, el recordatorio que sale solo y la asistencia. Si es chico, lo ve la familia. Así lo vería el alumno:</p>
       </div>
       <div class="ficha-grid">
         <div class="card">
@@ -408,23 +438,6 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
     </div>
   </section>
 
-  <section class="s">
-    <div class="wrap">
-      <div class="s-head"><h2>De la consulta al lugar reservado</h2></div>
-      <div class="cols">
-        <div><h3>Hoy</h3><ul>
-          <li>El alumno escribe por WhatsApp, pregunta horarios y espera la respuesta.</li>
-          <li>Los lugares de cada clase se cuentan a mano.</li>
-          <li>Las cuotas se controlan y se reclaman una por una.</li>
-          <li>La asistencia queda en un cuaderno o en la memoria del profe.</li></ul></div>
-        <div><h3>Con este sistema</h3><ul>
-          <li>Ve la grilla con lugares libres y se anota a cualquier hora.</li>
-          <li>Cada clase sabe cuántos lugares le quedan y se cierra sola cuando se llena.</li>
-          <li>El recordatorio de la cuota sale solo y el pago queda anotado.</li>
-          <li>El profe toma lista desde el celular y la escuela ve quién viene y quién no.</li></ul></div>
-      </div>
-    </div>
-  </section>
 
   <section class="s cuenta">
     <div class="wrap sede">
@@ -452,15 +465,15 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
   <div class="panel">
     <nav class="side" aria-label="Secciones del panel">
       <h3>Balaio San Fernando</h3>
-      <button type="button" data-p="clases" aria-current="true">Clases y alumnos</button>
-      <button type="button" data-p="cuotas" aria-current="false">Cuotas <span class="badge" id="b-cuotas"></span></button>
-      <button type="button" data-p="asistencia" aria-current="false">Asistencia de hoy</button>
-      <button type="button" data-p="inscripciones" aria-current="false">Inscripciones <span class="badge" id="b-insc"></span></button>
+      <button type="button" data-p="clases" aria-current="true"><span>Clases y alumnos<small>Plan Inicial</small></span></button>
+      <button type="button" data-p="inscripciones" aria-current="false"><span>Inscripciones<small>Plan Inicial</small></span><span class="badge" id="b-insc"></span></button>
+      <button type="button" data-p="cuotas" aria-current="false"><span>Cuotas<small>Plan completo</small></span><span class="badge" id="b-cuotas"></span></button>
+      <button type="button" data-p="asistencia" aria-current="false"><span>Asistencia<small>Plan completo</small></span></button>
     </nav>
     <main class="pmain">
       <div id="p-clases">
         <h2>Clases y alumnos</h2>
-        <p class="sub">Cada círculo es un lugar. Tocá "Ver alumnos" para ver la lista de la clase y quién está al día.</p>
+        <p class="sub">Cada círculo es un lugar. Con + y − cambiás el cupo, y en "Ver alumnos" está la lista de la clase con su WhatsApp.</p>
         <div class="kpis">
           <div class="kpi"><b id="k-alumnos">0</b><span>alumnos activos</span></div>
           <div class="kpi"><b id="k-clases">0</b><span>clases por semana</span></div>
@@ -471,6 +484,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
       </div>
       <div id="p-cuotas" hidden>
         <h2>Cuotas de diciembre</h2>
+        <div class="plan-av"><b>Esto es del plan completo.</b> El Plan Inicial es la inscripción desde el celu y los alumnos de cada clase. Esto se suma si quieren llevar las cuotas: quién está al día, el cobro desde el celu y el recordatorio que sale solo.</div>
         <p class="sub">Vencen el 15. El recordatorio sale solo el 13; si alguien se atrasa, se lo mandás con un toque.</p>
         <div class="kpis">
           <div class="kpi"><b id="k-aldia">0</b><span>al día</span></div>
@@ -489,6 +503,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
       </div>
       <div id="p-asistencia" hidden>
         <h2>Asistencia · viernes 11/12</h2>
+        <div class="plan-av"><b>Esto es del plan completo.</b> El profe toma lista desde el celu y queda en la cuenta de cada alumno, junto con su cuota.</div>
         <p class="sub">El profe toma lista desde el celular. Al lado de cada nombre ve si la cuota está al día.</p>
         <div class="tabs-a" id="tabs-a"></div>
         <div class="asis-l" id="asis-l"></div>
@@ -496,14 +511,14 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
       </div>
       <div id="p-inscripciones" hidden>
         <h2>Inscripciones nuevas</h2>
-        <p class="sub">Las que entran desde el celular aparecen acá. Confirmás y el alumno queda en la clase.</p>
+        <p class="sub">Las que entran desde el celular aparecen acá y en tu WhatsApp. Confirmás con un toque y se abre WhatsApp con el mensaje escrito.</p>
         <div class="rows" id="rows-insc"></div>
       </div>
     </main>
   </div>
 </div>
 
-<footer><div class="wrap">Ejemplo hecho por Compila Software para Balaio Escuela de Danzas, sede San Fernando (Gral. Pinto 1391). Las clases, los días, los horarios y los profes salen de la grilla que publican en balaio.com.ar. Cupos, cuotas, alumnos y fechas son de ejemplo. No se envía ningún mensaje real.</div></footer>
+<footer><div class="wrap">Ejemplo hecho por Compila Software para Balaio Escuela de Danzas, sede San Fernando (Gral. Pinto 1391). Las clases, los días, los horarios y los profes salen de la grilla que publican en balaio.com.ar. Lo marcado como "Plan completo" se suma en el plan siguiente. Cupos, cuotas, alumnos y fechas son de ejemplo. No se envía ningún mensaje real.</div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
   <div class="card">
@@ -519,7 +534,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
 // Cupo y ocupados: EJEMPLO. g: [días, hora, cupo, ocupados]
 const COL={teal:"var(--c-teal)",rosa:"var(--c-rosa)",mora:"var(--c-mora)",celeste:"var(--c-celeste)",verde:"var(--c-verde)",azul:"var(--c-azul)",naranja:"var(--c-naranja)"};
 const OSC={celeste:1,naranja:1};
-const CATS=[["chicos","Para chicos"],["urbanas","Urbanas y K-pop"],["clasicas","Ballet, jazz y contemporáneo"],["latinos","Ritmos latinos"],["arabe","Árabe"],["otras","Taekwondo"]];
+const CATS=[["chicos","Para chicos"],["urbanas","Urbanas y K-pop"],["clasicas","Ballet y jazz"],["latinos","Latinos"],["arabe","Árabe"],["otras","Taekwondo"]];
 const CL=[
  {id:"baby",n:"Baby Dance",p:"Cande",c:"celeste",k:"chicos",ic:"BD",chicos:1,g:[["Mar y Jue","18:00",10,7]]},
  {id:"ukids",n:"Urban Kids",p:"Emma",c:"mora",k:"chicos",ic:"UK",chicos:1,g:[["Lun y Mié","18:00",12,10]]},
@@ -557,7 +572,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const cur=id=>CL.find(c=>c.id===id);
 const veces=g=>g[0].split(" y ").length;
 const cuota=g=>veces(g)===2?38000:26000; // EJEMPLO
-const diasLargo=g=>g[0].split(" y ").map(d=>LARGO[d]).join(" y ").toLowerCase();
+const diasLargo=g=>g[0].split(" y ").map(d=>LARGO[d]).join(" y ").toLowerCase().replace("sábado","sábados");
 const gname=g=>`${g[0]} ${g[1]}`;
 const seats=(tot,occ,you)=>Array.from({length:tot},(_,i)=>`<i class="${i<occ?"":i===occ&&you?"you":"free"}"></i>`).join("");
 const libres=(tot,occ)=>{const l=tot-occ;return {l,cl:l===0?"no":l<=2?"poco":"ok",t:l===0?"Completa":l===1?"Queda 1 lugar":`Quedan ${l}`};};
@@ -574,7 +589,7 @@ CL.forEach(c=>c.g.forEach((g,gi)=>{for(let i=0;i<g[3];i++){k++;
 const mora=ALUMNOS.find(a=>a.c==="binf"); mora.n="Mora P."; mora.e="vence";
 
 // ---------- app del celular ----------
-let st={paso:1,cat:"chicos",curso:null,grupo:null,datos:null};
+let st={paso:1,cat:"chicos",curso:null,grupo:null,datos:null}, ultPaso=0;
 function app(){
   const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
   $$("#a-prog i").forEach((i,j)=>i.classList.toggle("on",j<Math.min(st.paso,3)));
@@ -583,7 +598,7 @@ function app(){
     tit.textContent="Qué querés bailar?";
     body.innerHTML=`<div class="cats" role="group" aria-label="Tipo de danza">${CATS.map(([id,t])=>`<button type="button" data-cat="${id}" aria-pressed="${st.cat===id}">${t}</button>`).join("")}</div>`
       +CL.filter(c=>c.k===st.cat).map(c=>`<button type="button" class="opt" data-c="${c.id}" aria-pressed="${st.curso===c.id}"><span class="ic" style="background:${COL[c.c]};${OSC[c.c]?"color:#1d1a12":""}">${c.ic}</span><span><b>${c.n}${c.nuevo?' <span class="tag new" style="font-size:10.5px;padding:2px 7px">Nueva</span>':""}</b><small>Prof. ${c.p} · ${c.g.map(g=>diasLargo(g)).join(" o ")}</small></span></button>`).join("");
-    $$("#a-body [data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st.curso=null;app();});
+    $$("#a-body [data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st.curso=null;app();body.scrollTop=0;});
     $$("#a-body .opt").forEach(b=>b.onclick=()=>{st.curso=b.dataset.c;st.grupo=null;app();});
     cta.disabled=!st.curso; cta.textContent=st.curso?"Ver horarios":"Elegí una clase";
     cta.onclick=()=>{st.paso=2;app();};
@@ -610,7 +625,6 @@ function app(){
       <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"></label>
       <div class="mini-res">
         <div><span>${c.n} · Prof. ${c.p}</span><b>${esc(g[0])} ${g[1]}</b></div>
-        <div><span>Cuota mensual <span class="ej">EJEMPLO</span></span><b>${plata(cuota(g))}</b></div>
       </div>`;
     $("[data-back]").onclick=()=>{st.paso=2;app();};
     const valida=()=>{cta.disabled=!($("#f-n").value.trim()&&$("#f-t").value.trim());};
@@ -622,13 +636,14 @@ function app(){
     const c=cur(st.curso), g=c.g.find(x=>gname(x)===st.grupo), nom=st.datos.n.split(" ")[0];
     tit.textContent="Listo!";
     body.innerHTML=`<div class="done"><div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>${esc(nom)} ya tiene su lugar</h2>
+      <h2>${esc(nom)} tiene su lugar</h2>
       <p>${c.n} · ${diasLargo(g)} ${g[1]} · Prof. ${c.p}</p>
-      <div class="wa"><small>WhatsApp de Balaio · ahora</small><div class="bubble">Hola! ${esc(nom)} quedó anotado/a en ${c.n}, los ${diasLargo(g)} a las ${g[1]} con Prof. ${c.p}, en Gral. Pinto 1391. La cuota es de ${plata(cuota(g))} y la podés pagar desde este link. Te esperamos!</div></div>
+      <div class="wa"><small>Se abre WhatsApp con tu inscripción para la escuela</small><div class="bubble out">Hola! Quiero anotar a ${esc(st.datos.n)}${st.datos.e?` (${esc(st.datos.e)} años)`:""} en ${c.n}, los ${diasLargo(g)} a las ${g[1]} con Prof. ${c.p}. Me inscribí desde la web.</div></div>
+      <p class="hint">El lugar ya quedó reservado en la grilla de la escuela.</p>
       <button class="back" type="button" id="otra" style="margin-top:18px">Anotar a otra persona</button></div>`;
     $("#otra").onclick=()=>{st={paso:1,cat:st.cat,curso:null,grupo:null,datos:null};app();};
   }
-  body.scrollTop=0;
+  if(st.paso!==ultPaso){body.scrollTop=0;ultPaso=st.paso;}
 }
 function registrar(){
   const c=cur(st.curso), gi=c.g.findIndex(x=>gname(x)===st.grupo), g=c.g[gi];
@@ -676,11 +691,14 @@ function panel(){
   $("#k-clases").textContent=CL.reduce((s,c)=>s+c.g.reduce((t,g)=>t+veces(g),0),0);
   $("#k-llenas").textContent=CL.reduce((s,c)=>s+c.g.filter(g=>g[3]>=g[2]).length,0);
   $("#k-libres").textContent=tot-ocup;
-  $("#cursos-p").innerHTML=CL.map(c=>`<div class="cp" style="border-top-color:${COL[c.c]}"><h3>${c.n}</h3><small>Prof. ${c.p}</small>${c.g.map((g,gi)=>{const s=libres(g[2],g[3]), key=c.id+gi, al=ALUMNOS.filter(a=>a.c===c.id&&a.gi===gi), deben=al.filter(a=>a.e==="debe").length;
+  $("#cursos-p").innerHTML=CL.map(c=>`<div class="cp" style="border-top-color:${COL[c.c]}"><h3>${c.n}</h3><small>Prof. ${c.p}</small>${c.g.map((g,gi)=>{const s=libres(g[2],g[3]), key=c.id+gi, al=ALUMNOS.filter(a=>a.c===c.id&&a.gi===gi);
     return `<div class="g"><div><span>${gname(g)}</span><span class="lugares ${s.cl}">${s.l===0?"Completa":`${g[3]} de ${g[2]}`}</span></div><div class="seats">${seats(g[2],g[3])}</div>
-    <button type="button" class="ver" data-ver="${key}" aria-expanded="${abiertas.has(key)}">${abiertas.has(key)?"Ocultar alumnos":`Ver alumnos${deben?` · ${deben} ${deben===1?"debe":"deben"}`:""}`}</button>
-    ${abiertas.has(key)?`<div class="drawer">${al.map(a=>`<div><span>${esc(a.n)}</span>${TAG[a.e].replace("Debe noviembre","Debe").replace("Vence el 15","Vence")}</div>`).join("")}</div>`:""}</div>`}).join("")}</div>`).join("");
+    <div class="cupo">Cupo <button type="button" data-cupo="${c.id}|${gi}|-1" aria-label="Bajar el cupo">−</button><b>${g[2]}</b><button type="button" data-cupo="${c.id}|${gi}|1" aria-label="Subir el cupo">+</button></div>
+    <button type="button" class="ver" data-ver="${key}" aria-expanded="${abiertas.has(key)}">${abiertas.has(key)?"Ocultar alumnos":`Ver los ${al.length} alumnos`}</button>
+    ${abiertas.has(key)?`<div class="drawer">${al.map(a=>`<div><span>${esc(a.n)}</span><button type="button" class="wa-btn" data-wa="${esc(a.n)}">WhatsApp</button></div>`).join("")}</div>`:""}</div>`}).join("")}</div>`).join("");
   $$("[data-ver]").forEach(b=>b.onclick=()=>{const k=b.dataset.ver;abiertas.has(k)?abiertas.delete(k):abiertas.add(k);panel();});
+  $$("[data-cupo]").forEach(b=>b.onclick=()=>{const [id,gi,d]=b.dataset.cupo.split("|");const g=cur(id).g[+gi];const n=g[2]+(+d);if(n<g[3]){toast("No podés bajar el cupo por debajo de los anotados.");return;}if(n>30)return;g[2]=n;panel();semana();if(st.paso===2)app();toast(n===g[3]?"La clase quedó completa y ya no aparece con lugares.":"Cupo actualizado. La grilla ya muestra los lugares nuevos.");});
+  $$("[data-wa]").forEach(b=>b.onclick=()=>toast("Se abre el chat de WhatsApp con "+b.dataset.wa+". En este ejemplo no se abre."));
 
   const ok=ALUMNOS.filter(a=>a.e==="ok"), vence=ALUMNOS.filter(a=>a.e==="vence"), deben=ALUMNOS.filter(a=>a.e==="debe");
   const monto=a=>cuota(cur(a.c).g[a.gi]);
@@ -717,6 +735,7 @@ $("#rec-todos").onclick=()=>toast(`Se mandaría el recordatorio a ${ALUMNOS.filt
 function abrir(tipo,a){
   pend={tipo,a}; const nom=esc(a.n.split(" ")[0]); const c=cur(a.c), g=c.g[a.gi];
   $("#m-t").textContent=tipo==="conf"?"Confirmar inscripción":"Recordatorio por WhatsApp";
+  $("#m-ok").textContent=tipo==="conf"?"Abrir WhatsApp":"Mandar";
   $("#m-para").textContent=`Para ${a.n} (o su adulto a cargo)`;
   $("#m-msg").innerHTML=tipo==="conf"
    ?`Hola! Confirmamos el lugar de ${nom} en ${c.n}, ${esc(gname(g))} con Prof. ${c.p}. Te esperamos en Gral. Pinto 1391!`
@@ -730,7 +749,7 @@ $("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerr
 document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
 $("#m-ok").onclick=()=>{cerrar();
   if(pend&&pend.tipo==="conf"){pend.a.e="ok"; const g=cur(pend.a.c).g[pend.a.gi]; if(!pend.a.web&&g[3]<g[2]) g[3]++; semana(); ALUMNOS.push({n:pend.a.n,c:pend.a.c,gi:pend.a.gi,e:"vence",pres:null});}
-  toast("En el sistema real este mensaje sale por WhatsApp."); panel();};
+  toast(pend&&pend.tipo==="conf"?"Se abre WhatsApp con el mensaje escrito y lo mandás con un toque. En este ejemplo no se envía.":"Con el plan completo este mensaje sale solo por WhatsApp. En este ejemplo no se envía."); panel();};
 
 function vista(v){$$(".switch button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("#v-alumnos").hidden=v!=="alumnos";$("#v-panel").hidden=v!=="panel";window.scrollTo({top:0});}
 $$(".switch button").forEach(b=>b.onclick=()=>vista(b.dataset.v));
