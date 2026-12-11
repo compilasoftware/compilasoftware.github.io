@@ -38,9 +38,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .demo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .demo b{color:#fff;font-weight:600}
 .seg{display:flex;background:var(--asf3);border-radius:99px;padding:3px;flex:none}
-.seg button{border:0;background:transparent;color:#c9cfdb;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;display:flex;align-items:center;gap:6px}
+.seg button{border:0;background:transparent;color:#c9cfdb;font-size:12.5px;font-weight:650;padding:5px 13px 6px;border-radius:99px;display:flex;flex-direction:column;align-items:center;line-height:1.15;position:relative}
+.seg button small{font-size:10px;font-weight:500;opacity:.8;white-space:nowrap}
 .seg button.on{background:var(--gold);color:#fff}
-.seg .dot{min-width:17px;height:17px;border-radius:9px;background:#fff;color:var(--ink);font-size:11px;line-height:17px;padding:0 4px;text-align:center}
+.seg .dot{position:absolute;top:-5px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:#fff;color:var(--ink);font-size:11px;line-height:17px;padding:0 4px;text-align:center}
 
 /* wordmark (como su logo: itálica pesada con sombra dorada) */
 .wm{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
@@ -273,6 +274,27 @@ footer .credit{font-size:12.5px;max-width:60ch}
 .webnote b{color:var(--tx);font-weight:600}
 .webnote svg{flex:none;color:var(--blue2);margin-top:2px}
 
+/* tarifas del Plan Inicial, dentro de la vista del cliente */
+.tarsec{padding-bottom:60px}
+.tarbox{background:var(--pbg);color:var(--ink);border-radius:26px;padding:6px 16px 4px;min-height:0}
+.tarbox .wrap{padding:0}
+.tarbox .phead{display:none}
+.tarbox .tgrid{padding-top:12px}
+.tarbox .tgrid{padding-bottom:16px}
+.ptag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px}
+.ptag.ini{background:var(--goldS);color:var(--gold2)}
+.tarbox .ptag.ini{background:#ffe3e3;color:#b40000}
+.tarhead{padding:22px 0 4px}
+.tarhead h2{margin:8px 0 4px;font-size:clamp(26px,4.6vw,34px);letter-spacing:-.03em;line-height:1.08;font-weight:800}
+.tarhead p{margin:0;color:var(--dim);font-size:15.5px;max-width:52ch}
+.upsell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 60px;padding:18px 20px;border:1px dashed #3a4458;border-radius:20px}
+.upsell b{display:block;font-size:17px;letter-spacing:-.01em}
+.upsell span{color:var(--dim);font-size:14px}
+.upsell .ptag{background:#e8edff;color:#2343c9;margin-bottom:6px}
+.planav{background:#e8edff;color:#1b2f8a;border-radius:16px;padding:13px 16px;font-size:14px;margin-top:14px;line-height:1.45}
+.planav b{color:#11226b}
+.planav ul{margin:6px 0 0;padding-left:18px}
+
 /* ---------- PANEL (claro) ---------- */
 .panel{background:var(--pbg);color:var(--ink);min-height:100vh}
 .ptop{background:var(--ink);color:#fff}
@@ -450,8 +472,8 @@ footer .credit{font-size:12.5px;max-width:60ch}
 <div class="demo" role="region" aria-label="Aviso de boceto">
   <span><b>Boceto para Masterflete</b> hecho por Compila</span>
   <div class="seg" role="tablist" aria-label="Cambiar de vista">
-    <button id="vCli" class="on" role="tab" aria-selected="true">Cliente</button>
-    <button id="vPan" role="tab" aria-selected="false">Panel<span class="dot" id="dotNew" hidden>0</span></button>
+    <button id="vCli" class="on" role="tab" aria-selected="true">Cotizador<small>Plan Inicial</small></button>
+    <button id="vPan" role="tab" aria-selected="false">Panel<small>Plan completo</small><span class="dot" id="dotNew" hidden>0</span></button>
   </div>
 </div>
 
@@ -473,7 +495,7 @@ footer .credit{font-size:12.5px;max-width:60ch}
       <span><b>8 años</b> y más de <b>550 mudanzas</b></span>
       <span>Zona Norte, CABA y todo el país</span>
     </div>
-    <div class="webnote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Así se vería el <b>Cotizar</b> de masterflete.com.ar. Lo que el cliente reserva acá le cae a Masterflete en el panel, ya ordenado. Tocá <b>Panel</b> arriba para verlo.</span></div>
+    <div class="webnote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Así se vería el <b>Cotizar</b> de masterflete.com.ar. El cliente arma el viaje, ve el precio y el pedido le llega a Masterflete <b>completo por WhatsApp</b>. Arriba, en <b>Panel</b>, está lo que suma el plan completo.</span></div>
   </section>
 
   <section class="quote wrap" aria-label="Cotizador">
@@ -513,13 +535,13 @@ footer .credit{font-size:12.5px;max-width:60ch}
       </div>
 
       <div class="step" id="s5">
-        <div class="sh"><i>5</i><div><h2>¿Qué día te queda bien?</h2><p>Lo que ya está lleno no aparece.</p></div></div>
+        <div class="sh"><i>5</i><div><h2>¿Qué día te queda bien?</h2><p>Masterflete te confirma el horario por WhatsApp.</p></div></div>
         <div class="days" id="days"></div>
         <div class="slots" id="slots"></div>
       </div>
 
       <div class="step" id="s6">
-        <div class="sh"><i>6</i><div><h2>Tus datos</h2><p>Te escribimos por WhatsApp para confirmar.</p></div></div>
+        <div class="sh"><i>6</i><div><h2>Tus datos</h2><p>Van en el mensaje para que Masterflete te conteste.</p></div></div>
         <form class="form" id="frm" novalidate>
           <div class="two">
             <div><label class="lbl" for="nm">Nombre</label><input class="in" id="nm" autocomplete="name" placeholder="Ej: Laura Giménez"><p class="err" id="eNm" hidden>Falta tu nombre.</p></div>
@@ -527,8 +549,8 @@ footer .credit{font-size:12.5px;max-width:60ch}
           </div>
           <div><label class="lbl" for="nt">Algo más que debamos saber (opcional)</label><input class="in" id="nt" placeholder="Ej: hay que pasar el sillón por la ventana"></div>
           <p class="err" id="eDay" hidden>Elegí día y horario en el paso 5.</p>
-          <button class="btn g w" type="submit">Reservar y avisar por WhatsApp</button>
-          <p class="fine">Es un precio estimado. Masterflete lo confirma por WhatsApp antes de cobrar la seña.</p>
+          <button class="btn g w" type="submit">Mandar el pedido por WhatsApp</button>
+          <p class="fine">Es un precio estimado. Masterflete lo confirma por WhatsApp.</p>
         </form>
       </div>
     </div>
@@ -538,8 +560,17 @@ footer .credit{font-size:12.5px;max-width:60ch}
 
   <div class="pbar" id="pbar">
     <button class="pp" id="pbOpen" aria-label="Ver el detalle del precio"><small>Precio estimado <u>ver detalle</u></small><b class="num" id="pbTot">$ 0</b></button>
-    <button class="btn g" id="pbGo">Reservar</button>
+    <button class="btn g" id="pbGo">Pedir</button>
   </div>
+
+  <section class="wrap tarsec" aria-label="Tarifas del Plan Inicial">
+    <div class="tarhead"><span class="ptag ini">Incluido en el Plan Inicial</span><h2>Tus tarifas, desde el celu.</h2><p>Masterflete cambia el precio por km, los peones o los recargos, y el cotizador ya cotiza con eso. Probalo: cambiá algo y mirá cómo quedan los tres viajes.</p></div>
+    <div class="tarbox" id="tarHost"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="upsell"><div><span class="ptag">Plan completo · opcional</span><b>Agenda por camioneta, estados y avisos</b><span>Los pedidos caen en un panel, con "vamos en camino", señas, reseñas y los viajes de WhatsApp.</span></div><button class="btn k" id="goPanel2" style="background:#fff;color:var(--ink)">Ver el panel</button></div>
+  </section>
 
   <footer>
     <div class="wrap">
@@ -554,14 +585,12 @@ footer .credit{font-size:12.5px;max-width:60ch}
   <header class="ptop">
     <div class="wrap">
       <span class="wm"><img src="logo.webp" alt="" width="36" height="36"><b>MASTER<em>FLETE</em></b></span>
-      <div class="ptabs" role="tablist" aria-label="Secciones del panel">
-        <button id="tAg" class="on" role="tab" aria-selected="true">Agenda</button>
-        <button id="tTa" role="tab" aria-selected="false">Tarifas</button>
-      </div>
+
     </div>
   </header>
 
   <section id="agenda" class="wrap">
+    <div class="planav"><b>Esto es del plan completo.</b> El Plan Inicial es el cotizador con el pedido armado a su WhatsApp y sus tarifas. El panel se suma si quieren:<ul><li>Agenda de la semana por camioneta y chofer, y que el cotizador ofrezca solo los horarios libres.</li><li>Estados del viaje y el aviso de "vamos en camino" al cliente.</li><li>Señas cobradas o pendientes, y pedir la reseña en Google al terminar.</li><li>Cargar los viajes que entran por WhatsApp o por teléfono.</li></ul></div>
     <div class="phead"><div><h2 id="agT">Hoy</h2><p id="agS"></p></div><button class="addbtn" id="addTrip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cargar viaje</button></div>
     <div id="newbars"></div>
     <div class="week" id="week"></div>
@@ -571,7 +600,7 @@ footer .credit{font-size:12.5px;max-width:60ch}
     <div style="height:60px"></div>
   </section>
 
-  <section id="tarifas" class="wrap" hidden>
+  <section id="tarifas" class="wrap">
     <div class="phead"><div><h2>Tarifas</h2><p>Lo que cambies acá lo usa el cotizador al instante.</p></div></div>
     <div class="tgrid">
       <div style="display:grid;gap:14px">
@@ -739,7 +768,7 @@ function ticketHTML(c,id){
     <div class="tk-tot"><span>Precio<br>estimado</span><b class="num" data-tot="${id}">${fm(c.total)}</b></div>
     <div class="tk-sena"><span>Seña para reservar (${R.sena}%)</span><b class="num">${fm(c.sena)}</b></div>
     ${when}
-    <button class="btn g w" data-go>${q.day!=null&&q.slot!=null?'Reservar':'Elegir día y horario'}</button>
+    <button class="btn g w" data-go>${q.day!=null&&q.slot!=null?'Mandar el pedido':'Elegir día y horario'}</button>
     <p class="tk-note">Tarifas de ejemplo. Masterflete las ajusta desde su panel y el precio final se confirma por WhatsApp.</p>
    </div>
    <div class="perf" aria-hidden="true"></div>
@@ -757,7 +786,7 @@ function renderTicket(){
   tickNum(d.querySelector('[data-tot]'),'d',c.total);
   tickNum($('pbTot'),'pb',c.total);
   if($('shCli').classList.contains('on')&&$('shCliBody').dataset.k==='tk'){const s=$('shCliBody');s.innerHTML='<div style="padding:0 14px 20px">'+ticketHTML(c,'s')+'</div>';drawRoute(s,anim);tickNum(s.querySelector('[data-tot]'),'s',c.total)}
-  $('pbGo').textContent=q.day!=null&&q.slot!=null?'Reservar':'Elegir día';
+  $('pbGo').textContent=q.day!=null&&q.slot!=null?'Pedir':'Elegir día';
 }
 
 /* ===== iconos ===== */
@@ -820,6 +849,7 @@ function renderAcc(){
   $('acc').innerHTML=h;
 }
 function slotTaken(day,si){
+  return false; /* en el Plan Inicial no hay agenda: el horario lo confirma Masterflete */
   const s=SLOTS[si];return TRIPS.filter(t=>t.day===day&&t.start>=s[0]&&t.start<s[1]).length>=UNITS.length;
 }
 function renderDays(){
@@ -925,17 +955,27 @@ $('frm').addEventListener('submit',e=>{
   TRIPS.push(trip);newCount++;updDot();
   const first=nm.split(' ')[0];
   const fecha=DNL[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+  const pedidoTxt=[
+    'Hola Masterflete! Quiero pedir '+({flete:'un flete',mudanza:'una mudanza',reparto:'un reparto'})[q.svc]+' 🚚',
+    'Desde: '+(q.fromAddr?q.fromAddr+', ':'')+q.from,
+    (q.svc==='reparto'?'Entregas en: ':'Hasta: ')+(q.toAddr?q.toAddr+', ':'')+q.to,
+    'Lleva: '+what,
+    q.svc!=='reparto'?'Pisos: '+pisosTxt(q):null,
+    'Peones: '+(q.ayud||'no'),
+    q.svc!=='reparto'&&q.desarme>0?'Desarme y armado: '+q.desarme+(q.desarme===1?' mueble':' muebles'):null,
+    'Día: '+fecha+', de '+s[0]+' a '+s[1]+' hs',
+    'Precio estimado: '+fm(c.total),
+    $('nt').value.trim()?'Nota: '+$('nt').value.trim():null,
+    'Soy '+nm+', '+fmtPh
+  ].filter(Boolean).join('\n');
   $('shCliBody').dataset.k='ok';
   $('shCliBody').innerHTML=`<div class="ok">
     <div class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
-    <h3>Listo, ${esc(first)}. Te reservamos el ${fecha}.</h3>
-    <p>Franja de ${s[0]} a ${s[1]} hs. En un rato te llega esto por WhatsApp:</p>
+    <h3>Listo, ${esc(first)}. Se abre tu WhatsApp con el pedido armado.</h3>
+    <p>Así le llega a Masterflete, con todo lo que necesita para confirmarte:</p>
     <div class="chat"><div class="who"><img src="logo.webp" alt=""><div><b>Masterflete</b><small>11 2563-5328</small></div></div>
-      <div class="bub">Hola ${esc(first)}! Recibimos tu pedido de ${({flete:'flete',mudanza:'mudanza',reparto:'reparto'})[q.svc]} 🚚
-${esc(q.from)} a ${esc(q.to)}, ${fecha} entre ${s[0]} y ${s[1]} hs.
-Precio estimado: ${fm(c.total)}
-Para dejar el día reservado la seña es de ${fm(c.sena)}. Te pasamos los datos por acá.<span class="h">${hhmm(nowH())}</span></div></div>
-    <div class="acts"><button class="btn g w" id="goPanel">Ver cómo le llega a Masterflete</button><button class="btn o w" id="again">Hacer otra cotización</button></div>
+      <div class="bub me">${esc(pedidoTxt)}<span class="h">${hhmm(nowH())} ✓✓</span></div></div>
+    <div class="acts"><button class="btn o w" id="goPanel">Ver qué suma el panel (plan completo)</button><button class="btn o w" id="again">Hacer otra cotización</button></div>
   </div>`;
   openSheet('shCli');
   $('goPanel').onclick=()=>{closeSheets();setView('pan');selDay=trip.day;renderPanel();setTimeout(()=>openTrip(trip.id),250)};
@@ -999,7 +1039,7 @@ function renderPanel(){
   $('agT').textContent=selDay===0?'Hoy':selDay===1?'Mañana':DNL[d.getDay()][0].toUpperCase()+DNL[d.getDay()].slice(1);
   $('agS').textContent=DNL[d.getDay()]+' '+d.getDate()+' de '+MN[d.getMonth()]+', '+UNITS.length+' unidades';
   const news=TRIPS.filter(t=>t.isNew);
-  $('newbars').innerHTML=news.map(t=>{const dd=dayDate(t.day);return `<button class="newbar" data-open="${t.id}"><i></i><span><b>Reserva nueva desde la web.</b> ${esc(t.client)}, ${DN[dd.getDay()]} ${dd.getDate()}/${dd.getMonth()+1} a las ${hhmm(t.start)}</span><span class="lnk">Ver</span></button>`}).join('');
+  $('newbars').innerHTML=news.map(t=>{const dd=dayDate(t.day);return `<button class="newbar" data-open="${t.id}"><i></i><span><b>Pedido nuevo desde el cotizador.</b> ${esc(t.client)}, ${DN[dd.getDay()]} ${dd.getDate()}/${dd.getMonth()+1} a las ${hhmm(t.start)}</span><span class="lnk">Ver</span></button>`}).join('');
   let w='';
   for(let i=0;i<7;i++){const dd=dayDate(i),ts=TRIPS.filter(t=>t.day===i);const tot=ts.reduce((s,t)=>s+t.price,0);
     w+=`<button class="wd${selDay===i?' on':''}" data-wd="${i}"><small>${i===0?'hoy':DN[dd.getDay()]+' '+dd.getDate()}</small><b>${dd.getDay()===0?'Cerrado':ts.length+' '+(ts.length===1?'viaje':'viajes')}</b><span class="num">${dd.getDay()===0?'&nbsp;':fm(tot)}</span><div class="bars">${Array.from({length:8},(_,k)=>`<i class="${k<Math.round(ts.length/10*8)?'f':''}"></i>`).join('')}</div></button>`}
@@ -1019,7 +1059,7 @@ function renderPanel(){
     });
     tl+='</div></div>';
   });
-  tl+=`<div class="legend"><span><i style="background:var(--ink)"></i>Confirmado</span><span><i style="background:var(--gold)"></i>En camino</span><span><i style="background:#e4e7ec"></i>Terminado</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--gold)"></i>Nuevo de la web</span></div>`;
+  tl+=`<div class="legend"><span><i style="background:var(--ink)"></i>Confirmado</span><span><i style="background:var(--gold)"></i>En camino</span><span><i style="background:#e4e7ec"></i>Terminado</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--gold)"></i>Nuevo del cotizador</span></div>`;
   $('tl').innerHTML=tl;
   /* lista */
   $('list').innerHTML=UNITS.map(u=>{
@@ -1153,7 +1193,7 @@ $('tarifas').addEventListener('input',e=>{
 $('rSave').addEventListener('click',()=>{
   try{localStorage.setItem('mf-tarifas',JSON.stringify(R))}catch(e){}
   $('rMsg').textContent='Guardado. El cotizador ya usa estos precios.';renderAll();
-  toast('Tarifas guardadas. <b>El cotizador ya cotiza con los precios nuevos.</b>');
+  toast('Tarifas guardadas. <b>El cotizador de arriba ya cotiza con los precios nuevos.</b>');
 });
 
 /* ===== vistas ===== */
@@ -1169,7 +1209,8 @@ function setView(v){
 $('vCli').onclick=()=>{closeSheets();setView('cli')};
 $('vPan').onclick=()=>{closeSheets();setView('pan')};
 function setTab(t){const a=t==='ag';$('agenda').hidden=!a;$('tarifas').hidden=a;$('tAg').classList.toggle('on',a);$('tTa').classList.toggle('on',!a);$('tAg').setAttribute('aria-selected',a);$('tTa').setAttribute('aria-selected',!a);if(!a)renderRates();else renderPanel()}
-$('tAg').onclick=()=>setTab('ag');$('tTa').onclick=()=>setTab('ta');
+$('tarHost').appendChild($('tarifas'));renderRates();
+$('goPanel2').onclick=()=>{closeSheets();setView('pan')};
 
 renderAll();
 </script>
