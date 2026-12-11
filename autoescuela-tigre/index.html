@@ -579,8 +579,20 @@ let st;
 const reset=()=>{st={paso:1,caja:"manual",tipo:null,dia:1,inst:"todos",slot:null,dom:"suc",pago:"pack",datos:null};};
 reset();
 function instsCaja(){return INST.map((x,i)=>({...x,i})).filter(x=>x.caja===st.caja);}
+// al tocar algo dentro del mismo paso, la pantalla del celu queda donde estaba (y la página no se mueve)
+let ultPaso=null;
+const KEYS=["data-t","data-caja","data-d","data-i","data-h","data-dom","data-pago"];
 function app(){
   const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
+  const mismo=ultPaso===st.paso, top=body.scrollTop, pageY=window.scrollY;
+  const act=document.activeElement, foco=act&&body.contains(act)?KEYS.map(k=>act.hasAttribute(k)?`[${k}="${act.getAttribute(k)}"]`:"").find(Boolean):null;
+  pintar(body,cta,tit);
+  body.scrollTop=mismo?top:0;
+  if(foco){const el=body.querySelector(foco);if(el)el.focus({preventScroll:true});}
+  if(mismo&&window.scrollY!==pageY) window.scrollTo(0,pageY);
+  ultPaso=st.paso;
+}
+function pintar(body,cta,tit){
   $$("#a-prog i").forEach((i,k)=>i.classList.toggle("on",k<Math.min(st.paso,3)));
   $("#a-foot").hidden=st.paso===4;
   if(st.paso===1){
@@ -649,7 +661,6 @@ function app(){
       <button class="back" type="button" id="otra" style="margin-top:16px">Reservar otra clase</button></div>`;
     $("#otra").onclick=()=>{reset();app();};
   }
-  body.scrollTop=0;
 }
 function guarda(){st._f={};$$("#a-body input").forEach(i=>st._f[i.id]=i.value);}
 let nuevas=0;
