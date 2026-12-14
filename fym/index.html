@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F&amp;M Control de Plagas · Pedidos y visitas online (ejemplo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13201a">
+<link rel="icon" href="icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600..900&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#1fa64f; --g-2:#168a40; --g-3:#0e5c2b; --g-l:#dcf3e4; --g-ll:#eef9f2; --g-lll:#f7fcf8; --neon:#4be27f;
+  --gris:#565b61; --gris-2:#3e4247;
+  --night:#13201a; --night-2:#1b2c23; --night-3:#26392f;
+  --paper:#ffffff; --bg:#f3f5f3; --line:#dfe5e0; --ink:#1b2024; --muted:#5b6268; --soft:#8b9298;
+  --ok:#157a3d; --ok-bg:#dcf3e4; --warn:#8a5300; --warn-bg:#fdefd2; --bad:#b4282f; --bad-bg:#fde4e4; --info:#1f5f9e; --info-bg:#e1edfa;
+  --wa:#d9fdd3;
+  --d:"Archivo",system-ui,sans-serif;
+  --s:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--s);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--neon);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--d);font-weight:800;font-stretch:96%;color:var(--gris-2);margin:0;letter-spacing:-.02em}
+.ej{display:inline-block;font:700 10.5px/1 var(--s);letter-spacing:.03em;background:var(--warn-bg);color:var(--warn);padding:4px 7px;border-radius:6px;vertical-align:middle}
+[hidden]{display:none!important}
+.tag-x{display:inline-block;font-size:12.5px;font-weight:800;color:var(--info);background:var(--info-bg);border-radius:8px;padding:5px 10px;margin-bottom:12px}
+.tag-x.ini{color:var(--ok);background:var(--ok-bg)}
+.plan-av{background:var(--info-bg);color:#183f66;border:1px solid #c8dcf2;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:20px;max-width:800px}
+.plan-av b{color:var(--info)}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gris);min-width:0}
+.brand img{height:40px;width:auto;display:block}
+.brand small{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:500;border-left:1px solid var(--line);padding-left:12px}
+.switch{display:flex;background:var(--g-ll);border-radius:999px;padding:4px;flex:0 0 auto}
+.switch button{border:0;background:transparent;color:var(--muted);padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;line-height:1.15}
+.switch button small,.side button small{display:block;font-size:10.5px;font-weight:600;opacity:.75;line-height:1.1;margin-top:1px}
+.switch button[aria-pressed="true"]{background:var(--g);color:#fff}
+.nota-ej{background:var(--gris-2);color:#dde1e4;font-size:13px}
+.nota-ej .wrap{padding-block:8px}
+
+/* hero */
+.hero{background:var(--night);color:#cfe0d5;padding:56px 0 70px;overflow:hidden;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(rgba(75,226,127,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(75,226,127,.07) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 80% at 50% 40%,#000 30%,transparent 80%)}
+.hero::after{content:"";position:absolute;width:620px;height:620px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(31,166,79,.32),transparent 62%)}
+.mira-bg{position:absolute;right:-90px;top:-70px;width:340px;opacity:.07;z-index:-1;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 350px minmax(0,290px);gap:40px;align-items:center}
+.hero-grid > *{min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--neon);margin-bottom:18px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 4px rgba(75,226,127,.18)}
+.hero h1{font-size:clamp(36px,4.4vw,58px);line-height:.98;max-width:11ch;letter-spacing:-.035em;color:#fff}
+.hero h1 em{font-style:normal;color:var(--neon)}
+.hero p.lead{color:#b5c9bc;font-size:18px;max-width:36ch;margin:18px 0 0}
+.hero ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;font-size:15px;color:#dce9e0}
+.hero li{display:flex;gap:10px;align-items:flex-start}
+.hero li svg{flex:0 0 18px;margin-top:3px;color:var(--neon)}
+.nota-g{margin-top:26px;display:flex;align-items:center;gap:12px;color:#a9bcb0;font-size:14px}
+.nota-g b{font:800 36px/1 var(--d);color:#fff;letter-spacing:-.03em}
+.stars{color:#f5c542;letter-spacing:1px;font-size:14px}
+
+.phone{width:350px;max-width:100%;margin:0 auto;background:#0b120e;border-radius:44px;padding:10px;box-shadow:0 34px 80px -26px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.screen{aspect-ratio:9/16;background:var(--paper);color:var(--ink);border-radius:35px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:12px;font-weight:700}
+.sbar i{width:86px;height:22px;background:#0b120e;border-radius:12px;display:block}
+.apphead{padding:6px 18px 11px;border-bottom:1px solid var(--line)}
+.apphead .who{display:flex;align-items:center;gap:7px;color:var(--soft);font-size:12px}
+.apphead .who img{width:18px;height:18px;border-radius:5px}
+.apphead h2{font-size:21px;line-height:1.1;margin-top:3px}
+.prog{display:flex;gap:4px;margin-top:9px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--g)}
+.appbody{flex:1;overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch;min-height:0}
+.appfoot{padding:11px 14px 14px;border-top:1px solid var(--line);background:var(--paper)}
+.back{border:0;background:none;color:var(--g-2);font-weight:700;font-size:13px;padding:0;margin-bottom:8px}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:4px 2px 7px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.cats button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.cats button[aria-pressed="true"]{background:var(--gris-2);border-color:var(--gris-2);color:#fff}
+.opt{width:100%;text-align:left;display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;margin-bottom:7px}
+.ic{flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--g-ll);color:var(--gris-2)}
+.ic img{width:26px;height:26px;object-fit:contain}
+.ic svg{width:24px;height:24px}
+.opt b{display:block;font-size:15px;color:var(--gris-2);line-height:1.25}
+.opt small{color:var(--muted);font-size:12.5px;line-height:1.3;display:block}
+.opt[aria-pressed="true"]{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);background:var(--g-lll)}
+.opt[aria-pressed="true"] .ic{background:var(--g);color:#fff}
+.opt[aria-pressed="true"] .ic img{filter:brightness(0) invert(1)}
+.opt[disabled]{opacity:.5;cursor:not-allowed}
+.dias{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.dia-b{border:1px solid var(--line);background:#fff;border-radius:13px;padding:9px 10px;text-align:left}
+.dia-b b{display:block;font:700 15px/1.2 var(--d);color:var(--gris-2)}
+.dia-b small{font-size:12px;color:var(--ok);font-weight:600}
+.dia-b small.poco{color:var(--warn)}
+.dia-b[aria-pressed="true"]{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);background:var(--g-lll)}
+.dia-b[disabled]{opacity:.5;cursor:not-allowed}
+.dia-b[disabled] small{color:var(--bad)}
+.lugares{font-size:12px;font-weight:700;white-space:nowrap}
+.lugares.ok{color:var(--ok)}.lugares.poco{color:var(--warn)}.lugares.no{color:var(--bad)}
+.linea{display:flex;justify-content:space-between;gap:8px;align-items:baseline;width:100%}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 2px 0}
+.field{display:grid;gap:5px;margin-bottom:11px;font-size:13px;font-weight:600;color:var(--gris-2)}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-weight:400;font-size:15px;min-height:44px;width:100%}
+.field textarea{min-height:64px;resize:none}
+.mini-res{background:var(--g-ll);border-radius:14px;padding:10px 13px;font-size:13px;margin-top:4px}
+.mini-res div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.mini-res span{color:var(--muted)}
+.mini-res b{text-align:right;color:var(--gris-2)}
+.cta{width:100%;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:15px;min-height:50px}
+.cta[disabled]{background:#e4e9e5;color:#8f9a93;cursor:not-allowed}
+.done{text-align:center;padding-top:10px}
+.check{width:62px;height:62px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+.done h2{font-size:23px}
+.done p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.wa{background:#efeae2;border-radius:16px;padding:12px;text-align:left}
+.wa small{display:block;font-size:11px;color:#7c837f;margin-bottom:6px}
+.bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:9px 11px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bubble.out{background:var(--wa);border-radius:12px 12px 4px 12px;margin-left:14px}
+
+.recibe h3{font-size:21px;color:#fff}
+.recibe > p{color:#a9bcb0;font-size:14px;margin:6px 0 16px}
+.feed{display:grid;gap:10px}
+.notif{background:var(--night-2);border:1px solid var(--night-3);border-radius:16px;padding:12px 14px;font-size:14px;color:#c9dacf}
+.notif b{color:#fff;display:block}
+.notif small{color:#8fa597;font-size:12px}
+.notif.nuevo{background:var(--g);border-color:var(--g);color:#eafbef;animation:entra .5s ease}
+.notif.nuevo small{color:#c9f2d6}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.vacio{color:#8fa597;font-size:14px;border:1px dashed #3a5244;border-radius:16px;padding:14px}
+
+/* secciones */
+section.s{padding:84px 0}
+.s-head{max-width:700px;margin-bottom:32px}
+.s-head h2{font-size:clamp(27px,3.2vw,42px);line-height:1.06;letter-spacing:-.03em}
+.s-head p{color:var(--muted);font-size:17px;margin:12px 0 0}
+.servs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.serv{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;transition:border-color .15s,transform .15s}
+.serv:hover{border-color:var(--g);transform:translateY(-2px)}
+.serv .ic{flex-basis:46px;height:46px;border-radius:13px}
+.serv .ic img{width:30px;height:30px}
+.serv b{display:block;font:800 17px/1.2 var(--d);color:var(--gris-2)}
+.serv small{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.4}
+.serv em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--g-2);margin-top:8px}
+.tipos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tipos span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;color:var(--muted);font-weight:600}
+.pie-g{margin-top:14px;font-size:13px;color:var(--muted)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.cols > div{padding:28px}
+.cols > div + div{background:var(--night);color:#cfe0d5}
+.cols h3{font-size:21px;margin-bottom:14px}
+.cols > div + div h3{color:#fff}
+.cols ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
+.cols li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.cols li::before{content:"–";color:var(--soft)}
+.cols > div + div li::before{content:"✓";color:var(--neon);font-weight:700}
+
+/* plan completo: aviso */
+.completo{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.aviso-grid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:56px;align-items:center}
+.wa-scr{background:#efeae2}
+.wa-top{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#fff;border-bottom:1px solid #e6e1d9}
+.wa-top img{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);object-fit:contain;padding:3px}
+.wa-top b{display:block;font-size:14.5px;line-height:1.2;color:#111}
+.wa-top small{font-size:11.5px;color:#667}
+.chat{flex:1;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px;min-height:0;
+  background-color:#efeae2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.chat .fecha{align-self:center;background:#fff;color:#667;font-size:11px;font-weight:600;border-radius:7px;padding:3px 9px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.chat .bubble{max-width:88%;font-size:13px}
+.chat .bubble.out{align-self:flex-end;margin-left:0}
+.chat .hora{display:block;text-align:right;font-size:10px;color:#8a918c;margin-top:2px}
+.chat .auto{display:inline-block;font-size:10px;font-weight:700;color:var(--g-2);margin-bottom:3px;letter-spacing:.02em}
+.qr{display:grid;gap:5px;max-width:88%}
+.qr button{border:0;background:#fff;border-radius:10px;padding:9px;font-weight:700;font-size:13px;color:#027eb5;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.qr button[disabled]{color:#9aa;cursor:default}
+.pdf{display:flex;align-items:center;gap:10px;background:#f5f6f6;border-radius:8px;padding:8px;margin-bottom:5px}
+.pdf i{flex:0 0 30px;height:36px;border-radius:4px;background:#e2403b;color:#fff;font:800 9px/36px var(--s);text-align:center;font-style:normal}
+.pdf b{font-size:12.5px;display:block;line-height:1.2}
+.pdf small{font-size:11px;color:#778}
+.pasos{display:grid;gap:14px;margin-top:26px;counter-reset:p}
+.paso{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.paso::before{counter-increment:p;content:counter(p);width:40px;height:40px;border-radius:12px;background:var(--info-bg);color:var(--info);display:grid;place-items:center;font:800 17px var(--d)}
+.paso b{display:block;font-size:16px;color:var(--gris-2)}
+.paso span{color:var(--muted);font-size:15px}
+.mas{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.mas span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--gris-2);font-weight:600}
+
+.sede{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:center}
+.sede .ilus{background:var(--g-ll);border-radius:26px;display:grid;place-items:center;padding:26px;position:relative;overflow:hidden}
+.sede .ilus img.op{width:78%;height:auto;display:block;position:relative}
+.sede .ilus img.m{position:absolute;width:85%;opacity:.12;left:7%;top:10%}
+.sede h2{font-size:clamp(27px,3.2vw,42px);line-height:1.06;letter-spacing:-.03em}
+.sede dl{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.sede dt{font-size:13px;color:var(--soft)}
+.sede dd{margin:2px 0 0;font-size:16.5px;color:var(--gris-2);font-weight:600;line-height:1.35}
+.sede p{color:var(--muted);margin:22px 0 0;max-width:52ch}
+.cierre{text-align:center;padding:76px 0}
+.cierre h2{font-size:clamp(28px,3.2vw,42px);max-width:20ch;margin:0 auto;letter-spacing:-.03em}
+.cierre button{margin-top:22px;border:0;background:var(--g);color:#fff;border-radius:999px;padding:14px 26px;font-weight:700}
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* panel */
+.panel{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 100px)}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:22px 14px}
+.side h3{font-size:16px;padding:0 10px;margin-bottom:12px}
+.side button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:transparent;border-radius:10px;padding:10px;font-weight:600;font-size:14px;color:var(--muted);text-align:left}
+.side button[aria-current="true"]{background:var(--g-ll);color:var(--g-3)}
+.side button.pc small{color:var(--info);opacity:1}
+.badge{background:var(--g);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:2px 7px;min-width:20px;text-align:center}
+.badge:empty{display:none}
+.pmain{padding:26px 28px 60px;min-width:0}
+.pmain h2{font-size:30px}
+.pmain .sub{color:var(--muted);margin:4px 0 22px;max-width:760px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:800 30px/1.1 var(--d);color:var(--gris-2);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.alert b{color:var(--bad)}
+.daybar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.daybar button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;text-align:center;min-width:64px}
+.daybar button small{display:block;font-size:11.5px;color:var(--soft);font-weight:600}
+.daybar button b{font:800 16px var(--d);color:var(--gris-2)}
+.daybar button em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--g-2)}
+.daybar button[aria-pressed="true"]{background:var(--gris-2);border-color:var(--gris-2)}
+.daybar button[aria-pressed="true"] *{color:#fff}
+.franja{margin-bottom:18px}
+.franja h3{font-size:15px;color:var(--muted);font-family:var(--s);font-weight:700;letter-spacing:.02em;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px}
+.visitas{display:grid;gap:10px}
+.vis{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:14px;padding:12px 14px}
+.vis .h{font:800 18px/1 var(--d);color:var(--gris-2)}
+.vis .h small{display:block;font:600 11px var(--s);color:var(--soft);margin-top:3px}
+.vis b{font-size:15.5px;color:var(--gris-2)}
+.vis .d{font-size:13.5px;color:var(--muted);line-height:1.4}
+.vis .t{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.vis .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vis.hecha{opacity:.6;border-left-color:var(--soft)}
+.vis.hecha b{text-decoration:line-through}
+.vis.nueva{background:var(--g-lll);animation:entra .5s ease}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;display:inline-block}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.new{background:var(--g);color:#fff}.tag.info{background:var(--info-bg);color:var(--info)}.tag.gr{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.act{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--g-3);white-space:nowrap}
+.act.fill{background:var(--g);color:#fff;border-color:var(--g)}
+.act.blue{background:var(--info);border-color:var(--info);color:#fff}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 150px 130px;gap:14px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:15px;color:var(--gris-2)}
+.row small{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}
+.row .r{justify-self:end}
+.row.nueva{background:var(--g-lll)}
+.row-h{background:var(--bg);font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;padding-block:9px}
+.vacia{padding:18px 16px;color:var(--muted);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--gris-2);border-color:var(--gris-2);color:#fff}
+.dispo{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dr{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line)}
+.dr:last-child{border-bottom:0}
+.dr b{font:700 15px var(--d);color:var(--gris-2)}
+.tg{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.tg button{width:44px;height:26px;border-radius:999px;border:0;background:#cfd6d1;position:relative;padding:0;flex:0 0 44px}
+.tg button::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.tg button[aria-pressed="true"]{background:var(--g)}
+.tg button[aria-pressed="true"]::after{left:21px}
+.cupo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.cupo button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--g-3);padding:0}
+.cupo b{min-width:18px;text-align:center;color:var(--gris-2);font-size:16px}
+
+.modal{position:fixed;inset:0;background:rgba(19,32,26,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.on{display:flex}
+.modal .card{max-width:420px;width:100%;background:#fff;border-radius:22px;padding:22px}
+.modal h3{font-size:20px;margin-bottom:12px}
+.modal .field{margin:0 0 12px}
+.modal .acts{display:flex;gap:8px;margin-top:14px}
+.modal .acts button{flex:1;min-height:46px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--g-3)}
+.modal .acts button.fill{background:var(--g);color:#fff;border-color:var(--g)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--gris-2);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 350px}
+  .recibe{grid-column:1/-1}
+  .feed{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .servs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  .row .r{grid-column:1/-1;justify-self:start}
+  .row-h{display:none}
+}
+@media (max-width:860px){
+  .hero{padding:32px 0 48px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .cols,.sede,.aviso-grid{grid-template-columns:1fr}
+  .aviso-grid{gap:34px}
+  .aviso-grid .phone{order:2}
+  .sede .ilus{max-width:300px}
+  .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .side h3{display:none}
+  .side button{padding:8px 10px;background:var(--bg)}
+  .pmain{padding:22px 16px 60px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi b{font-size:24px}
+  .vis{grid-template-columns:54px minmax(0,1fr)}
+  .vis .acts{grid-column:1/-1;justify-content:flex-start}
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row > :nth-child(2){grid-column:1/-1;order:3}
+  .row .r{order:4}
+  .dr{grid-template-columns:1fr 1fr;row-gap:8px}
+  .dr b{grid-column:1/-1}
+  section.s{padding:58px 0}
+}
+@media (max-width:600px){
+  .servs{grid-template-columns:1fr}
+  .sede dl{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .brand small{display:none}
+  .brand img{height:32px}
+  .switch button{padding:7px 11px;font-size:13px}
+  .switch .lg{display:none}
+  .phone{padding:8px;border-radius:40px}
+  .screen{border-radius:32px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="F&amp;M Control de Plagas"><img src="logo.webp" alt="F&amp;M Control de Plagas" width="309" height="122"><small>Tigre · CABA y Zona Norte</small></a>
+    <div class="switch" role="group" aria-label="Cambiar vista">
+      <button type="button" data-v="clientes" aria-pressed="true">Clientes<small>Plan Inicial</small></button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de F&amp;M</span><small>Inicial y completo</small></button>
+    </div>
+  </div>
+</header>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila del Plan Inicial, armado con los servicios, el horario y la zona que publica F&amp;M. Lo marcado como "Plan completo" es lo que se suma en el plan siguiente. Clientes, direcciones y visitas son de ejemplo.</div></div>
+
+<!-- ================= CLIENTES ================= -->
+<div id="v-clientes">
+  <section class="hero">
+    <img class="mira-bg" src="mira.webp" alt="" aria-hidden="true">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i>Pedido online · sin costo</span>
+        <h1>Pedí tu fumigación <em>desde el celular</em></h1>
+        <p class="lead">Elegís qué plaga o servicio necesitás, dónde es y qué día te queda bien. El pedido le llega a F&amp;M por WhatsApp y te pasan el presupuesto.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cucarachas, roedores, mosquitos, murciélagos, desinfección y obleas.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Casas, consorcios, comercios, empresas y colegios.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Solo aparecen los días con lugar en la agenda de F&amp;M.</li>
+        </ul>
+        <div class="nota-g"><b>4.9</b><span><span class="stars">★★★★★</span><br>en Google, con 36 opiniones</span></div>
+      </div>
+
+      <div class="phone" aria-label="Ejemplo del pedido en el celular">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="apphead">
+            <div class="who"><img src="icon.webp" alt="">F&amp;M Control de Plagas · Pedido</div>
+            <h2 id="a-tit">Qué necesitás?</h2>
+            <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="appbody" id="a-body"></div>
+          <div class="appfoot" id="a-foot"><button class="cta" id="a-cta" type="button" disabled>Elegí un servicio</button></div>
+        </div>
+      </div>
+
+      <div class="recibe">
+        <h3>Lo que le llega a F&amp;M</h3>
+        <p>Hacé un pedido en el celular y mirá cómo aparece acá.</p>
+        <div class="feed" id="feed">
+          <div class="vacio" id="feed-vacio">Todavía no entró ningún pedido hoy.</div>
+          <div class="notif"><small>Ayer · 21:40 <span class="ej">EJEMPLO</span></small><b>Pedido: Roedores</b>Comercio · San Fernando · jueves 17/12, mañana</div>
+          <div class="notif"><small>Ayer · 19:05 <span class="ej">EJEMPLO</span></small><b>Pedido: Cucarachas</b>Departamento · CABA · miércoles 16/12, tarde</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="tag-x ini">Incluido en el Plan Inicial</span>
+        <h2>Todos sus servicios, para pedir con un toque</h2>
+        <p>Son los servicios que F&amp;M publica en su web. Tocás uno y el pedido arranca en el celular con eso elegido.</p>
+      </div>
+      <div class="servs" id="servs"></div>
+      <div class="tipos"><span>Particulares</span><span>Consorcios</span><span>Empresas y oficinas</span><span>Fábricas e industrias</span><span>Bares y locales gastronómicos</span><span>Colegios y clubes</span><span>Espacios verdes y jardines</span></div>
+      <p class="pie-g">Servicios y tipos de cliente: fymcontroldeplagas.com.ar.</p>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><h2>Del "me apareció una cucaracha" a la visita en agenda</h2></div>
+      <div class="cols">
+        <div><h3>Hoy</h3><ul>
+          <li>El cliente escribe por WhatsApp y hay que preguntarle qué tiene, dónde es y cuándo puede.</li>
+          <li>Los días y horarios se coordinan mensaje a mensaje.</li>
+          <li>Las visitas del día están repartidas entre chats, llamadas y una libreta.</li>
+          <li>Para saber cuándo le toca de nuevo a cada consorcio hay que llevar la cuenta a mano.</li></ul></div>
+        <div><h3>Con el Plan Inicial</h3><ul>
+          <li>El pedido llega por WhatsApp con la plaga, el tipo de lugar, la dirección y el día preferido.</li>
+          <li>El cliente solo ve los días y franjas que F&amp;M tiene libres.</li>
+          <li>F&amp;M confirma con un toque, con el presupuesto en el mismo mensaje.</li>
+          <li>Las visitas de cada día se ven en una pantalla, por la mañana y por la tarde.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s completo">
+    <div class="wrap aviso-grid">
+      <div class="phone" aria-label="Ejemplo del aviso de la próxima fumigación por WhatsApp">
+        <div class="screen wa-scr">
+          <div class="sbar" style="background:#fff"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="wa-top"><img src="icon.webp" alt=""><div><b>F&amp;M Control de Plagas</b><small>Cuenta de empresa</small></div></div>
+          <div class="chat" id="chat"></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag-x">Plan completo · opcional</span>
+        <div class="s-head" style="margin-bottom:0">
+          <h2>El aviso de la próxima fumigación sale solo</h2>
+          <p>Para consorcios, comercios y empresas con servicio periódico. Una semana antes de que se cumpla el plazo, al cliente le llega este mensaje y confirma el día con un toque. Probalo en el celular.</p>
+        </div>
+        <div class="pasos">
+          <div class="paso"><div><b>F&amp;M carga cada cuánto le toca</b><span>Mensual, bimestral, trimestral o lo que haga falta.</span></div></div>
+          <div class="paso"><div><b>El aviso sale solo, 7 días antes</b><span>Si no contesta en 2 días, le llega un recordatorio.</span></div></div>
+          <div class="paso"><div><b>Confirma y queda en la agenda</b><span>Después de la visita le llega el certificado en PDF.</span></div></div>
+        </div>
+        <div class="mas"><span>Certificados y obleas guardados por cliente</span><span>Historial de visitas</span><span>Vencimientos del mes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap sede">
+      <div class="ilus"><img class="m" src="mira.webp" alt="" aria-hidden="true"><img class="op" src="operario.webp" alt="Ilustración de un operario fumigando, de la web de F&amp;M" width="395" height="600" loading="lazy"></div>
+      <div>
+        <h2>F&amp;M Control de Plagas</h2>
+        <dl>
+          <div><dt>Dirección</dt><dd>Paseo Victorica 760, Tigre</dd></div>
+          <div><dt>Zona</dt><dd>CABA y Zona Norte</dd></div>
+          <div><dt>Atención</dt><dd>Lun a vie 9 a 12:30 y 14 a 19<br>Sáb 9 a 12:30</dd></div>
+          <div><dt>Google</dt><dd>4.9, con 36 opiniones</dd></div>
+        </dl>
+        <p>Trabajan desde 2017 con consorcios, empresas, instituciones y hogares. Entregan certificados originales con vigencia en Capital Federal y GBA, e informes de cada inspección.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cierre wrap">
+    <h2>Querés ver cómo le llegan las visitas a F&amp;M?</h2>
+    <button type="button" data-ir-panel>Abrir el panel de F&amp;M</button>
+  </div>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="v-panel" hidden>
+  <div class="panel">
+    <nav class="side" aria-label="Secciones del panel">
+      <h3>F&amp;M Control de Plagas</h3>
+      <button type="button" data-p="visitas" aria-current="true"><span>Visitas del día<small>Plan Inicial</small></span></button>
+      <button type="button" data-p="pedidos" aria-current="false"><span>Pedidos nuevos<small>Plan Inicial</small></span><span class="badge" id="b-ped"></span></button>
+      <button type="button" data-p="dias" aria-current="false"><span>Días y horarios<small>Plan Inicial</small></span></button>
+      <button type="button" class="pc" data-p="periodicos" aria-current="false"><span>Periódicos y avisos<small>Plan completo</small></span><span class="badge" id="b-per" style="background:var(--info)"></span></button>
+    </nav>
+    <main class="pmain">
+      <div id="p-visitas">
+        <h2 id="v-tit">Visitas de hoy</h2>
+        <p class="sub">Las visitas confirmadas de cada día, por la mañana y por la tarde. Desde acá abrís el mapa, le avisás al cliente que van en camino y marcás la visita como hecha.</p>
+        <div class="kpis">
+          <div class="kpi"><b id="k-hoy">0</b><span>visitas este día</span></div>
+          <div class="kpi"><b id="k-hechas">0</b><span>hechas</span></div>
+          <div class="kpi"><b id="k-ped">0</b><span>pedidos sin confirmar</span></div>
+          <div class="kpi"><b id="k-sem">0</b><span>visitas en la semana</span></div>
+        </div>
+        <div class="daybar" id="daybar" role="group" aria-label="Elegir día"></div>
+        <div id="agenda"></div>
+      </div>
+      <div id="p-pedidos" hidden>
+        <h2>Pedidos nuevos</h2>
+        <p class="sub">Los que entran desde el celular aparecen acá y en tu WhatsApp. "Confirmar" abre WhatsApp con el mensaje escrito (y el presupuesto, si lo ponés) y la visita pasa a la agenda.</p>
+        <div class="rows" id="rows-ped"></div>
+      </div>
+      <div id="p-dias" hidden>
+        <h2>Días y horarios</h2>
+        <p class="sub">Lo que abras acá es lo que ve el cliente al pedir. Si cerrás una franja o se llena, desaparece del celular.</p>
+        <div class="cupo">Visitas por franja <button type="button" data-cupo="-1" aria-label="Bajar">−</button><b id="cupo-n">3</b><button type="button" data-cupo="1" aria-label="Subir">+</button></div>
+        <div class="dispo" id="dispo"></div>
+      </div>
+      <div id="p-periodicos" hidden>
+        <h2>Periódicos y avisos</h2>
+        <div class="plan-av"><b>Esto es del plan completo.</b> El Plan Inicial es el pedido desde el celular, la agenda de visitas y los días abiertos. Esto se suma para los clientes con servicio periódico: el aviso que sale solo antes de cada vencimiento y los certificados guardados por cliente.</div>
+        <p class="sub">Cada cliente con su frecuencia. El aviso sale solo 7 días antes; si alguien no contesta, se lo recordás con un toque.</p>
+        <div class="kpis">
+          <div class="kpi"><b id="k-per">0</b><span>clientes periódicos</span></div>
+          <div class="kpi"><b id="k-sem2">0</b><span>vencen en 7 días</span></div>
+          <div class="kpi"><b id="k-esp">0</b><span>esperando respuesta</span></div>
+          <div class="kpi alert"><b id="k-venc">0</b><span>vencidos sin fecha</span></div>
+        </div>
+        <div class="chips" id="chips-per"></div>
+        <div class="rows" id="rows-per"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer><div class="wrap">Ejemplo hecho por Compila Software para F&amp;M Control de Plagas (Paseo Victorica 760, Tigre). Los servicios, los tipos de cliente, el horario y la zona salen de su web y de Google. Lo marcado como "Plan completo" se suma en el plan siguiente. Clientes, direcciones, visitas y frecuencias son de ejemplo. No se envía ningún mensaje real.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="card">
+    <h3 id="m-t">Mensaje por WhatsApp</h3>
+    <label class="field" id="m-precio-w" hidden>Presupuesto (opcional)<input id="m-precio" type="text" inputmode="numeric" placeholder="Ej: 45.000" autocomplete="off"></label>
+    <div class="wa"><small id="m-para"></small><div class="bubble out" id="m-msg"></div></div>
+    <div class="acts"><button type="button" id="m-no">Cancelar</button><button type="button" class="fill" id="m-ok">Abrir WhatsApp</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Servicios: los que F&M publica en fymcontroldeplagas.com.ar. Todo lo demás (clientes, direcciones, visitas, cupos) es EJEMPLO.
+const SVG={
+ rata:'<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="29" cy="38" rx="17" ry="11"/><path d="M40 30c6-1 12 3 19 9-6 3-12 6-19 6z"/><circle cx="41" cy="27" r="5.5"/><circle cx="56" cy="39" r="1.8" fill="#fff"/><path d="M13 41C3 44 3 55 16 53" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><rect x="20" y="46" width="4" height="7" rx="2"/><rect x="34" y="46" width="4" height="7" rx="2"/></svg>',
+ murcielago:'<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 22c2.2 0 3.5 1.8 3.8 3.6l2.2-3.1.9 4.6C44 21.5 53 19.8 62 22.6c-5 3-7.4 8-7.2 13.6-3.2-3-7.4-3-10.4.2-2.2-3.1-6-3.2-8.2.7-1-1.9-2.6-2.9-4.2-2.9s-3.2 1-4.2 2.9c-2.2-3.9-6-3.8-8.2-.7-3-3.2-7.2-3.2-10.4-.2.2-5.6-2.2-10.6-7.2-13.6 9-2.8 18-1.1 23.1 4.6l.9-4.6 2.2 3.1C28.5 23.8 29.8 22 32 22z"/></svg>',
+ gota:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
+ lupa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="14.5" r="2.5"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'
+};
+const img=f=>`<img src="${f}" alt="">`;
+const SERV=[
+ {id:"cuca",n:"Cucarachas",s:"Desinsectación",d:"Rastreros en cocinas, baños y cámaras.",ic:img("b-cucaracha.webp")},
+ {id:"roe",n:"Ratas y ratones",s:"Desratización",d:"Cebaderos, monitoreo y cierre de accesos.",ic:SVG.rata},
+ {id:"mosq",n:"Mosquitos",s:"Control de mosquitos",d:"Casas con jardín, barrios y espacios verdes.",ic:img("b-mosquito.webp")},
+ {id:"mosca",n:"Moscas y voladores",s:"Desinsectación",d:"Locales gastronómicos, depósitos y galpones.",ic:img("b-mosca.webp")},
+ {id:"arana",n:"Arañas y escorpiones",s:"Desinsectación",d:"Casas, sótanos, cocheras y jardines.",ic:img("b-arania.webp")},
+ {id:"murc",n:"Murciélagos",s:"Control de murciélagos",d:"Techos, entretechos y persianas.",ic:SVG.murcielago},
+ {id:"desinf",n:"Desinfección",s:"Desinfecciones",d:"Ambientes, oficinas, colegios y comercios.",ic:SVG.gota},
+ {id:"insp",n:"No sé qué es",s:"Inspección y diagnóstico",d:"Vienen, revisan y te dan un informe.",ic:SVG.lupa},
+ {id:"oblea",n:"Fumigación con oblea",s:"Fumigación y certificado",d:"Para consorcios y comercios: certificado con vigencia en CABA y GBA.",ic:SVG.doc}
+];
+const LUGARES=["Casa","Departamento","Consorcio","Local gastronómico","Comercio","Oficina o empresa","Fábrica o depósito","Colegio o club","Jardín"];
+const LOCS=["Tigre","San Fernando","San Isidro","Vicente López","Escobar","Pilar","Malvinas Argentinas","Otra de Zona Norte","CABA"];
+// Agenda: hoy martes 15/12/2026. Sábado solo mañana (como su horario).
+const DIAS=[
+ {k:"15",c:"Mar",l:"martes 15/12",hoy:1},{k:"16",c:"Mié",l:"miércoles 16/12"},{k:"17",c:"Jue",l:"jueves 17/12"},{k:"18",c:"Vie",l:"viernes 18/12"},
+ {k:"19",c:"Sáb",l:"sábado 19/12",sab:1},{k:"21",c:"Lun",l:"lunes 21/12"},{k:"22",c:"Mar",l:"martes 22/12"}
+];
+const FR={m:{n:"Mañana",h:"9 a 12:30",slots:["9:00","10:30","12:00"]},t:{n:"Tarde",h:"14 a 19",slots:["14:30","16:00","17:30"]}};
+let CUPO=3;
+const ABIERTO={}; DIAS.forEach(d=>ABIERTO[d.k]={m:true,t:!d.sab});
+// visitas confirmadas de ejemplo
+const AG=[
+ {d:"15",f:"m",h:"9:00",sv:"oblea",lu:"Consorcio",dir:"Av. Maipú al 1300",loc:"Vicente López",cli:"Adm. Gustavo E.",per:1},
+ {d:"15",f:"m",h:"10:30",sv:"roe",lu:"Local gastronómico",dir:"Paseo Victorica al 400",loc:"Tigre",cli:"Martín G."},
+ {d:"15",f:"m",h:"12:00",sv:"insp",lu:"Casa",dir:"Ituzaingó al 800",loc:"San Fernando",cli:"Laura S."},
+ {d:"15",f:"t",h:"14:30",sv:"mosq",lu:"Jardín",dir:"Barrio cerrado, lote 214",loc:"Tigre",cli:"Sofía M."},
+ {d:"15",f:"t",h:"16:00",sv:"cuca",lu:"Departamento",dir:"Av. Santa Fe al 3200",loc:"CABA",cli:"Diego F."},
+ {d:"16",f:"m",h:"9:00",sv:"desinf",lu:"Colegio o club",dir:"Av. Centenario al 500",loc:"San Isidro",cli:"Colegio (adm.)",per:1},
+ {d:"16",f:"m",h:"10:30",sv:"cuca",lu:"Consorcio",dir:"Sarmiento al 700",loc:"San Fernando",cli:"Adm. Jorge P."},
+ {d:"16",f:"t",h:"14:30",sv:"arana",lu:"Casa",dir:"Belgrano al 1500",loc:"San Fernando",cli:"Rocío T."},
+ {d:"17",f:"m",h:"9:00",sv:"mosca",lu:"Local gastronómico",dir:"Av. Liniers al 600",loc:"Tigre",cli:"Panadería (dueño)",per:1},
+ {d:"17",f:"t",h:"14:30",sv:"murc",lu:"Casa",dir:"Av. del Libertador al 15000",loc:"San Isidro",cli:"Hernán B."},
+ {d:"17",f:"t",h:"16:00",sv:"oblea",lu:"Consorcio",dir:"Av. Cabildo al 2400",loc:"CABA",cli:"Adm. Silvia L.",per:1},
+ {d:"18",f:"m",h:"9:00",sv:"oblea",lu:"Consorcio",dir:"Av. Libertador al 1900",loc:"Vicente López",cli:"Adm. Paula R.",per:1},
+ {d:"18",f:"m",h:"10:30",sv:"roe",lu:"Fábrica o depósito",dir:"Parque industrial, nave 6",loc:"Escobar",cli:"Encargado Lucas V.",per:1},
+ {d:"18",f:"m",h:"12:00",sv:"cuca",lu:"Departamento",dir:"Av. Maipú al 2000",loc:"Vicente López",cli:"Carla N."},
+ {d:"19",f:"m",h:"9:00",sv:"mosq",lu:"Jardín",dir:"Barrio cerrado, lote 88",loc:"Pilar",cli:"Federico A."},
+ {d:"21",f:"m",h:"9:00",sv:"desinf",lu:"Oficina o empresa",dir:"Av. de Mayo al 900",loc:"Tigre",cli:"Estudio contable",per:1}
+];
+AG.forEach(v=>v.hecha=false);
+const PED=[
+ {n:"Natalia C.",tel:"11 5•••• 3021",sv:"roe",lu:"Comercio",dir:"Constitución al 900",loc:"San Fernando",d:"17",f:"m",com:"Vimos excremento en el depósito de atrás.",cuando:"Ayer 21:40",e:"nueva"},
+ {n:"Julián R.",tel:"11 6•••• 7714",sv:"cuca",lu:"Departamento",dir:"Av. Corrientes al 4100",loc:"CABA",d:"16",f:"t",com:"",cuando:"Ayer 19:05",e:"nueva"}
+];
+// periódicos (Plan completo) — EJEMPLO
+const PER=[
+ {c:"Consorcio Av. Libertador 1900",loc:"Vicente López",sv:"oblea",fr:"Mensual",ult:"18/11",prox:"18/12",dias:3,e:"conf",ob:"18/12"},
+ {c:"Panadería, Av. Liniers 600",loc:"Tigre",sv:"mosca",fr:"Mensual",ult:"17/11",prox:"17/12",dias:2,e:"conf"},
+ {c:"Consorcio Av. Cabildo 2400",loc:"CABA",sv:"oblea",fr:"Bimestral",ult:"17/10",prox:"17/12",dias:2,e:"conf",ob:"17/12"},
+ {c:"Restaurante, Paseo Victorica 400",loc:"Tigre",sv:"roe",fr:"Mensual",ult:"22/11",prox:"22/12",dias:7,e:"esp"},
+ {c:"Consorcio Av. Cazón 1100",loc:"Tigre",sv:"cuca",fr:"Bimestral",ult:"20/10",prox:"20/12",dias:5,e:"esp",ob:"20/12"},
+ {c:"Supermercado, Av. Santa María",loc:"Tigre",sv:"roe",fr:"Mensual",ult:"28/11",prox:"28/12",dias:13,e:"prog"},
+ {c:"Club náutico",loc:"Tigre",sv:"mosq",fr:"Trimestral",ult:"10/09",prox:"10/12",dias:-5,e:"venc"},
+ {c:"Estudio contable",loc:"Tigre",sv:"desinf",fr:"Trimestral",ult:"21/09",prox:"21/12",dias:6,e:"conf"},
+ {c:"Colegio, Av. Centenario",loc:"San Isidro",sv:"desinf",fr:"Bimestral",ult:"16/10",prox:"16/12",dias:1,e:"conf"},
+ {c:"Fábrica, parque industrial",loc:"Escobar",sv:"roe",fr:"Mensual",ult:"18/11",prox:"18/12",dias:3,e:"conf"},
+ {c:"Consorcio Ituzaingó 300",loc:"San Fernando",sv:"oblea",fr:"Semestral",ult:"05/07",prox:"05/01",dias:21,e:"prog",ob:"05/01"},
+ {c:"Heladería, Av. Cazón 900",loc:"Tigre",sv:"mosca",fr:"Mensual",ult:"02/12",prox:"02/01",dias:18,e:"prog"},
+ {c:"Oficinas, Av. Mitre 1500",loc:"San Isidro",sv:"cuca",fr:"Bimestral",ult:"01/10",prox:"01/12",dias:-14,e:"venc"}
+];
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const sv=id=>SERV.find(s=>s.id===id);
+const dia=k=>DIAS.find(d=>d.k===k);
+const ocup=(k,f)=>AG.filter(v=>v.d===k&&v.f===f).length;
+const libres=(k,f)=>ABIERTO[k][f]?Math.max(0,CUPO-ocup(k,f)):0;
+const ini=n=>n.split(" ")[0];
+
+// ---------- celular ----------
+let st={paso:1,sv:null,lu:null,dir:"",loc:"",d:null,f:null,n:"",tel:"",com:""}, ultPaso=0;
+const DPED=DIAS.filter(d=>!d.hoy);
+function app(){
+  const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
+  $$("#a-prog i").forEach((i,j)=>i.classList.toggle("on",j<Math.min(st.paso,4)));
+  $("#a-foot").hidden=st.paso===5;
+  if(st.paso===1){
+    tit.textContent="Qué necesitás?";
+    body.innerHTML=SERV.map(s=>`<button type="button" class="opt" data-s="${s.id}" aria-pressed="${st.sv===s.id}"><span class="ic">${s.ic}</span><span><b>${s.n}</b><small>${s.s}</small></span></button>`).join("");
+    $$("#a-body .opt").forEach(b=>b.onclick=()=>{st.sv=b.dataset.s;app();});
+    cta.disabled=!st.sv; cta.textContent=st.sv?"Seguir":"Elegí un servicio";
+    cta.onclick=()=>{st.paso=2;app();};
+  }
+  if(st.paso===2){
+    tit.textContent="Dónde es?";
+    body.innerHTML=`<button class="back" type="button" data-back>← ${esc(sv(st.sv).n)}</button>
+      <p class="lbl">Tipo de lugar</p>
+      <div class="cats" role="group" aria-label="Tipo de lugar">${LUGARES.map(l=>`<button type="button" data-lu="${esc(l)}" aria-pressed="${st.lu===l}">${l}</button>`).join("")}</div>
+      <label class="field">Dirección<input id="f-dir" autocomplete="off" placeholder="Calle y número" value="${esc(st.dir)}"></label>
+      <label class="field">Localidad<select id="f-loc"><option value="">Elegí</option>${LOCS.map(l=>`<option ${st.loc===l?"selected":""}>${l}</option>`).join("")}</select></label>
+      <p class="hint">F&amp;M trabaja en CABA y Zona Norte.</p>`;
+    $("[data-back]").onclick=()=>{st.paso=1;app();};
+    $$("#a-body [data-lu]").forEach(b=>b.onclick=()=>{st.lu=b.dataset.lu;$$("#a-body [data-lu]").forEach(x=>x.setAttribute("aria-pressed",x===b));valida();});
+    const valida=()=>{cta.disabled=!(st.lu&&st.dir.trim()&&st.loc);cta.textContent=cta.disabled?"Completá el lugar":"Seguir";};
+    $("#f-dir").oninput=e=>{st.dir=e.target.value;valida();};
+    $("#f-loc").onchange=e=>{st.loc=e.target.value;valida();};
+    valida();
+    cta.onclick=()=>{st.paso=3;app();};
+  }
+  if(st.paso===3){
+    tit.textContent="Qué día te queda bien?";
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar lugar</button>
+      <div class="dias">${DPED.map(d=>{const m=libres(d.k,"m"),t=libres(d.k,"t"),tot=m+t;
+        const txt=tot===0?"Sin lugar":m&&t?"Mañana y tarde":m?"Solo mañana":"Solo tarde";
+        return `<button type="button" class="dia-b" data-d="${d.k}" aria-pressed="${st.d===d.k}" ${tot===0?"disabled":""}><b>${d.c} ${d.k}/12</b><small class="${tot&&tot<=2?"poco":""}">${txt}</small></button>`}).join("")}</div>
+      <div id="frs">${st.d?franjas():`<p class="hint">Solo aparecen los días que F&amp;M tiene libres.</p>`}</div>`;
+    $("[data-back]").onclick=()=>{st.paso=2;app();};
+    $$("#a-body [data-d]").forEach(b=>b.onclick=()=>{st.d=b.dataset.d;st.f=null;app();});
+    $$("#a-body [data-f]").forEach(b=>b.onclick=()=>{st.f=b.dataset.f;app();});
+    cta.disabled=!(st.d&&st.f); cta.textContent=cta.disabled?"Elegí día y franja":"Seguir";
+    cta.onclick=()=>{st.paso=4;app();};
+  }
+  if(st.paso===4){
+    const d=dia(st.d), s=sv(st.sv);
+    tit.textContent="Tus datos";
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar día</button>
+      <label class="field">Nombre<input id="f-n" autocomplete="off" placeholder="Ana López" value="${esc(st.n)}"></label>
+      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789" value="${esc(st.tel)}"></label>
+      <label class="field">Algo que tengan que saber <span style="font-weight:400;color:var(--soft)">(opcional)</span><textarea id="f-c" placeholder="Ej: las vemos de noche en la cocina">${esc(st.com)}</textarea></label>
+      <div class="mini-res">
+        <div><span>Servicio</span><b>${s.n}</b></div>
+        <div><span>Lugar</span><b>${esc(st.lu)} · ${esc(st.loc)}</b></div>
+        <div><span>Día</span><b>${d.l}, ${FR[st.f].n.toLowerCase()}</b></div>
+      </div>`;
+    $("[data-back]").onclick=()=>{st.paso=3;app();};
+    const valida=()=>{cta.disabled=!(st.n.trim()&&st.tel.trim());};
+    $("#f-n").oninput=e=>{st.n=e.target.value;valida();};
+    $("#f-t").oninput=e=>{st.tel=e.target.value;valida();};
+    $("#f-c").oninput=e=>{st.com=e.target.value;};
+    valida();
+    cta.textContent="Pedir presupuesto y visita";
+    cta.onclick=()=>{st.paso=5;registrar();app();};
+  }
+  if(st.paso===5){
+    const d=dia(st.d), s=sv(st.sv);
+    tit.textContent="Pedido enviado";
+    body.innerHTML=`<div class="done"><div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Listo, ${esc(ini(st.n))}!</h2>
+      <p>F&amp;M te contesta por WhatsApp con el presupuesto y te confirma el horario.</p>
+      <div class="wa"><small>Se abre WhatsApp con tu pedido para F&amp;M</small><div class="bubble out">Hola F&amp;M! Quiero pedir presupuesto: ${s.n.toLowerCase()} (${s.s.toLowerCase()}) en ${esc(st.lu.toLowerCase())}, ${esc(st.dir)}, ${esc(st.loc)}. Me queda bien el ${d.l} a la ${FR[st.f].n.toLowerCase()}.${st.com.trim()?" "+esc(st.com.trim().replace(/[.!]?$/,".")):""} Soy ${esc(st.n)}.</div></div>
+      <button class="back" type="button" id="otra" style="margin-top:16px">Hacer otro pedido</button></div>`;
+    $("#otra").onclick=()=>{st={paso:1,sv:null,lu:null,dir:"",loc:"",d:null,f:null,n:"",tel:"",com:""};app();};
+  }
+  if(st.paso!==ultPaso){body.scrollTop=0;ultPaso=st.paso;}
+}
+function franjas(){
+  return `<p class="lbl" style="margin-top:4px">Franja</p>`+["m","t"].map(f=>{const l=libres(st.d,f), ab=ABIERTO[st.d][f];
+    if(!ab) return "";
+    return `<button type="button" class="opt" data-f="${f}" aria-pressed="${st.f===f}" ${l===0?"disabled":""}><span class="linea"><span><b>${FR[f].n}</b><small>${FR[f].h} hs</small></span><span class="lugares ${l===0?"no":l===1?"poco":"ok"}">${l===0?"Completa":l===1?"Queda 1 lugar":`Quedan ${l}`}</span></span></button>`}).join("")
+   +`<p class="hint">El horario exacto te lo confirma F&amp;M por WhatsApp.</p>`;
+}
+function registrar(){
+  PED.unshift({n:st.n.trim(),tel:st.tel.trim(),sv:st.sv,lu:st.lu,dir:st.dir.trim(),loc:st.loc,d:st.d,f:st.f,com:st.com.trim(),cuando:"Recién",e:"nueva",web:1});
+  $("#feed-vacio").hidden=true;
+  const s=sv(st.sv), d=dia(st.d), el=document.createElement("div"); el.className="notif nuevo";
+  el.innerHTML=`<small>Recién · desde la web</small><b>Pedido: ${s.n}</b>${esc(st.lu)} · ${esc(st.loc)} · ${d.l}, ${FR[st.f].n.toLowerCase()}`;
+  $("#feed").insertBefore(el,$("#feed").children[1]);
+  panel();
+}
+
+// ---------- servicios ----------
+$("#servs").innerHTML=SERV.map(s=>`<button type="button" class="serv" data-serv="${s.id}"><span class="ic">${s.ic}</span><span><b>${s.n}</b><small>${s.s}. ${s.d}</small><em>Pedir →</em></span></button>`).join("");
+$$("[data-serv]").forEach(b=>b.onclick=()=>{st={paso:2,sv:b.dataset.serv,lu:null,dir:st.dir,loc:st.loc,d:null,f:null,n:st.n,tel:st.tel,com:""};app();$(".hero .phone").scrollIntoView({behavior:"smooth",block:"center"});});
+
+// ---------- chat del aviso (plan completo) ----------
+let chatEstado=0;
+function chat(){
+  const c=$("#chat");
+  let h=`<span class="fecha">18 de noviembre</span>
+   <div class="bubble"><div class="pdf"><i>PDF</i><div><b>Certificado · Consorcio Libertador 1900</b><small>Servicio del 18/11 · 1 página</small></div></div>Hola Paula! Ya quedó hecho el servicio de hoy. Te dejamos el certificado para la cartelera.<span class="hora">12:40</span></div>
+   <div class="bubble out">Genial, gracias!<span class="hora">13:02 ✓✓</span></div>
+   <span class="fecha">Hoy</span>
+   <div class="bubble"><span class="auto">AVISO AUTOMÁTICO</span><br>Hola Paula! Te escribimos de F&amp;M Control de Plagas. El 18/12 se cumple el mes del último servicio del consorcio de Av. Libertador 1900 (fumigación con oblea). Te queda bien el <b>viernes 18/12 a la mañana</b>?<span class="hora">9:00</span></div>
+   <div class="qr"><button type="button" data-q="si" ${chatEstado?"disabled":""}>Sí, confirmo</button><button type="button" data-q="otro" ${chatEstado?"disabled":""}>Prefiero otro día</button></div>`;
+  if(chatEstado===1) h+=`<div class="bubble out">Sí, confirmo<span class="hora">9:12 ✓✓</span></div>
+   <div class="bubble"><span class="auto">AUTOMÁTICO</span><br>Listo! Quedó agendado para el viernes 18/12 entre 9 y 12:30. Avisale al encargado, por favor. Después de la visita te mandamos el certificado nuevo.<span class="hora">9:12</span></div>`;
+  if(chatEstado===2) h+=`<div class="bubble out">Prefiero otro día<span class="hora">9:12 ✓✓</span></div>
+   <div class="bubble"><span class="auto">AUTOMÁTICO</span><br>Sin problema. Estos días tenemos lugar: lunes 21/12 a la mañana, martes 22/12 a la tarde. Respondé con el que te quede bien y lo agendamos.<span class="hora">9:12</span></div>`;
+  if(chatEstado) h+=`<button type="button" class="back" id="chat-re" style="align-self:center;margin-top:4px">Ver de nuevo</button>`;
+  c.innerHTML=h;
+  $$("#chat [data-q]").forEach(b=>b.onclick=()=>{chatEstado=b.dataset.q==="si"?1:2;chat();c.scrollTop=c.scrollHeight;});
+  if($("#chat-re")) $("#chat-re").onclick=()=>{chatEstado=0;chat();c.scrollTop=0;};
+}
+
+// ---------- panel ----------
+let diaSel="15", filPer="todos", pend=null;
+function panel(){
+  // daybar
+  $("#daybar").innerHTML=DIAS.map(d=>{const n=AG.filter(v=>v.d===d.k).length;return `<button type="button" data-ds="${d.k}" aria-pressed="${diaSel===d.k}"><small>${d.hoy?"Hoy":d.c}</small><b>${d.k}/12</b><em>${n} visita${n===1?"":"s"}</em></button>`}).join("");
+  $$("[data-ds]").forEach(b=>b.onclick=()=>{diaSel=b.dataset.ds;panel();});
+  const d=dia(diaSel), vs=AG.filter(v=>v.d===diaSel);
+  $("#v-tit").textContent=d.hoy?"Visitas de hoy · martes 15/12":"Visitas del "+d.l;
+  $("#k-hoy").textContent=vs.length; $("#k-hechas").textContent=vs.filter(v=>v.hecha).length;
+  $("#k-ped").textContent=PED.filter(p=>p.e==="nueva").length; $("#k-sem").textContent=AG.filter(v=>v.d!=="21"&&v.d!=="22").length;
+  $("#agenda").innerHTML=["m","t"].map(f=>{const l=vs.filter(v=>v.f===f).sort((a,b)=>FR[f].slots.indexOf(a.h)-FR[f].slots.indexOf(b.h));
+    if(!ABIERTO[diaSel][f]&&!l.length) return `<div class="franja"><h3><span>${FR[f].n} · ${FR[f].h}</span></h3><div class="vacia rows">${d.sab&&f==="t"?"Los sábados atienden solo a la mañana.":"Franja cerrada."}</div></div>`;
+    return `<div class="franja"><h3><span>${FR[f].n} · ${FR[f].h}</span><span class="lugares ${libres(diaSel,f)?"ok":"no"}">${libres(diaSel,f)?`${libres(diaSel,f)} lugar${libres(diaSel,f)===1?"":"es"} libre${libres(diaSel,f)===1?"":"s"}`:"Completa"}</span></h3><div class="visitas">${l.length?l.map(v=>{const i=AG.indexOf(v),s=sv(v.sv);
+      return `<div class="vis ${v.hecha?"hecha":""} ${v.nueva?"nueva":""}"><div class="h">${v.h}<small>${FR[f].n}</small></div><div><b>${s.n} · ${esc(v.lu)}</b><div class="d">${esc(v.dir)}, ${esc(v.loc)} · ${esc(v.cli)}</div><div class="t">${v.per?'<span class="tag info">Periódico</span>':""}${v.sv==="oblea"?'<span class="tag gr">Lleva oblea</span>':""}${v.web?'<span class="tag new">Pedido web</span>':""}${v.precio?`<span class="tag gr">$ ${esc(v.precio)}</span>`:""}</div></div>
+        <div class="acts"><button class="act" type="button" data-map="${i}">Cómo llegar</button><button class="act" type="button" data-camino="${i}">Avisar que vamos</button><button class="act ${v.hecha?"":"fill"}" type="button" data-hecha="${i}">${v.hecha?"Deshacer":"Hecha"}</button></div></div>`}).join(""):`<div class="vacia rows">Sin visitas en esta franja.</div>`}</div></div>`;
+  }).join("");
+  $$("[data-hecha]").forEach(b=>b.onclick=()=>{const v=AG[+b.dataset.hecha];v.hecha=!v.hecha;panel();if(v.hecha)toast("Visita hecha. Con el plan completo, acá sale solo el certificado por WhatsApp.");});
+  $$("[data-map]").forEach(b=>b.onclick=()=>{const v=AG[+b.dataset.map];toast(`Se abre Google Maps con ${v.dir}, ${v.loc}. En este ejemplo no se abre.`);});
+  $$("[data-camino]").forEach(b=>b.onclick=()=>abrir("camino",AG[+b.dataset.camino]));
+
+  // pedidos
+  const nuevas=PED.filter(p=>p.e==="nueva").length;
+  $("#b-ped").textContent=nuevas||"";
+  $("#rows-ped").innerHTML=PED.length?PED.map((p,i)=>{const s=sv(p.sv),dd=dia(p.d);return `<div class="row ${p.e==="nueva"?"nueva":""}"><div><b>${s.n} · ${esc(p.lu)}</b><small>${esc(p.n)} · ${esc(p.dir)}, ${esc(p.loc)}</small>${p.com?`<small>"${esc(p.com)}"</small>`:""}</div><div><b style="font-size:14px">${dd.l}</b><small>${FR[p.f].n} · ${FR[p.f].h} · ${p.cuando}</small></div>${p.e==="nueva"?'<span class="tag new" style="justify-self:start">Nuevo</span>':'<span class="tag ok" style="justify-self:start">En agenda</span>'}<span class="r">${p.e==="nueva"?`<button class="act fill" type="button" data-conf="${i}">Confirmar</button>`:""}</span></div>`}).join(""):`<div class="vacia">No hay pedidos nuevos.</div>`;
+  $$("[data-conf]").forEach(b=>b.onclick=()=>abrir("conf",PED[+b.dataset.conf]));
+
+  // días
+  $("#cupo-n").textContent=CUPO;
+  $("#dispo").innerHTML=DIAS.map(d=>`<div class="dr"><b>${d.c} ${d.k}/12${d.hoy?" · hoy":""}</b>${["m","t"].map(f=>d.sab&&f==="t"?`<span class="tg" style="color:var(--soft)">Tarde: cerrado los sábados</span>`:`<span class="tg"><button type="button" data-ab="${d.k}|${f}" aria-pressed="${ABIERTO[d.k][f]}" aria-label="${FR[f].n} del ${d.l}"></button>${FR[f].n} · ${ocup(d.k,f)} de ${CUPO}</span>`).join("")}</div>`).join("");
+  $$("[data-ab]").forEach(b=>b.onclick=()=>{const [k,f]=b.dataset.ab.split("|");ABIERTO[k][f]=!ABIERTO[k][f];panel();if(st.paso===3)app();toast(ABIERTO[k][f]?"Franja abierta: ya aparece en el celular.":"Franja cerrada: ya no aparece en el celular.");});
+
+  // periódicos
+  const sem=PER.filter(p=>p.dias>=0&&p.dias<=7), esp=PER.filter(p=>p.e==="esp"), venc=PER.filter(p=>p.e==="venc");
+  $("#k-per").textContent=PER.length; $("#k-sem2").textContent=sem.length; $("#k-esp").textContent=esp.length; $("#k-venc").textContent=venc.length;
+  $("#b-per").textContent=venc.length||"";
+  $("#chips-per").innerHTML=[["todos","Todos"],["semana","Vencen en 7 días"],["esp","Esperando respuesta"],["venc","Vencidos"]].map(([k,t])=>`<button type="button" data-fp="${k}" aria-pressed="${filPer===k}">${t}</button>`).join("");
+  $$("[data-fp]").forEach(b=>b.onclick=()=>{filPer=b.dataset.fp;panel();});
+  const lista=[...PER].sort((a,b)=>a.dias-b.dias).filter(p=>filPer==="todos"||(filPer==="semana"&&p.dias>=0&&p.dias<=7)||p.e===filPer);
+  const EST={conf:'<span class="tag ok">Confirmó el día</span>',esp:'<span class="tag warn">Aviso enviado · sin respuesta</span>',prog:'<span class="tag gr">El aviso sale solo</span>',venc:'<span class="tag bad">Vencido · sin fecha</span>',env:'<span class="tag info">Recordatorio enviado</span>'};
+  $("#rows-per").innerHTML=`<div class="row row-h"><span>Cliente</span><span>Frecuencia y próximo</span><span>Estado</span><span></span></div>`+(lista.length?lista.map(p=>{const i=PER.indexOf(p),s=sv(p.sv);
+    return `<div class="row"><div><b>${esc(p.c)}</b><small>${s.n} · ${esc(p.loc)}${p.ob?` · oblea vence ${p.ob}`:""}</small></div><div><b style="font-size:14px">${p.fr} · próximo ${p.prox}</b><small>Último: ${p.ult} · ${p.dias<0?`hace ${-p.dias} días`:p.dias===0?"hoy":p.dias===1?"mañana":`en ${p.dias} días`}${p.e==="prog"?` · aviso el ${avisoFecha(p)}`:""}</small></div><span style="justify-self:start">${EST[p.e]}</span><span class="r">${p.e==="esp"||p.e==="venc"?`<button class="act blue" type="button" data-rec="${i}">${p.e==="venc"?"Ofrecer fecha":"Recordar"}</button>`:p.e==="conf"?`<button class="act" type="button" data-cert="${i}">Certificado</button>`:""}</span></div>`}).join(""):`<div class="vacia">Nadie en esta lista.</div>`);
+  $$("[data-rec]").forEach(b=>b.onclick=()=>abrir("rec",PER[+b.dataset.rec]));
+  $$("[data-cert]").forEach(b=>b.onclick=()=>toast("Se reenvía por WhatsApp el certificado del último servicio. En este ejemplo no se envía."));
+}
+function avisoFecha(p){const [dd,mm]=p.prox.split("/").map(Number);const f=new Date(2026+(mm===1?1:0),mm-1,dd-7);return f.getDate()+"/"+(f.getMonth()+1);}
+
+function abrir(tipo,x){
+  pend={tipo,x};
+  $("#m-precio-w").hidden=tipo!=="conf"; $("#m-precio").value="";
+  $("#m-ok").textContent=tipo==="rec"?"Mandar":"Abrir WhatsApp";
+  if(tipo==="conf"){$("#m-t").textContent="Confirmar visita";$("#m-para").textContent=`Para ${x.n} · ${x.tel}`;}
+  if(tipo==="camino"){$("#m-t").textContent="Avisar que van en camino";$("#m-para").textContent=`Para ${x.cli}`;}
+  if(tipo==="rec"){$("#m-t").textContent=x.e==="venc"?"Ofrecer fecha":"Recordatorio";$("#m-para").textContent=`Para ${x.c}`;}
+  msg(); $("#modal").classList.add("on"); (tipo==="conf"?$("#m-precio"):$("#m-ok")).focus();
+}
+function msg(){
+  const {tipo,x}=pend; let t="";
+  if(tipo==="conf"){const d=dia(x.d),p=$("#m-precio").value.trim();
+    t=`Hola ${esc(ini(x.n))}! Somos F&amp;M Control de Plagas. Te confirmamos la visita para ${sv(x.sv).n.toLowerCase()} el ${d.l} a la ${FR[x.f].n.toLowerCase()}, entre ${FR[x.f].h} hs, en ${esc(x.dir)}.${p?` El servicio sale $ ${esc(p)}.`:" Te pasamos el presupuesto por acá."} Gracias!`;}
+  if(tipo==="camino") t=`Hola! Somos F&amp;M Control de Plagas, estamos yendo para ${esc(x.dir)}. Llegamos en unos 20 minutos.`;
+  if(tipo==="rec") t=x.e==="venc"?`Hola! Te escribimos de F&amp;M. Ya pasó el plazo del último servicio (${sv(x.sv).n.toLowerCase()}, ${x.ult}). Tenemos lugar el lunes 21/12 a la mañana o el martes 22/12 a la tarde. Cuál te queda mejor?`:`Hola! Te recordamos que el ${x.prox} le toca el servicio de ${sv(x.sv).n.toLowerCase()}. Nos confirmás el día? Gracias!`;
+  $("#m-msg").innerHTML=t;
+}
+$("#m-precio").oninput=msg;
+const cerrar=()=>$("#modal").classList.remove("on");
+$("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerrar()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+$("#m-ok").onclick=()=>{cerrar(); const {tipo,x}=pend;
+  if(tipo==="conf"){
+    const usados=AG.filter(v=>v.d===x.d&&v.f===x.f).map(v=>v.h), h=FR[x.f].slots.find(s=>!usados.includes(s))||FR[x.f].slots[2];
+    x.e="ok"; AG.push({d:x.d,f:x.f,h,sv:x.sv,lu:x.lu,dir:x.dir,loc:x.loc,cli:x.n,web:1,nueva:1,hecha:false,precio:$("#m-precio").value.trim()});
+    diaSel=x.d; panel(); if(st.paso===3)app();
+    toast(`Confirmado: quedó en la agenda del ${dia(x.d).l}, ${h}. En este ejemplo no se envía el WhatsApp.`); return;}
+  if(tipo==="rec"){x.e="env";panel();toast("Con el plan completo este mensaje sale solo por WhatsApp. En este ejemplo no se envía.");return;}
+  toast("Se abre WhatsApp con el mensaje escrito y lo mandás con un toque. En este ejemplo no se envía.");
+};
+$$("[data-cupo]").forEach(b=>b.onclick=()=>{const n=CUPO+(+b.dataset.cupo);if(n<1||n>6)return;const max=Math.max(...DIAS.flatMap(d=>["m","t"].map(f=>ocup(d.k,f))));if(n<max){toast("Hay franjas con más visitas confirmadas que eso.");return;}CUPO=n;panel();if(st.paso===3)app();toast(`Ahora entran ${n} visitas por franja. El celular ya lo muestra.`);});
+
+function vista(v){$$(".switch button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("#v-clientes").hidden=v!=="clientes";$("#v-panel").hidden=v!=="panel";window.scrollTo({top:0});}
+$$(".switch button").forEach(b=>b.onclick=()=>vista(b.dataset.v));
+$("[data-ir-panel]").onclick=()=>vista("panel");
+$$(".side button").forEach(b=>b.onclick=()=>{$$(".side button").forEach(x=>x.setAttribute("aria-current",x===b));["visitas","pedidos","dias","periodicos"].forEach(p=>$("#p-"+p).hidden=p!==b.dataset.p);});
+
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3600);}
+app();chat();panel();$("#chat").scrollTop=$("#chat").scrollHeight;
+</script>
+</body>
+</html>
