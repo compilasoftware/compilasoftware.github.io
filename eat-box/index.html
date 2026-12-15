@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAT Catering · Presupuestos de eventos online (ejemplo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#062f57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004c89'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#004c89; --blue-2:#003a6b; --deep:#062f57; --deep-2:#0a3d6e; --sky:#8fc1ec;
+  --cream:#f6f1e8; --cream-2:#efe7da; --paper:#fffdf9; --line:#e5dccd; --line-2:#d6cab6;
+  --ink:#1b2430; --muted:#5c6470; --soft:#8a8f97;
+  --cherry:#a3232f; --gold:#c89b3c; --gold-bg:#fbefd2;
+  --ok:#1d7a4c; --ok-bg:#ddf1e5; --warn:#8a5a00; --warn-bg:#fcefd2; --bad:#a3232f; --bad-bg:#fbe3e3;
+  --wa:#d9fdd3;
+  --d:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --s:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--s);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--d);font-weight:400;color:var(--deep);margin:0;letter-spacing:-.01em}
+.ej{display:inline-block;font:700 10px/1 var(--s);letter-spacing:.04em;background:var(--warn-bg);color:var(--warn);padding:4px 6px;border-radius:5px;vertical-align:middle}
+.tag-x{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue);background:#e3eef8;border-radius:8px;padding:5px 10px;margin-bottom:14px}
+.tag-x.ini{color:var(--ok);background:var(--ok-bg)}
+.tag-x.full{color:#5a3e00;background:#ffe6a3}
+.plan-av{background:#fff7df;color:#4a3700;border:1px solid #f1d78e;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:20px;max-width:800px}
+.plan-av b{color:#3a2b00}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.mark{display:inline-flex;align-items:baseline;gap:5px;background:var(--blue);color:#fff;border-radius:8px;padding:5px 11px 6px;font-family:var(--d);font-size:24px;line-height:1;white-space:nowrap}
+.mark i{font-size:19px}
+.brand small{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:500;border-left:1px solid var(--line);padding-left:12px}
+.switch{display:flex;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px;flex:0 0 auto}
+.switch button{border:0;background:transparent;color:var(--muted);padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;line-height:1.15}
+.switch button small{display:block;font-size:10.5px;font-weight:600;opacity:.75;line-height:1.1;margin-top:1px}
+.switch button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.nota-ej{background:var(--deep);color:#b8cbe2;font-size:13px}
+.nota-ej .wrap{padding-block:8px}
+
+/* hero */
+.hero{position:relative;color:#d8e4f2;padding:58px 0 72px;overflow:hidden;background:var(--deep)}
+.hero-bg{position:absolute;inset:0;background:url(mesa-arriba.webp) center/cover no-repeat;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,47,87,.97) 0%,rgba(6,47,87,.86) 40%,rgba(6,47,87,.72) 70%,rgba(6,47,87,.9) 100%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 350px minmax(0,290px);gap:40px;align-items:center}
+.hero-grid > *{min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--s);letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:18px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,155,60,.25)}
+.hero h1{color:#fff;font-size:clamp(44px,5.4vw,74px);line-height:.95;max-width:10ch}
+.hero h1 em{color:#f3d58f}
+.hero p.lead{color:#bfd0e4;font-size:18px;max-width:38ch;margin:20px 0 0}
+.hero ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:9px;font-size:15px;color:#dce7f3}
+.hero li{display:flex;gap:10px;align-items:flex-start}
+.hero li i{flex:0 0 18px;height:18px;border-radius:50%;margin-top:3px;background:rgba(243,213,143,.16);display:grid;place-items:center}
+.hero li i::after{content:"";width:6px;height:6px;border-radius:50%;background:#f3d58f}
+.nota-g{margin-top:26px;display:flex;align-items:baseline;gap:10px;color:#a9bcd4;font-size:14px;flex-wrap:wrap}
+.nota-g b{font:400 42px/1 var(--d);color:#fff}
+.nota-g span.est{color:var(--gold);letter-spacing:2px;font-size:15px}
+
+/* celular */
+.phone{width:350px;max-width:100%;margin:0 auto;background:#0b0f16;border-radius:44px;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12)}
+.screen{aspect-ratio:9/16;background:var(--paper);color:var(--ink);border-radius:35px;display:flex;flex-direction:column;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:12px;font-weight:700}
+.sbar i{width:86px;height:22px;background:#0b0f16;border-radius:12px;display:block}
+.apphead{padding:6px 18px 11px;border-bottom:1px solid var(--line)}
+.apphead .ah{display:flex;align-items:center;gap:7px;color:var(--soft);font-size:12px}
+.apphead .ah .mini{background:var(--blue);color:#fff;font:400 13px/1 var(--d);border-radius:5px;padding:3px 6px}
+.apphead .ah .plan{margin-left:auto;font-size:10px;font-weight:700;color:#5a3e00;background:#ffe6a3;border-radius:5px;padding:2px 6px}
+.apphead h2{font-size:27px;line-height:1.05;margin-top:5px}
+.prog{display:flex;gap:4px;margin-top:9px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--blue)}
+.appbody{flex:1;overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch;min-height:0}
+.appfoot{padding:11px 14px 14px;border-top:1px solid var(--line);background:var(--paper)}
+.back{border:0;background:none;color:var(--blue);font-weight:600;font-size:13px;padding:0;margin-bottom:8px}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin:4px 2px 7px}
+.opt{width:100%;text-align:left;display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;margin-bottom:7px}
+.opt .ic{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#e3eef8;color:var(--blue)}
+.opt b{display:block;font-size:15px;color:var(--deep);line-height:1.25}
+.opt small{color:var(--muted);font-size:12.5px;line-height:1.3;display:block}
+.opt[aria-pressed="true"]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#f3f8fd}
+.opt[aria-pressed="true"] .ic{background:var(--blue);color:#fff}
+.opt .chk{margin-left:auto;flex:0 0 22px;height:22px;border-radius:7px;border:1.5px solid var(--line-2);display:grid;place-items:center;color:#fff}
+.opt[aria-pressed="true"] .chk{background:var(--blue);border-color:var(--blue)}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px 8px 14px;margin-bottom:10px}
+.stepper b{font-size:15px;color:var(--deep)}
+.stepper small{display:block;font-size:12px;color:var(--muted)}
+.stepper .ctl{display:flex;align-items:center;gap:8px}
+.stepper button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font-size:18px;font-weight:600;color:var(--blue);line-height:1;padding:0}
+.stepper output{min-width:38px;text-align:center;font:400 26px/1 var(--d);color:var(--deep)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{flex:1;border:0;background:#fff;padding:9px 6px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.hint{font-size:12px;color:var(--muted);margin:8px 2px 0;line-height:1.4}
+.calc{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;margin:4px 0 8px}
+.calc b{font:400 22px/1.1 var(--d);color:var(--deep);display:block}
+.field{display:grid;gap:5px;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--deep)}
+.field input,.field select{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;font-weight:400;font-size:15px;min-height:42px;width:100%}
+.mini-res{background:var(--cream);border-radius:14px;padding:10px 13px;font-size:13px;margin-top:4px}
+.mini-res div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.mini-res span{color:var(--muted)}
+.mini-res b{text-align:right;font-weight:600}
+.cta{width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;min-height:50px}
+.cta[disabled]{background:#e8e2d7;color:#9c968b;cursor:not-allowed}
+.cta.gold{background:#009ee3}
+.done{text-align:center;padding-top:6px}
+.check{width:58px;height:58px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
+.done h2{font-size:27px}
+.done p{color:var(--muted);font-size:13.5px;margin:4px 0 12px}
+.wa{background:#efeae2;border-radius:16px;padding:12px;text-align:left}
+.wa small{display:block;font-size:11px;color:#7d776c;margin-bottom:6px}
+.bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:9px 11px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bubble.out{background:var(--wa);border-radius:12px 12px 4px 12px;margin-left:14px}
+.upsell{margin-top:12px;text-align:left;border:1px dashed #e0bf63;background:#fffaea;border-radius:14px;padding:11px 12px;font-size:13px;color:#4a3700}
+.upsell .t{display:inline-block;font-size:10px;font-weight:700;color:#5a3e00;background:#ffe6a3;border-radius:5px;padding:2px 6px;margin-bottom:5px}
+.upsell button{display:block;margin-top:8px;width:100%;border:0;border-radius:10px;background:var(--deep);color:#fff;font-weight:700;font-size:13.5px;min-height:40px}
+.pres{border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;background:#fff}
+.pres .ph{background:var(--blue);color:#fff;padding:10px 12px}
+.pres .ph b{display:block;font:400 19px/1.15 var(--d)}
+.pres .ph small{opacity:.8;font-size:11.5px}
+.pres .li{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.pres .li span{color:var(--muted)}
+.pres .li b{white-space:nowrap}
+.pres .li.tot{font-weight:700;border-bottom:0;background:var(--cream)}
+.pres .li.sena{background:#fff7df;color:#4a3700;font-weight:700}
+.pay{display:grid;gap:7px;margin-top:10px}
+
+/* calendario (celu y página) */
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font:400 21px/1 var(--d);color:var(--deep)}
+.cal-h button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:700;padding:0}
+.cal-h button[disabled]{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dn{font-size:10.5px;font-weight:700;color:var(--soft);text-align:center;padding:2px 0 3px;text-transform:uppercase}
+.cal .d{aspect-ratio:1/1;border:0;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--deep);padding:0;position:relative;display:grid;place-items:center}
+.cal .d::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%}
+.cal .d.libre::after{background:var(--ok)}
+.cal .d.pocas::after{background:var(--gold)}
+.cal .d.completa{background:#f1ece4;color:#b3aa9c;box-shadow:none;text-decoration:line-through;cursor:not-allowed}
+.cal .d.pasado{background:transparent;color:#c9c1b3;box-shadow:none;cursor:default}
+.cal .d.vacio{background:transparent;box-shadow:none;cursor:default}
+.cal .d[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:none}
+.cal .d[aria-pressed="true"]::after{background:#fff}
+.ley{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+.ley span{display:inline-flex;align-items:center;gap:5px}
+.ley i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+.recibe h3{font-size:28px;color:#fff;line-height:1.05}
+.recibe > p{color:#a9bcd4;font-size:14px;margin:6px 0 16px}
+.feed{display:grid;gap:10px}
+.notif{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:14px;color:#c9d7e8}
+.notif b{color:#fff;display:block}
+.notif small{color:#93a9c4;font-size:12px}
+.notif .ej{margin-left:4px}
+.notif.nuevo{background:#fff;border-color:#fff;color:var(--ink);animation:entra .5s ease}
+.notif.nuevo b{color:var(--deep)}.notif.nuevo small{color:var(--blue)}
+.notif.sena{background:#fff7df;border-color:#fff7df;color:#4a3700}
+.notif.sena b{color:#3a2b00}.notif.sena small{color:#8a5a00}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.vacio{color:#93a9c4;font-size:14px;border:1px dashed rgba(255,255,255,.25);border-radius:16px;padding:14px}
+
+/* secciones */
+section.s{padding:88px 0}
+.s-head{max-width:720px;margin-bottom:34px}
+.s-head h2{font-size:clamp(36px,4.2vw,54px);line-height:1;letter-spacing:-.015em}
+.s-head p{color:var(--muted);font-size:17px;margin:14px 0 0}
+.fechas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 24px 60px -40px rgba(6,47,87,.35)}
+.fechas .cal .d{font-size:14px;border-radius:11px}
+.fechas .cal{gap:6px}
+.fechas-pie{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
+
+.guia{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center}
+.fotos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.fotos figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--cream-2)}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos figure:first-child{grid-row:span 2}
+.fotos figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,253,249,.94);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;color:var(--deep)}
+.reglas-g{display:grid;gap:12px;margin-top:22px}
+.rg{display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.rg b{font:400 40px/1 var(--d);color:var(--blue);min-width:92px}
+.rg span{color:var(--muted);font-size:15px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper)}
+.cols > div{padding:30px}
+.cols > div + div{background:var(--deep);color:#c6d5e7}
+.cols h3{font-size:30px;margin-bottom:14px}
+.cols > div + div h3{color:#fff}
+.cols ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
+.cols li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.cols li::before{content:"–";color:var(--soft)}
+.cols > div + div li::before{content:"✓";color:#f3d58f;font-weight:700}
+
+.completo{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.av-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start}
+.chat{background:#efeae2;border-radius:22px;overflow:hidden;border:1px solid #e2dccf;max-width:470px}
+.chat-h{display:flex;align-items:center;gap:10px;background:#f7f5f1;padding:11px 14px;border-bottom:1px solid #e2dccf}
+.chat-h .av{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:400 18px/1 var(--d)}
+.chat-h b{display:block;font-size:14.5px;color:#111}
+.chat-h small{font-size:12px;color:#6f6a60}
+.chat-b{padding:14px;display:grid;gap:8px}
+.chat-b .dia-c{justify-self:center;background:#fff;border-radius:8px;padding:3px 10px;font-size:11.5px;color:#6f6a60}
+.chat-b .bubble{max-width:88%;font-size:14px}
+.chat-b .bubble.out{justify-self:end;margin-left:0}
+.chat-b .bubble small{display:block;text-align:right;font-size:10.5px;color:#8c877d;margin-top:2px}
+.chat-b .auto{justify-self:start;font-size:11px;font-weight:700;color:#5a3e00;background:#ffe6a3;border-radius:6px;padding:2px 7px}
+.reglas{display:grid;gap:10px}
+.regla{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.regla .n{flex:0 0 34px;height:34px;border-radius:10px;background:var(--deep);color:#fff;display:grid;place-items:center;font:400 19px/1 var(--d)}
+.regla b{display:block;color:var(--deep);font-size:15.5px}
+.regla span{color:var(--muted);font-size:14px}
+
+.casa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.casa img{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border-radius:24px;display:block}
+.casa h2{font-size:clamp(36px,4.2vw,54px);line-height:1}
+.casa dl{margin:24px 0 0;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.casa dt{font-size:13px;color:var(--soft)}
+.casa dd{margin:2px 0 0;font-size:16px;color:var(--deep);font-weight:600}
+.casa p{color:var(--muted);margin:22px 0 12px;max-width:52ch}
+.tipos{display:flex;flex-wrap:wrap;gap:6px}
+.tipos span{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.cierre{text-align:center;padding:80px 0}
+.cierre h2{font-size:clamp(36px,4.2vw,52px);max-width:16ch;margin:0 auto;line-height:1}
+.cierre button{margin-top:24px;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:14px 26px;font-weight:700}
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* panel */
+.panel{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 100px)}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:22px 14px}
+.side h3{font-size:22px;padding:0 10px;margin-bottom:12px}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:transparent;border-radius:10px;padding:9px 10px;font-weight:600;font-size:14px;color:var(--muted);text-align:left;line-height:1.2}
+.side button small{display:block;font-size:10.5px;font-weight:700;margin-top:2px;color:var(--ok)}
+.side button small.full{color:#8a6100}
+.side button[aria-current="true"]{background:#e9f1f9;color:var(--deep)}
+.badge{background:var(--blue);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:2px 7px;min-width:20px;text-align:center}
+.badge.r{background:var(--cherry)}
+.badge:empty{display:none}
+.pmain{padding:26px 28px 60px;min-width:0}
+.pmain h2{font-size:40px;line-height:1}
+.pmain .sub{color:var(--muted);margin:6px 0 22px;max-width:760px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:400 36px/1.05 var(--d);color:var(--deep);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.alert b{color:var(--cherry)}
+.kpi.good b{color:var(--ok)}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.agcal{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mes .dn{font-size:11px;font-weight:700;color:var(--soft);text-align:center;text-transform:uppercase;padding-bottom:3px}
+.mes .c{min-height:92px;border:0;border-radius:10px;background:var(--cream);text-align:left;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12px;color:var(--deep)}
+.mes .c > b{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.mes .c.pas{opacity:.45}
+.mes .c.vac{background:transparent}
+.mes .c.cerr{background:repeating-linear-gradient(135deg,#efe7da 0 6px,#e7dccb 6px 12px)}
+.mes .c[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--blue);background:#f3f8fd}
+.mes .c.hoy > b span{background:var(--deep);color:#fff;border-radius:6px;padding:0 5px}
+.ch{display:block;border-radius:6px;padding:2px 5px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.ch.confirmado{background:var(--blue);color:#fff}
+.ch.presupuesto{background:#ffe6a3;color:#5a3e00}
+.ch.consulta{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1px #a9c7e4}
+.ch.mas{background:transparent;color:var(--muted);padding-left:2px}
+.cerr-t{font-size:10.5px;font-weight:700;color:#8a7b63}
+.dia-det{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;position:sticky;top:84px}
+.dia-det h3{font-size:26px;line-height:1.05}
+.dia-det .cap{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.ev{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.ev b{display:block;font-size:14.5px;color:var(--deep)}
+.ev small{color:var(--muted)}
+.ev .tag{margin-top:6px;display:inline-block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px 170px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:15px}
+.row small{color:var(--soft);font-size:12.5px}
+.row .monto{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.row.nueva{background:#f3f8fd}
+.row .tag{justify-self:start}
+.row .acts2{display:flex;gap:6px;justify-self:end;flex-wrap:wrap}
+.vacia{padding:18px 16px;color:var(--muted);font-size:14px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.debe{background:var(--bad-bg);color:var(--bad)}.tag.new{background:#e3eef8;color:var(--blue)}.tag.vence{background:var(--warn-bg);color:var(--warn)}
+.act{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+.act.fill{background:var(--blue);color:#fff;border-color:var(--blue)}
+.act.sm{padding:5px 10px;font-size:12px}
+.next{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7df;border:1px solid #f1d78e;border-radius:14px;padding:12px 16px;font-size:14px;color:#4a3700}
+.next button{border:0;background:none;padding:0;font-weight:700;color:#6b4d00;text-decoration:underline;text-underline-offset:3px}
+.av-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px;align-items:start}
+.cfg{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cfg .it{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.cfg .it:last-child{border-bottom:0}
+.cfg .it b{display:block;font-size:15px;color:var(--deep)}
+.cfg .it small{color:var(--muted);font-size:13px}
+.tog{flex:0 0 46px;height:28px;border-radius:999px;border:0;background:#d3cbbd;position:relative;padding:0}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog[aria-pressed="true"]{background:var(--ok)}
+.tog[aria-pressed="true"]::after{left:21px}
+
+.modal{position:fixed;inset:0;background:rgba(6,47,87,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.on{display:flex}
+.modal .card{max-width:420px;width:100%;background:#fff;border-radius:22px;padding:22px}
+.modal h3{font-size:28px;margin-bottom:12px}
+.modal .acts{display:flex;gap:8px;margin-top:14px}
+.modal .acts button{flex:1;min-height:46px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--blue)}
+.modal .acts button.fill{background:var(--blue);color:#fff;border-color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 350px}
+  .recibe{grid-column:1/-1}
+  .feed{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .ag{grid-template-columns:1fr}
+  .dia-det{position:static}
+  .av-p{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .hero{padding:34px 0 48px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .fechas{grid-template-columns:1fr}
+  .guia,.av-grid,.cols,.casa{grid-template-columns:1fr;gap:28px}
+  .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .side h3{display:none}
+  .side button{width:auto;flex:1 1 calc(50% - 6px);gap:8px;border:1px solid var(--line)}
+  .pmain{padding:22px 16px 60px}
+  .pmain h2{font-size:34px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi b{font-size:30px}
+  .row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .row .monto{grid-column:1}
+  .row .tag{justify-self:end}
+  .row .acts2{grid-column:1/-1;justify-self:start}
+  .mes .c{min-height:56px;padding:4px}
+  .mes .c .ch{font-size:0;height:6px;padding:0;border-radius:3px}
+  .mes .c .ch.mas{display:none}
+  .cerr-t{font-size:0}
+  section.s{padding:60px 0}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .brand small{display:none}
+  .mark{font-size:21px;padding:5px 9px}
+  .switch button{padding:7px 11px;font-size:13px}
+  .switch .lg{display:none}
+  .phone{padding:8px;border-radius:40px}
+  .screen{border-radius:32px}
+  .fechas{padding:14px;border-radius:18px}
+  .fechas .cal{gap:4px}
+  .casa dl{grid-template-columns:1fr}
+  .mes{gap:3px}
+  .mes .c{min-height:48px;border-radius:7px}
+  .mes .c > b{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="EAT Catering, Don Torcuato"><span class="mark">Eat <i>catering</i></span><small>Eventos · Don Torcuato</small></a>
+    <div class="switch" role="group" aria-label="Cambiar vista">
+      <button type="button" data-v="clientes" aria-pressed="true">Clientes<small>Plan Inicial</small></button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de EAT</span><small>Inicial y completo</small></button>
+    </div>
+  </div>
+</header>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila del Plan Inicial para EAT Catering, con los eventos que EAT publica. Lo marcado como "Plan completo" se suma en el plan siguiente. Fechas, clientes, precios y señas son de ejemplo.</div></div>
+
+<!-- ================= CLIENTES ================= -->
+<div id="v-clientes">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i>Presupuestos de eventos · 30 años</span>
+        <h1>Tu evento, <em>presupuestado</em> desde el celu</h1>
+        <p class="lead">El cliente elige el tipo de evento, los invitados, una fecha libre y el servicio. A EAT le llega el pedido de presupuesto por WhatsApp, con todo escrito.</p>
+        <ul>
+          <li><i></i>Casamientos, corporativos, cocktails, cumpleaños y Bar o Bat Mitzvah.</li>
+          <li><i></i>Las fechas completas aparecen tachadas: nadie pide un día que no hay.</li>
+          <li><i></i>EAT ve su agenda de fechas y las consultas desde el celu.</li>
+        </ul>
+        <div class="nota-g"><b>4.6</b><span class="est">★★★★★</span>en Google, con 13 opiniones</div>
+      </div>
+
+      <div class="phone" aria-label="Ejemplo del pedido de presupuesto en el celular">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="apphead">
+            <div class="ah"><span class="mini">Eat</span><span id="a-sub">Pedí tu presupuesto</span><span class="plan" id="a-plan" hidden>Plan completo</span></div>
+            <h2 id="a-tit">Qué festejás?</h2>
+            <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="appbody" id="a-body"></div>
+          <div class="appfoot" id="a-foot"><button class="cta" id="a-cta" type="button" disabled>Elegí el evento</button></div>
+        </div>
+      </div>
+
+      <div class="recibe">
+        <h3>Lo que le llega a EAT</h3>
+        <p>Pedí un presupuesto en el celu y mirá cómo aparece acá.</p>
+        <div class="feed" id="feed">
+          <div class="vacio" id="feed-vacio">Todavía no entró ningún pedido hoy.</div>
+          <div class="notif"><small>Hoy · 11:20</small><b>Presupuesto: Casamiento</b>Sáb 13/3 · 140 invitados · Pilar <span class="ej">EJEMPLO</span></div>
+          <div class="notif"><small>Ayer · 18:05</small><b>Presupuesto: Corporativo</b>Jue 21/1 · 60 invitados · cocktail <span class="ej">EJEMPLO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="tag-x ini">Incluido en el Plan Inicial</span>
+        <h2>Las fechas libres, a la vista</h2>
+        <p>El cliente ve qué días quedan libres y cuáles están por llenarse. Toca uno y el pedido de presupuesto arranca con esa fecha.</p>
+      </div>
+      <div class="fechas" id="fechas"></div>
+      <div class="fechas-pie"><span class="ley" style="margin:0"><span><i style="background:var(--ok)"></i>Libre</span><span><i style="background:var(--gold)"></i>Quedan pocos lugares</span><span><i style="background:#cfc6b6"></i>Completa</span></span><span>Fechas y lugares: <span class="ej">EJEMPLO</span></span></div>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0">
+    <div class="wrap guia">
+      <div class="fotos">
+        <figure><img src="mesa1.webp" alt="Mesa de EAT con platos fríos, quesos, cerezas, macarons y vino" width="800" height="1200" loading="lazy"><figcaption>Mesa de EAT</figcaption></figure>
+        <figure><img src="langostinos.webp" alt="Langostinos cocktail con limón y salsa" width="480" height="720" loading="lazy"><figcaption>Langostinos cocktail</figcaption></figure>
+        <figure><img src="dulce.webp" alt="Mesa dulce de EAT" width="480" height="720" loading="lazy"><figcaption>Mesa dulce</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag-x">La guía de EAT, adentro del pedido</span>
+        <h2 style="font-size:clamp(36px,4.2vw,54px);line-height:1">El cálculo de bocados lo hace solo</h2>
+        <p style="color:var(--muted);font-size:17px;margin:14px 0 0">EAT ya recomienda cuánto calcular por persona. El pedido usa esa misma cuenta con los invitados que pone el cliente, así llega con una idea clara de lo que necesita.</p>
+        <div class="reglas-g">
+          <div class="rg"><b>10 a 12</b><span>bocados por persona, si es solo cocktail.</span></div>
+          <div class="rg"><b>5 a 7</b><span>bocados por persona, si después hay plato principal.</span></div>
+          <div class="rg"><b>100</b><span>invitados de cocktail son de 1.000 a 1.200 bocados. El pedido lo muestra antes de mandarlo.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><h2>Del "pasame un presupuesto" a la fecha en la agenda</h2></div>
+      <div class="cols">
+        <div><h3>Hoy</h3><ul>
+          <li>El cliente escribe por mail o WhatsApp y hay que preguntarle fecha, invitados, lugar y qué tipo de servicio quiere.</li>
+          <li>Recién después se sabe si la fecha está libre.</li>
+          <li>Las fechas tomadas se llevan en una planilla o en la cabeza.</li>
+          <li>Cada consulta arranca de cero, con varios mensajes de ida y vuelta.</li></ul></div>
+        <div><h3>Con el Plan Inicial</h3><ul>
+          <li>El cliente ve las fechas libres y pide el presupuesto a cualquier hora.</li>
+          <li>El pedido llega por WhatsApp con evento, fecha, invitados, lugar, servicio y bocados.</li>
+          <li>La agenda muestra cada fecha con sus eventos y EAT cierra los días que no toma.</li>
+          <li>Desde el panel responden cada consulta con un toque.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s completo">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="tag-x full">Plan completo · opcional</span>
+        <h2>Con el plan completo, también las señas</h2>
+        <p>El presupuesto le llega al cliente con el link para pagar la seña, y cuando paga la fecha queda confirmada sola en la agenda. Después salen solos los avisos de invitados finales y del saldo. Así lo recibe el cliente:</p>
+      </div>
+      <div class="av-grid">
+        <div class="chat" aria-label="Ejemplo del chat de WhatsApp de un cliente">
+          <div class="chat-h"><span class="av">E</span><div><b>EAT Catering</b><small>cuenta de empresa</small></div></div>
+          <div class="chat-b">
+            <span class="dia-c">16 de diciembre</span>
+            <div class="bubble">Hola Carolina! Te pasamos el presupuesto para el casamiento del sáb 13/3, 140 invitados, cocktail + plato principal. Para reservar la fecha, la seña es del 30%: podés pagarla desde este link. <small>12:10</small></div>
+            <div class="bubble out">Buenísimo, ya la pagué! <small>12:48 ✓✓</small></div>
+            <span class="auto">Automático</span>
+            <div class="bubble">Recibimos la seña, gracias! El sáb 13/3 ya es de ustedes. <small>12:48</small></div>
+            <span class="dia-c">3 de marzo</span>
+            <span class="auto">Automático</span>
+            <div class="bubble">Hola Carolina! Faltan 10 días para el casamiento. Nos confirmás la cantidad final de invitados? <small>10:00</small></div>
+          </div>
+        </div>
+        <div class="reglas">
+          <div class="regla"><span class="n">1</span><div><b>Presupuesto con link de seña</b><span>Mercado Pago o transferencia. El porcentaje lo define EAT.</span></div></div>
+          <div class="regla"><span class="n">2</span><div><b>La fecha se confirma sola</b><span>Cuando entra la seña, el evento pasa a confirmado en la agenda y la fecha descuenta un lugar.</span></div></div>
+          <div class="regla"><span class="n">3</span><div><b>Invitados finales y saldo</b><span>Diez días antes pide la cantidad final. Siete días antes recuerda el saldo. A los que ya pagaron no les llega.</span></div></div>
+          <p class="hint" style="margin-top:4px">Cliente, fecha, porcentaje de seña y link son de ejemplo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap casa">
+      <img src="mesa-gente.webp" alt="Una mesa al aire libre servida por EAT, con vino, quesos, langostinos y cerezas" width="1400" height="788">
+      <div>
+        <span class="tag-x">La casa</span>
+        <h2>EAT Catering, Don Torcuato</h2>
+        <dl>
+          <div><dt>Dirección</dt><dd>Av. Belgrano 2453</dd></div>
+          <div><dt>Eventos</dt><dd>+54 9 11 5263-0452</dd></div>
+          <div><dt>Haciendo catering</dt><dd>Hace más de 30 años</dd></div>
+          <div><dt>Boxes para casa</dt><dd>eatbox.com.ar</dd></div>
+        </dl>
+        <p>Cada evento se diseña a medida, de formatos íntimos a producciones grandes. Las boxes y el Mercadito siguen en la tienda de Eat Box, como hoy. Esto suma los presupuestos y la agenda de los eventos.</p>
+        <div class="tipos"><span>Casamientos</span><span>Corporativos</span><span>Cocktails</span><span>Cumpleaños</span><span>Bar y Bat Mitzvah</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cierre wrap">
+    <h2>Querés ver cómo lo maneja EAT?</h2>
+    <button type="button" data-ir-panel>Abrir el panel de EAT</button>
+  </div>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="v-panel" hidden>
+  <div class="panel">
+    <nav class="side" aria-label="Secciones del panel">
+      <h3>EAT Catering</h3>
+      <button type="button" data-p="agenda" aria-current="true"><span>Agenda de fechas<small>Plan Inicial</small></span></button>
+      <button type="button" data-p="cons" aria-current="false"><span>Pedidos de presupuesto<small>Plan Inicial</small></span><span class="badge" id="b-cons"></span></button>
+      <button type="button" data-p="senas" aria-current="false"><span>Señas y saldos<small class="full">Plan completo</small></span><span class="badge r" id="b-senas"></span></button>
+      <button type="button" data-p="avisos" aria-current="false"><span>Avisos automáticos<small class="full">Plan completo</small></span></button>
+    </nav>
+    <main class="pmain">
+      <div id="p-agenda">
+        <h2>Agenda de fechas</h2>
+        <p class="sub">Cada día con sus eventos. Tocás un día para ver el detalle o para cerrarlo, y deja de aparecer libre para los clientes.</p>
+        <div class="kpis">
+          <div class="kpi"><b id="k-mes">0</b><span>eventos en el mes</span></div>
+          <div class="kpi good"><b id="k-conf">0</b><span>confirmados</span></div>
+          <div class="kpi"><b id="k-pres">0</b><span>presupuestos enviados</span></div>
+          <div class="kpi"><b id="k-llenas">0</b><span>fechas completas o cerradas</span></div>
+        </div>
+        <div class="ag">
+          <div class="agcal">
+            <div class="cal-h"><button type="button" id="pm-prev" aria-label="Mes anterior">‹</button><b id="pm-tit"></b><button type="button" id="pm-next" aria-label="Mes siguiente">›</button></div>
+            <div class="mes" id="pmes"></div>
+            <div class="ley"><span><i style="background:var(--blue)"></i>Confirmado</span><span><i style="background:#f3cf6b"></i>Presupuesto enviado</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1px #a9c7e4"></i>Consulta</span><span><i style="background:#e0d4c0"></i>Cerrado por EAT</span></div>
+          </div>
+          <aside class="dia-det" id="diadet"></aside>
+        </div>
+      </div>
+
+      <div id="p-cons" hidden>
+        <h2>Pedidos de presupuesto</h2>
+        <p class="sub">Los que entran desde el celu aparecen acá y en el WhatsApp de EAT. "Responder" abre WhatsApp con el mensaje escrito. Cuando el cliente confirma, lo pasás a la agenda.</p>
+        <div class="chips" id="cchips">
+          <button type="button" data-cf="abiertas" aria-pressed="true">Abiertos</button>
+          <button type="button" data-cf="todas" aria-pressed="false">Todos</button>
+        </div>
+        <div class="rows" id="rows-cons"></div>
+      </div>
+
+      <div id="p-senas" hidden>
+        <h2>Señas y saldos</h2>
+        <div class="plan-av"><b>Esto es del plan completo.</b> El Plan Inicial es el pedido de presupuesto desde el celu, la agenda de fechas y los pedidos. Esto se suma si quieren cobrar la seña online y llevar los saldos en el mismo sistema.</div>
+        <div class="kpis">
+          <div class="kpi good"><b id="k-sena">$ 0</b><span>señas cobradas</span></div>
+          <div class="kpi alert"><b id="k-sinsena">0</b><span>esperando la seña</span></div>
+          <div class="kpi"><b id="k-saldo">$ 0</b><span>saldos a cobrar</span></div>
+          <div class="kpi"><b id="k-prox">0</b><span>saldos que vencen esta semana</span></div>
+        </div>
+        <div class="rows" id="rows-senas"></div>
+        <div class="next"><span>El recordatorio del saldo sale solo siete días antes de cada evento.</span><button type="button" data-ir-avisos>Ver los avisos</button></div>
+      </div>
+
+      <div id="p-avisos" hidden>
+        <h2>Avisos automáticos</h2>
+        <div class="plan-av"><b>Esto es del plan completo.</b> Junto con las señas, los avisos a cada cliente salen solos por WhatsApp.</div>
+        <div class="av-p">
+          <div class="cfg">
+            <div class="it"><div><b>Link de seña con el presupuesto</b><small>Mercado Pago o transferencia, 30% del total</small></div><button type="button" class="tog" data-tog aria-pressed="true" aria-label="Link de seña con el presupuesto"></button></div>
+            <div class="it"><div><b>Confirmación de la fecha</b><small>Apenas entra la seña</small></div><button type="button" class="tog" data-tog aria-pressed="true" aria-label="Confirmación de la fecha"></button></div>
+            <div class="it"><div><b>Cantidad final de invitados</b><small>Diez días antes del evento</small></div><button type="button" class="tog" data-tog aria-pressed="true" aria-label="Cantidad final de invitados"></button></div>
+            <div class="it"><div><b>Recordatorio del saldo</b><small>Siete días antes, solo si no está pago</small></div><button type="button" class="tog" data-tog aria-pressed="true" aria-label="Recordatorio del saldo"></button></div>
+            <div class="it"><div><b>Gracias y reseña en Google</b><small>Al día siguiente del evento</small></div><button type="button" class="tog" data-tog aria-pressed="false" aria-label="Gracias y reseña en Google"></button></div>
+          </div>
+          <div class="chat" aria-label="Ejemplo del aviso que recibe un cliente">
+            <div class="chat-h"><span class="av">E</span><div><b>EAT Catering</b><small>así lo recibe el cliente</small></div></div>
+            <div class="chat-b">
+              <span class="dia-c" id="av-dia"></span>
+              <span class="auto">Automático</span>
+              <div class="bubble" id="av-prev"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer><div class="wrap">Ejemplo hecho por Compila Software para EAT Catering, Av. Belgrano 2453, Don Torcuato. Los tipos de evento, la guía de bocados por persona, las fotos y los datos de contacto salen de lo que publican EAT Catering y Eat Box. Lo marcado como "Plan completo" se suma en el plan siguiente. Fechas, clientes, precios, porcentaje de seña y cupos por día son de ejemplo. No se envía ningún mensaje ni se cobra nada real.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="card">
+    <h3 id="m-t">Mensaje por WhatsApp</h3>
+    <div class="wa"><small id="m-para"></small><div class="bubble out" id="m-msg"></div></div>
+    <div class="acts"><button type="button" id="m-no">Cancelar</button><button type="button" class="fill" id="m-ok">Abrir WhatsApp</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Tipos de evento: los que publica EAT Catering. Bocados por persona: guía de Eat Box.
+// Fechas, clientes, cupos por día, precios por persona y seña: EJEMPLO.
+const ICO={
+ casamiento:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 4l2 3 2-3"/></svg>',
+ corporativo:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg>',
+ cocktail:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/></svg>',
+ cumple:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M12 11V7M8 11V8M16 11V8M4 15h16"/></svg>',
+ mitzvah:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3 5H9zM12 21l-3-5h6zM4 8h16l-8 13zM4 16h16L12 3z"/></svg>'
+};
+const TIPOS=[
+ {id:"casamiento",n:"Casamiento",e:"Civil, iglesia o fiesta"},
+ {id:"corporativo",n:"Evento corporativo",e:"Fin de año, lanzamientos, reuniones"},
+ {id:"cocktail",n:"Cocktail",e:"Recepción de pie"},
+ {id:"cumple",n:"Cumpleaños",e:"De 15, de 40, de 80…"},
+ {id:"mitzvah",n:"Bar o Bat Mitzvah",e:"Celebración familiar"}
+];
+const FORM=[
+ {id:"ck",n:"Cocktail",e:"10 a 12 bocados por persona",min:10,max:12,pp:42000},
+ {id:"ckp",n:"Cocktail + plato principal",e:"5 a 7 bocados y un principal",min:5,max:7,pp:56000},
+ {id:"med",n:"A medida",e:"Lo armamos juntos con el chef",pp:60000}
+];
+const EXTRAS=[{id:"dulce",n:"Mesa dulce",pp:9000},{id:"mozos",n:"Mozos y servicio",pp:11000},{id:"vaji",n:"Vajilla y mantelería",pp:6000}];
+const ZONAS=["Don Torcuato","Tigre","Nordelta","Pilar","San Isidro","Escobar","Benavídez","Vicente López"];
+const CAP=3; // EJEMPLO: eventos por día
+const HOY=new Date(2026,11,15);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const plata=n=>"$\u00a0"+Math.round(n).toLocaleString("es-AR");
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const deKey=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d);};
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DCORTO=["dom","lun","mar","mié","jue","vie","sáb"];
+const DLARGO=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const corta=k=>{const d=deKey(k);return `${DCORTO[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;};
+const larga=k=>{const d=deKey(k);return `${DLARGO[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;};
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const tipo=id=>TIPOS.find(t=>t.id===id), form=id=>FORM.find(f=>f.id===id);
+const MIN_MES=new Date(2026,11,1), MAX_MES=new Date(2027,2,1);
+
+// ---------- eventos de ejemplo ----------
+const FAM=["Romero","Gutiérrez","Ferrari","Pereyra","Klein","Sosa","Bianchi","Acosta","Molina","Levy","Rossi","Benítez","Herrera","Castro","Navarro","Duarte","Grinberg","Paz"];
+const NOMS=["Sofi y Juan","Cami y Tomás","Flor y Nico","Meli y Fede","Lu y Martín","Agus y Santi","Vale y Pedro","Juli y Manu"];
+const PERS=["Marta","Gustavo","Ana","Diego","Laura","Pablo","Silvia","Jorge"];
+const CHICOS=["Tomi","Uri","Maia","Ivo","Noa","Dafna"];
+const EV=[]; const CERR=new Set(["2026-12-24","2026-12-25","2026-12-31","2027-01-01","2027-02-15","2027-02-16"]);
+(function(){
+  let i=0; const d=new Date(2026,11,1);
+  while(d<new Date(2027,3,1)){
+    const k=key(d), w=d.getDay(); i++;
+    let n=0;
+    if(CERR.has(k)) n=0;
+    else if(d.getMonth()===11&&d.getDate()>=10&&d.getDate()<=23) n=w===0?1:(w===6||w===5?3:(i%3===0?3:2)); // fin de año
+    else if(w===6) n=1+(i%3);
+    else if(w===5) n=i%2+(i%5===0?1:0);
+    else if(w===0) n=i%4===0?1:0;
+    else n=i%6===2?1:0;
+    for(let j=0;j<n;j++){
+      const s=i*7+j*3; let t;
+      if(d.getMonth()===11&&w>=1&&w<=5) t="corporativo";
+      else if(w===6) t=["casamiento","cumple","casamiento","mitzvah","cocktail"][(s)%5];
+      else t=["corporativo","cocktail","cumple"][(s)%3];
+      const nom=t==="casamiento"?`Casamiento ${NOMS[s%NOMS.length]}`:t==="corporativo"?(d.getMonth()===11?"Fin de año de empresa":["Lanzamiento de empresa","Reunión de empresa","Aniversario de empresa"][s%3]):t==="cumple"?`Cumple de ${PERS[s%PERS.length]}`:t==="mitzvah"?`${s%2?"Bat":"Bar"} Mitzvah de ${CHICOS[s%CHICOS.length]}`:`Cocktail familia ${FAM[s%FAM.length]}`;
+      const fut=d>new Date(2027,0,12);
+      const est=d<=HOY?"confirmado":fut&&(s%3===0)?"presupuesto":"confirmado";
+      const inv=t==="casamiento"?120+(s%6)*20:t==="corporativo"?40+(s%5)*20:t==="mitzvah"?100+(s%4)*25:30+(s%6)*15;
+      const fo=t==="casamiento"||t==="mitzvah"?"ckp":s%2?"ck":"ckp";
+      EV.push({k,t,nom,inv,est,fo,zona:ZONAS[s%ZONAS.length],h:w===6||t==="casamiento"?"Noche":(s%2?"Mediodía":"Noche"),cli:FAM[(s+3)%FAM.length],sena:est==="confirmado"?!(d>new Date(2027,0,20)&&s%5===1):false,saldo:d<new Date(2026,11,23)});
+    }
+    d.setDate(d.getDate()+1);
+  }
+})();
+const evDia=k=>EV.filter(e=>e.k===k&&e.est!=="consulta");
+const ocupa=k=>EV.filter(e=>e.k===k&&(e.est==="confirmado")).length;
+function estado(k){
+  if(deKey(k)<=HOY) return "pasado";
+  if(CERR.has(k)) return "completa";
+  const n=evDia(k).length; // confirmados + presupuestos toman lugar
+  return n>=CAP?"completa":n===CAP-1?"pocas":"libre";
+}
+const precio=(c)=>{const f=form(c.fo);const ex=(c.ex||[]).reduce((s,x)=>s+EXTRAS.find(e=>e.id===x).pp,0);return c.inv*(f.pp+ex);};
+
+// ---------- calendario chico (celu y página) ----------
+function calHTML(mes,sel,id){
+  const y=mes.getFullYear(), m=mes.getMonth(), prim=new Date(y,m,1), off=(prim.getDay()+6)%7, dias=new Date(y,m+1,0).getDate();
+  let h=["lu","ma","mi","ju","vi","sá","do"].map(x=>`<span class="dn">${x}</span>`).join("");
+  for(let i=0;i<off;i++) h+=`<span class="d vacio"></span>`;
+  for(let dd=1;dd<=dias;dd++){
+    const k=`${y}-${pad(m+1)}-${pad(dd)}`, e=estado(k);
+    const lab=e==="pasado"?"":e==="completa"?", completa":e==="pocas"?", quedan pocos lugares":", libre";
+    h+=`<button type="button" class="d ${e}" data-${id}="${k}" aria-pressed="${sel===k}" ${e==="pasado"||e==="completa"?"disabled":""} aria-label="${larga(k)}${lab}">${dd}</button>`;
+  }
+  return `<div class="cal">${h}</div>`;
+}
+const mesTit=d=>cap1(MESES[d.getMonth()])+" "+d.getFullYear();
+
+// ---------- app del celular ----------
+let st={paso:1,tipo:null,inv:80,h:"Noche",fecha:null,mes:new Date(2027,0,1),fo:null,ex:[],datos:null}, ultPaso=0, ultimo=null;
+const TOT=4;
+function app(){
+  const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
+  const enCompleto=st.paso>=6;
+  $("#a-plan").hidden=!enCompleto;
+  $("#a-sub").textContent=enCompleto?"Seña del evento":"Pedí tu presupuesto";
+  $$("#a-prog i").forEach((i,j)=>i.classList.toggle("on",enCompleto||j<Math.min(st.paso,TOT)));
+  $("#a-foot").hidden=st.paso===5||st.paso===7;
+  if(st.paso===1){
+    tit.textContent="Qué festejás?";
+    body.innerHTML=TIPOS.map(t=>`<button type="button" class="opt" data-t="${t.id}" aria-pressed="${st.tipo===t.id}"><span class="ic">${ICO[t.id]}</span><span><b>${t.n}</b><small>${t.e}</small></span></button>`).join("")
+      +`<div class="lbl" style="margin-top:12px">Invitados</div><div class="stepper"><div><b>Cuántos son?</b><small>Aproximado</small></div><div class="ctl"><button type="button" data-inv="-10" aria-label="Diez invitados menos">−</button><output id="inv">${st.inv}</output><button type="button" data-inv="10" aria-label="Diez invitados más">+</button></div></div>`
+      +`<div class="lbl">Horario</div><div class="seg" role="group" aria-label="Horario"><button type="button" data-h="Mediodía" aria-pressed="${st.h==="Mediodía"}">Mediodía</button><button type="button" data-h="Noche" aria-pressed="${st.h==="Noche"}">Noche</button></div>`
+      +`<p class="hint">Los tipos de evento son los que hace EAT.</p>`;
+    $$("#a-body [data-t]").forEach(b=>b.onclick=()=>{st.tipo=b.dataset.t;$$("#a-body [data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));pie1();});
+    $$("#a-body [data-inv]").forEach(b=>b.onclick=()=>{st.inv=Math.min(600,Math.max(10,st.inv+(+b.dataset.inv)));$("#inv").textContent=st.inv;});
+    $$("#a-body [data-h]").forEach(b=>b.onclick=()=>{st.h=b.dataset.h;$$("#a-body [data-h]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+    const pie1=()=>{cta.disabled=!st.tipo;cta.textContent=st.tipo?(st.fecha?"Seguir":"Elegir la fecha"):"Elegí el evento";};
+    pie1();
+    cta.onclick=()=>{st.paso=2;app();};
+  }
+  if(st.paso===2){
+    tit.textContent="Qué fecha?";
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar evento</button>
+      <div class="cal-h"><button type="button" data-mes="-1" aria-label="Mes anterior" ${st.mes<=MIN_MES?"disabled":""}>‹</button><b>${mesTit(st.mes)}</b><button type="button" data-mes="1" aria-label="Mes siguiente" ${st.mes>=MAX_MES?"disabled":""}>›</button></div>
+      <div id="a-cal">${calHTML(st.mes,st.fecha,"af")}</div>
+      <div class="ley"><span><i style="background:var(--ok)"></i>Libre</span><span><i style="background:var(--gold)"></i>Pocos lugares</span><span><i style="background:#cfc6b6"></i>Completa</span></div>
+      <div class="mini-res" id="a-fsel" style="margin-top:10px">${st.fecha?`<div><span>Fecha</span><b>${cap1(larga(st.fecha))}</b></div><div><span>Horario</span><b>${st.h}</b></div>`:`<div><span>Tocá un día libre</span><b></b></div>`}</div>
+      <p class="hint">Fechas y lugares de ejemplo.</p>`;
+    $("[data-back]").onclick=()=>{st.paso=1;app();};
+    $$("#a-body [data-mes]").forEach(b=>b.onclick=()=>{const n=new Date(st.mes.getFullYear(),st.mes.getMonth()+(+b.dataset.mes),1);if(n<MIN_MES||n>MAX_MES)return;st.mes=n;app();});
+    const ata=()=>$$("#a-cal [data-af]").forEach(b=>b.onclick=()=>{st.fecha=b.dataset.af;$$("#a-cal [data-af]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#a-fsel").innerHTML=`<div><span>Fecha</span><b>${cap1(larga(st.fecha))}</b></div><div><span>Horario</span><b>${st.h}</b></div>`;pie2();});
+    ata();
+    const pie2=()=>{const ok=st.fecha&&estado(st.fecha)!=="completa"&&estado(st.fecha)!=="pasado";cta.disabled=!ok;cta.textContent=ok?"Seguir":"Elegí una fecha";};
+    pie2();
+    cta.onclick=()=>{st.paso=3;app();};
+  }
+  if(st.paso===3){
+    tit.textContent="Qué servicio?";
+    const f=st.fo&&form(st.fo);
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar fecha</button>
+      ${FORM.map(x=>`<button type="button" class="opt" data-fo="${x.id}" aria-pressed="${st.fo===x.id}"><span><b>${x.n}</b><small>${x.e}</small></span></button>`).join("")}
+      <div id="a-calc">${calc()}</div>
+      <div class="lbl" style="margin-top:10px">Para sumar</div>
+      ${EXTRAS.map(x=>`<button type="button" class="opt" data-ex="${x.id}" aria-pressed="${st.ex.includes(x.id)}"><span><b>${x.n}</b></span><span class="chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join("")}
+      <p class="hint">Bocados por persona: la guía de EAT. Extras de ejemplo.</p>`;
+    $("[data-back]").onclick=()=>{st.paso=2;app();};
+    $$("#a-body [data-fo]").forEach(b=>b.onclick=()=>{st.fo=b.dataset.fo;$$("#a-body [data-fo]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#a-calc").innerHTML=calc();pie3();});
+    $$("#a-body [data-ex]").forEach(b=>b.onclick=()=>{const id=b.dataset.ex;st.ex=st.ex.includes(id)?st.ex.filter(x=>x!==id):[...st.ex,id];b.setAttribute("aria-pressed",st.ex.includes(id));});
+    const pie3=()=>{cta.disabled=!st.fo;cta.textContent=st.fo?"Seguir":"Elegí el servicio";};
+    pie3();
+    cta.onclick=()=>{st.paso=4;app();};
+  }
+  if(st.paso===4){
+    tit.textContent="Tus datos";
+    const t=tipo(st.tipo), f=form(st.fo);
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar servicio</button>
+      <label class="field">Nombre y apellido<input id="f-n" autocomplete="off" placeholder="Carolina Paz"></label>
+      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"></label>
+      <label class="field">Dónde es el evento<select id="f-z">${ZONAS.map(z=>`<option>${z}</option>`).join("")}<option>Otro lugar</option></select></label>
+      <div class="mini-res"><div><span>${t.n}</span><b>${st.inv} invitados</b></div><div><span>${cap1(corta(st.fecha))}</span><b>${st.h}</b></div><div><span>Servicio</span><b>${f.n}</b></div></div>`;
+    $("[data-back]").onclick=()=>{st.paso=3;app();};
+    const valida=()=>{cta.disabled=!($("#f-n").value.trim()&&$("#f-t").value.trim());};
+    $$("#a-body input").forEach(i=>i.oninput=valida); valida();
+    cta.textContent="Pedir presupuesto";
+    cta.onclick=()=>{st.datos={n:$("#f-n").value.trim(),t:$("#f-t").value.trim(),z:$("#f-z").value};registrar();st.paso=5;app();};
+  }
+  if(st.paso===5){
+    const t=tipo(st.tipo), f=form(st.fo), d=st.datos, nom=d.n.split(" ")[0];
+    const ex=st.ex.map(x=>EXTRAS.find(e=>e.id===x).n.toLowerCase());
+    tit.textContent="Listo!";
+    body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Gracias, ${esc(nom)}</h2>
+      <p>EAT te responde por WhatsApp con el presupuesto.</p>
+      <div class="wa"><small>Se abre WhatsApp con el pedido para EAT Catering</small><div class="bubble out">Hola EAT! Quiero pedir un presupuesto: ${t.n.toLowerCase()}, ${larga(st.fecha)} (${st.h.toLowerCase()}), ${st.inv} invitados en ${esc(d.z)}. Servicio: ${f.n.toLowerCase()}${f.min?` (${(st.inv*f.min).toLocaleString("es-AR")} a ${(st.inv*f.max).toLocaleString("es-AR")} bocados)`:""}${ex.length?`, con ${ex.join(", ").replace(/, ([^,]*)$/," y $1")}`:""}. Soy ${esc(d.n)}, WhatsApp ${esc(d.t)}. Lo pedí desde la web.</div></div>
+      <div class="upsell"><span class="t">Plan completo</span><br>Cuando EAT te manda el presupuesto, pagás la seña acá y la fecha queda tuya.<button type="button" id="ver-sena">Ver cómo se paga la seña</button></div></div>`;
+    $("#ver-sena").onclick=()=>{st.paso=6;app();};
+  }
+  if(st.paso===6){
+    const t=tipo(st.tipo), f=form(st.fo), tot=precio({inv:st.inv,fo:st.fo,ex:st.ex}), sena=tot*.3;
+    tit.textContent="Reservá tu fecha";
+    body.innerHTML=`<div class="pres"><div class="ph"><small>Presupuesto de EAT para ${esc(st.datos.n.split(" ")[0])}</small><b>${t.n} · ${cap1(corta(st.fecha))}</b></div>
+      <div class="li"><span>${f.n} · ${st.inv} invitados</span><b>${plata(st.inv*f.pp)}</b></div>
+      ${st.ex.map(x=>{const e=EXTRAS.find(y=>y.id===x);return `<div class="li"><span>${e.n}</span><b>${plata(st.inv*e.pp)}</b></div>`}).join("")}
+      <div class="li tot"><span>Total</span><b>${plata(tot)}</b></div>
+      <div class="li sena"><span>Seña para reservar (30%)</span><b>${plata(sena)}</b></div></div>
+      <div class="lbl" style="margin-top:12px">Cómo pagás la seña</div>
+      <div class="seg" role="group" aria-label="Medio de pago"><button type="button" data-pg="mp" aria-pressed="true">Mercado Pago</button><button type="button" data-pg="tr" aria-pressed="false">Transferencia</button></div>
+      <p class="hint">El saldo se paga hasta 7 días antes del evento. Precios y seña de ejemplo.</p>`;
+    $$("[data-pg]").forEach(b=>b.onclick=()=>{$$("[data-pg]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+    cta.disabled=false; cta.textContent="Pagar seña de "+plata(sena);
+    cta.onclick=()=>{pagarSena(sena);st.paso=7;app();};
+  }
+  if(st.paso===7){
+    const t=tipo(st.tipo);
+    tit.textContent="Fecha confirmada";
+    body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>${cap1(corta(st.fecha))} es tuyo</h2>
+      <p>${t.n} · ${st.inv} invitados · ${st.h}</p>
+      <div class="wa"><small>Mensaje automático de EAT</small><div class="bubble">Recibimos la seña, gracias! El ${larga(st.fecha)} ya está reservado para ustedes. Diez días antes te pedimos la cantidad final de invitados.</div></div>
+      <p class="hint" style="margin-top:12px">En el panel de EAT el evento ya figura confirmado, con la seña cobrada.</p>
+      <button class="back" type="button" id="otro" style="margin-top:12px">Pedir otro presupuesto</button></div>`;
+    $("#otro").onclick=()=>{st={paso:1,tipo:null,inv:80,h:"Noche",fecha:null,mes:new Date(2027,0,1),fo:null,ex:[],datos:null};app();};
+  }
+  if(st.paso!==ultPaso){body.scrollTop=0;ultPaso=st.paso;}
+}
+function calc(){
+  const f=st.fo&&form(st.fo);
+  if(!f) return `<div class="calc"><span style="color:var(--muted)">Elegí un servicio y te calculamos los bocados para ${st.inv} invitados.</span></div>`;
+  if(!f.min) return `<div class="calc"><b>A medida</b>El chef arma la propuesta para ${st.inv} invitados.</div>`;
+  return `<div class="calc"><b>${(st.inv*f.min).toLocaleString("es-AR")} a ${(st.inv*f.max).toLocaleString("es-AR")} bocados</b>para ${st.inv} invitados, según la guía de EAT</div>`;
+}
+function registrar(){
+  const ev={k:st.fecha,t:st.tipo,nom:`${tipo(st.tipo).n} de ${st.datos.n.split(" ")[0]}`,inv:st.inv,est:"consulta",fo:st.fo,ex:[...st.ex],zona:st.datos.z,h:st.h,cli:st.datos.n,tel:st.datos.t,web:1,nueva:1,sena:false};
+  EV.push(ev); ultimo=ev;
+  $("#feed-vacio").hidden=true;
+  const d=document.createElement("div");d.className="notif nuevo";
+  d.innerHTML=`<small>Recién · desde la web</small><b>Presupuesto: ${tipo(st.tipo).n}</b>${cap1(corta(st.fecha))} · ${st.inv} invitados · ${esc(st.datos.z)}`;
+  $("#feed").insertBefore(d,$("#feed").children[1]);
+  pmes=new Date(deKey(st.fecha).getFullYear(),deKey(st.fecha).getMonth(),1); pdia=st.fecha;
+  todo();
+}
+function pagarSena(monto){
+  if(ultimo){ultimo.est="confirmado";ultimo.sena=true;ultimo.nueva=0;ultimo.montoSena=monto;}
+  const d=document.createElement("div");d.className="notif sena";
+  d.innerHTML=`<small>Recién · Plan completo</small><b>Seña recibida: ${plata(monto)}</b>${ultimo?esc(ultimo.nom)+" · "+cap1(corta(ultimo.k))+" confirmado":""}`;
+  $("#feed").insertBefore(d,$("#feed").children[1]);
+  todo();
+}
+
+// ---------- fechas en la página ----------
+let fmes=new Date(2027,0,1);
+function fechas(){
+  const m2=new Date(fmes.getFullYear(),fmes.getMonth()+1,1);
+  const bloque=(m,izq,der)=>`<div><div class="cal-h">${izq?`<button type="button" data-fm="-1" aria-label="Meses anteriores" ${fmes<=MIN_MES?"disabled":""}>‹</button>`:"<span></span>"}<b>${mesTit(m)}</b>${der?`<button type="button" data-fm="1" aria-label="Meses siguientes" ${m>=MAX_MES?"disabled":""}>›</button>`:"<span></span>"}</div>${calHTML(m,st.fecha,"pf")}</div>`;
+  $("#fechas").innerHTML=bloque(fmes,1,0)+bloque(m2,0,1);
+  if(innerWidth<=860){ // en celu, una sola grilla con las dos flechas
+    $("#fechas").innerHTML=`<div><div class="cal-h"><button type="button" data-fm="-1" aria-label="Mes anterior" ${fmes<=MIN_MES?"disabled":""}>‹</button><b>${mesTit(fmes)}</b><button type="button" data-fm="1" aria-label="Mes siguiente" ${fmes>=MAX_MES?"disabled":""}>›</button></div>${calHTML(fmes,st.fecha,"pf")}</div>`;
+  }
+  $$("#fechas [data-fm]").forEach(b=>b.onclick=()=>{const n=new Date(fmes.getFullYear(),fmes.getMonth()+(+b.dataset.fm),1);if(n<MIN_MES||n>MAX_MES)return;fmes=n;fechas();});
+  $$("#fechas [data-pf]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.pf; st.fecha=k; st.mes=new Date(deKey(k).getFullYear(),deKey(k).getMonth(),1);
+    if(st.paso>=5){st={paso:1,tipo:null,inv:80,h:"Noche",fecha:k,mes:st.mes,fo:null,ex:[],datos:null};}
+    st.paso=st.tipo?2:1; app(); fechas();
+    toast(`Elegiste el ${larga(k)}. Seguí el pedido en el celu.`);
+    $(".phone").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+let lastW=innerWidth; addEventListener("resize",()=>{if((lastW<=860)!==(innerWidth<=860)){lastW=innerWidth;fechas();}});
+
+// ---------- panel ----------
+let pmes=new Date(2027,0,1), pdia="2027-01-16", cfil="abiertas", pend=null;
+const ESTN={confirmado:"Confirmado",presupuesto:"Presupuesto enviado",consulta:"Consulta"};
+const TAGC={confirmado:"ok",presupuesto:"vence",consulta:"new"};
+function agenda(){
+  const y=pmes.getFullYear(), m=pmes.getMonth(), prim=new Date(y,m,1), off=(prim.getDay()+6)%7, dias=new Date(y,m+1,0).getDate();
+  $("#pm-tit").textContent=mesTit(pmes);
+  $("#pm-prev").disabled=pmes<=MIN_MES; $("#pm-next").disabled=pmes>=MAX_MES;
+  let h=["lun","mar","mié","jue","vie","sáb","dom"].map(x=>`<span class="dn">${x}</span>`).join("");
+  for(let i=0;i<off;i++) h+=`<span class="c vac"></span>`;
+  for(let dd=1;dd<=dias;dd++){
+    const k=`${y}-${pad(m+1)}-${pad(dd)}`, evs=EV.filter(e=>e.k===k), pas=deKey(k)<HOY, hoy=k===key(HOY), cer=CERR.has(k);
+    const vis=evs.slice(0,3);
+    h+=`<button type="button" class="c ${pas?"pas":""} ${hoy?"hoy":""} ${cer?"cerr":""}" data-pd="${k}" aria-pressed="${pdia===k}" aria-label="${larga(k)}, ${evs.length} eventos${cer?", cerrado":""}"><b><span>${dd}</span>${cer?'<span class="cerr-t">Cerrado</span>':""}</b>${vis.map(e=>`<span class="ch ${e.est}">${esc(e.nom)}</span>`).join("")}${evs.length>3?`<span class="ch mas">+${evs.length-3} más</span>`:""}</button>`;
+  }
+  $("#pmes").innerHTML=h;
+  $$("#pmes [data-pd]").forEach(b=>b.onclick=()=>{pdia=b.dataset.pd;$$("#pmes [data-pd]").forEach(x=>x.setAttribute("aria-pressed",x===b));detalle();if(innerWidth<=1100)$("#diadet").scrollIntoView({behavior:"smooth",block:"nearest"});});
+  const delMes=EV.filter(e=>{const d=deKey(e.k);return d.getFullYear()===y&&d.getMonth()===m;});
+  $("#k-mes").textContent=delMes.filter(e=>e.est!=="consulta").length;
+  $("#k-conf").textContent=delMes.filter(e=>e.est==="confirmado").length;
+  $("#k-pres").textContent=delMes.filter(e=>e.est==="presupuesto").length;
+  let ll=0; for(let dd=1;dd<=dias;dd++){const k=`${y}-${pad(m+1)}-${pad(dd)}`; if(deKey(k)>HOY&&estado(k)==="completa") ll++;}
+  $("#k-llenas").textContent=ll;
+  detalle();
+}
+function detalle(){
+  const k=pdia, evs=EV.filter(e=>e.k===k), cer=CERR.has(k), pas=deKey(k)<=HOY, n=evDia(k).length;
+  $("#diadet").innerHTML=`<h3>${cap1(larga(k))}</h3><p class="cap">${cer?"Cerrado: no aparece para pedir presupuesto.":pas?"Fecha pasada.":`${n} de ${CAP} lugares tomados · para los clientes figura ${estado(k)==="completa"?"completa":estado(k)==="pocas"?"con pocos lugares":"libre"}`}</p>
+    ${evs.length?evs.map(e=>`<div class="ev"><b>${esc(e.nom)}</b><small>${e.inv} invitados · ${e.h} · ${esc(e.zona)} · ${form(e.fo).n}</small><br><span class="tag ${TAGC[e.est]}">${ESTN[e.est]}</span>${e.web?' <span class="tag new">Desde la web</span>':""}</div>`).join(""):`<p class="cap">Sin eventos este día.</p>`}
+    ${pas?"":`<button type="button" class="act ${cer?"fill":""}" id="cerrar" style="margin-top:6px">${cer?"Abrir la fecha":"Cerrar la fecha"}</button>`}`;
+  const b=$("#cerrar"); if(b) b.onclick=()=>{cer?CERR.delete(k):CERR.add(k);todo();toast(cer?"Fecha abierta: ya aparece para pedir presupuesto.":"Fecha cerrada: para los clientes figura completa.");};
+}
+$("#pm-prev").onclick=()=>{const n=new Date(pmes.getFullYear(),pmes.getMonth()-1,1);if(n<MIN_MES)return;pmes=n;agenda();};
+$("#pm-next").onclick=()=>{const n=new Date(pmes.getFullYear(),pmes.getMonth()+1,1);if(n>MAX_MES)return;pmes=n;agenda();};
+
+// pedidos de ejemplo + los de la web
+const CONS0=[
+ {k:"2027-03-13",t:"casamiento",nom:"Casamiento de Carolina",inv:140,est:"consulta",fo:"ckp",zona:"Pilar",h:"Noche",cli:"Carolina Paz",cuando:"hoy 11:20",sena:false},
+ {k:"2027-01-21",t:"corporativo",nom:"Corporativo de Martín",inv:60,est:"consulta",fo:"ck",zona:"Vicente López",h:"Mediodía",cli:"Martín Acosta",cuando:"ayer 18:05",sena:false},
+ {k:"2027-02-06",t:"cumple",nom:"Cumpleaños de Silvia",inv:70,est:"presupuesto",fo:"ck",zona:"Nordelta",h:"Noche",cli:"Silvia Rossi",cuando:"12/12",sena:false}
+];
+CONS0.forEach(c=>{c.cons=1;EV.push(c);});
+function pedidos(){
+  const lista=EV.filter(e=>e.cons||e.web).sort((a,b)=>(b.web||0)-(a.web||0));
+  $("#b-cons").textContent=lista.filter(e=>e.est==="consulta").length||"";
+  const ver=lista.filter(e=>cfil==="todas"||e.est!=="confirmado");
+  $("#rows-cons").innerHTML=ver.length?ver.map(e=>{const i=EV.indexOf(e);return `<div class="row ${e.est==="consulta"?"nueva":""}"><div><b>${esc(e.cli)}</b><small>${tipo(e.t).n} · ${cap1(corta(e.k))} · ${e.h} · ${esc(e.zona)}${e.web?" · recién, desde la web":e.cuando?" · "+e.cuando:""}</small></div><span class="monto">${e.inv} invitados · ${form(e.fo).n.replace("Cocktail + plato principal","Cocktail + principal")}</span><span class="tag ${TAGC[e.est]}">${ESTN[e.est]}</span><span class="acts2">${e.est==="consulta"?`<button class="act fill" type="button" data-resp="${i}">Responder</button>`:e.est==="presupuesto"?`<button class="act fill" type="button" data-conf="${i}">Pasar a confirmado</button>`:`<button class="act" type="button" data-verag="${i}">Ver en la agenda</button>`}</span></div>`}).join(""):`<div class="vacia">No hay pedidos abiertos.</div>`;
+  $$("[data-resp]").forEach(b=>b.onclick=()=>abrir("resp",EV[+b.dataset.resp]));
+  $$("[data-conf]").forEach(b=>b.onclick=()=>{const e=EV[+b.dataset.conf];if(evDia(e.k).filter(x=>x!==e).length>=CAP&&!confirm("Ese día ya tiene "+CAP+" eventos. Confirmar igual?"))return;e.est="confirmado";todo();toast(`${e.nom} quedó confirmado en la agenda del ${corta(e.k)}.`);});
+  $$("[data-verag]").forEach(b=>b.onclick=()=>{const e=EV[+b.dataset.verag];pmes=new Date(deKey(e.k).getFullYear(),deKey(e.k).getMonth(),1);pdia=e.k;seccion("agenda");agenda();window.scrollTo({top:0,behavior:"smooth"});});
+}
+$$("#cchips button").forEach(b=>b.onclick=()=>{cfil=b.dataset.cf;$$("#cchips button").forEach(x=>x.setAttribute("aria-pressed",x===b));pedidos();});
+
+// señas (plan completo)
+function senas(){
+  const fut=EV.filter(e=>e.est==="confirmado"&&deKey(e.k)>HOY&&!e.saldo).sort((a,b)=>a.k.localeCompare(b.k));
+  const sen=fut.filter(e=>e.sena), sin=fut.filter(e=>!e.sena);
+  const tot=e=>precio(e);
+  $("#k-sena").textContent=plata(sen.reduce((s,e)=>s+(e.montoSena||tot(e)*.3),0));
+  $("#k-sinsena").textContent=sin.length;
+  $("#k-saldo").textContent=plata(sen.reduce((s,e)=>s+tot(e)-(e.montoSena||tot(e)*.3),0));
+  const sem=new Date(2026,11,22);
+  $("#k-prox").textContent=sen.filter(e=>{const v=deKey(e.k);v.setDate(v.getDate()-7);return v<=sem;}).length;
+  $("#b-senas").textContent=sin.length||"";
+  const vis=[...sin,...sen].slice(0,12);
+  $("#rows-senas").innerHTML=vis.map(e=>{const i=EV.indexOf(e),t=tot(e),s=e.montoSena||t*.3;return `<div class="row"><div><b>${esc(e.nom)}</b><small>${cap1(corta(e.k))} · ${e.inv} invitados · total ${plata(t)}</small></div><span class="monto">${e.sena?"Saldo "+plata(t-s):"Seña "+plata(s)}</span>${e.sena?'<span class="tag ok">Seña pagada</span>':'<span class="tag debe">Sin seña</span>'}<span class="acts2">${e.sena?`<button class="act" type="button" data-sal="${i}">Recordar saldo</button>`:`<button class="act" type="button" data-rec="${i}">Mandar link</button><button class="act fill" type="button" data-pay="${i}">Pagó</button>`}</span></div>`}).join("")+(fut.length>12?`<div class="vacia">y ${fut.length-12} eventos más hasta marzo</div>`:"");
+  $$("[data-rec]").forEach(b=>b.onclick=()=>abrir("sena",EV[+b.dataset.rec]));
+  $$("[data-sal]").forEach(b=>b.onclick=()=>abrir("saldo",EV[+b.dataset.sal]));
+  $$("[data-pay]").forEach(b=>b.onclick=()=>{const e=EV[+b.dataset.pay];e.sena=true;todo();toast(`Seña de ${e.nom} registrada.`);});
+  const ej=sen.find(e=>e.t==="casamiento")||sen[0];
+  if(ej){const d=deKey(ej.k);d.setDate(d.getDate()-10);$("#av-dia").textContent=`${d.getDate()} de ${MESES[d.getMonth()]}`;
+  $("#av-prev").textContent=`Hola ${ej.cli}! Faltan 10 días para el ${tipo(ej.t).n.toLowerCase()} del ${corta(ej.k)}. Nos confirmás la cantidad final de invitados? Hoy tenemos ${ej.inv}. Gracias!`;}
+}
+$$("[data-tog]").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);toast(on?"Aviso activado. Sale solo en la fecha indicada.":"Aviso desactivado.");});
+
+function abrir(tipoM,e){
+  pend={tipoM,e}; const nom=esc(String(e.cli).split(" ")[0]), t=precio(e);
+  const T={resp:"Responder el pedido",sena:"Mandar el link de la seña",saldo:"Recordar el saldo"};
+  $("#m-t").textContent=T[tipoM];
+  $("#m-para").textContent=`Para ${e.cli}${e.tel?" · "+e.tel:""}`;
+  $("#m-msg").innerHTML=tipoM==="resp"
+   ?`Hola ${nom}! Gracias por escribirnos. El ${larga(e.k)} lo tenemos libre. Te paso el presupuesto para ${e.inv} invitados, ${form(e.fo).n.toLowerCase()}, en ${esc(e.zona)}. Cualquier duda lo charlamos!`
+   :tipoM==="sena"?`Hola ${nom}! Para reservar el ${corta(e.k)} la seña es de ${plata(t*.3)}. Te dejo el link de pago. Gracias!`
+   :`Hola ${nom}! Falta poco para el ${corta(e.k)}. Te recordamos que el saldo es de ${plata(t-(e.montoSena||t*.3))}. Gracias!`;
+  $("#modal").classList.add("on"); $("#m-ok").focus();
+}
+const cerrar=()=>$("#modal").classList.remove("on");
+$("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerrar()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+$("#m-ok").onclick=()=>{cerrar();
+  if(pend&&pend.tipoM==="resp"){pend.e.est="presupuesto";pend.e.nueva=0;}
+  toast("Se abre WhatsApp con el mensaje escrito y lo mandás con un toque. En este ejemplo no se envía."); todo();};
+
+function todo(){agenda();pedidos();senas();fechas();}
+function vista(v){$$(".switch button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("#v-clientes").hidden=v!=="clientes";$("#v-panel").hidden=v!=="panel";window.scrollTo({top:0});}
+$$(".switch button").forEach(b=>b.onclick=()=>vista(b.dataset.v));
+$("[data-ir-panel]").onclick=()=>vista("panel");
+function seccion(p){$$(".side button").forEach(x=>x.setAttribute("aria-current",x.dataset.p===p));["agenda","cons","senas","avisos"].forEach(q=>$("#p-"+q).hidden=q!==p);}
+$$(".side button").forEach(b=>b.onclick=()=>seccion(b.dataset.p));
+$("[data-ir-avisos]").onclick=()=>{seccion("avisos");window.scrollTo({top:0,behavior:"smooth"});};
+
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3400);}
+app();todo();
+</script>
+</body>
+</html>
