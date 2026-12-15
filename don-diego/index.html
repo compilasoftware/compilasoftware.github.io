@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudanzas Don Diego · Reservá tu mudanza online (ejemplo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#36a9e6">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#36a9e6; --sky-2:#1577b4; --sky-3:#0f5a8a; --sky-l:#dcf0fb; --sky-ll:#eef8fe; --sky-lll:#f7fbfe;
+  --pink:#f08ab4; --pink-2:#c93d7a; --pink-l:#fde6f0;
+  --navy:#1b2546; --navy-2:#2a3561;
+  --sand:#efe3c9;
+  --paper:#ffffff; --bg:#f4f7fa; --line:#dfe6ec; --ink:#1b2333; --muted:#566070; --soft:#8a93a1;
+  --ok:#137a43; --ok-bg:#dcf3e5; --warn:#8a5300; --warn-bg:#fdefd2; --bad:#b4282f; --bad-bg:#fde4e4; --info:#5b3fa8; --info-bg:#ece6fa;
+  --wa:#d9fdd3;
+  --logo:"Fredoka",system-ui,sans-serif;
+  --d:"Outfit",system-ui,sans-serif;
+  --s:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--s);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--d);font-weight:800;color:var(--navy);margin:0;letter-spacing:-.02em}
+.ej{display:inline-block;font:700 10.5px/1 var(--s);letter-spacing:.03em;background:var(--warn-bg);color:var(--warn);padding:4px 7px;border-radius:6px;vertical-align:middle}
+[hidden]{display:none!important}
+.tag-x{display:inline-block;font-size:12.5px;font-weight:800;color:var(--info);background:var(--info-bg);border-radius:8px;padding:5px 10px;margin-bottom:12px}
+.tag-x.ini{color:var(--ok);background:var(--ok-bg)}
+.plan-av{background:var(--info-bg);color:#3b2a70;border:1px solid #d8cdf3;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:20px;max-width:820px}
+.plan-av b{color:var(--info)}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo .ico{flex:0 0 42px;height:42px;border-radius:13px;background:var(--sky);display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.logo .ico svg{width:34px;height:34px}
+.logo .txt{display:flex;flex-direction:column;line-height:1}
+.logo .txt small{font:800 10.5px/1 var(--d);letter-spacing:.18em;color:var(--pink-2)}
+.logo .txt b{font:700 22px/1.05 var(--logo);color:var(--navy);letter-spacing:.01em;white-space:nowrap}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.top .base{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:500;border-left:1px solid var(--line);padding-left:12px;margin-left:2px}
+.lft{display:flex;align-items:center;gap:10px;min-width:0}
+.switch{display:flex;background:var(--sky-ll);border-radius:999px;padding:4px;flex:0 0 auto}
+.switch button{border:0;background:transparent;color:var(--muted);padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;line-height:1.15}
+.switch button small,.side button small{display:block;font-size:10.5px;font-weight:600;opacity:.75;line-height:1.1;margin-top:1px}
+.switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.nota-ej{background:var(--navy);color:#d6dcef;font-size:13px}
+.nota-ej .wrap{padding-block:8px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#d7eefb 0%,#eaf6fd 55%,var(--bg) 100%);padding:52px 0 70px;overflow:hidden;position:relative;isolation:isolate}
+.nube{position:absolute;z-index:-1;background:#fff;border-radius:999px;opacity:.85}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.n1{width:190px;height:46px;left:4%;top:38px}.n1::before{width:80px;height:80px;left:28px;top:-40px}.n1::after{width:60px;height:60px;left:92px;top:-26px}
+.n2{width:150px;height:38px;right:6%;top:70px}.n2::before{width:64px;height:64px;left:24px;top:-32px}.n2::after{width:46px;height:46px;left:78px;top:-20px}
+.n3{width:120px;height:30px;right:30%;bottom:60px;opacity:.6}.n3::before{width:50px;height:50px;left:20px;top:-25px}.n3::after{width:36px;height:36px;left:62px;top:-15px}
+.arco{position:absolute;z-index:-1;left:50%;top:50%;width:780px;transform:translate(-50%,-38%);opacity:.16;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 350px minmax(0,290px);gap:40px;align-items:center}
+.hero-grid > *{min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-2);margin-bottom:18px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(240,138,180,.25)}
+.hero h1{font-size:clamp(36px,4.4vw,58px);line-height:1;max-width:11ch;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--sky-2)}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:38ch;margin:18px 0 0}
+.hero ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;font-size:15px;color:var(--navy-2)}
+.hero li{display:flex;gap:10px;align-items:flex-start}
+.hero li svg{flex:0 0 18px;margin-top:3px;color:var(--pink-2)}
+.nota-g{margin-top:26px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.nota-g b{font:800 36px/1 var(--d);color:var(--navy);letter-spacing:-.03em}
+.stars{color:#f2b51d;letter-spacing:1px;font-size:14px}
+
+.phone{width:350px;max-width:100%;margin:0 auto;background:#10162b;border-radius:44px;padding:10px;box-shadow:0 34px 80px -26px rgba(27,37,70,.55),0 0 0 1px rgba(255,255,255,.1)}
+.screen{aspect-ratio:9/16;background:var(--paper);color:var(--ink);border-radius:35px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:12px;font-weight:700}
+.sbar i{width:86px;height:22px;background:#10162b;border-radius:12px;display:block}
+.apphead{padding:6px 18px 11px;border-bottom:1px solid var(--line)}
+.apphead .who{display:flex;align-items:center;gap:7px;color:var(--soft);font-size:12px}
+.apphead .who span.mi{width:18px;height:18px;border-radius:5px;background:var(--sky);display:grid;place-items:center}
+.apphead .who span.mi svg{width:15px;height:15px}
+.apphead h2{font-size:21px;line-height:1.1;margin-top:3px}
+.prog{display:flex;gap:4px;margin-top:9px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--sky)}
+.appbody{flex:1;overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch;min-height:0}
+.appfoot{padding:11px 14px 14px;border-top:1px solid var(--line);background:var(--paper)}
+.back{border:0;background:none;color:var(--sky-2);font-weight:700;font-size:13px;padding:0;margin-bottom:8px}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:4px 2px 7px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.cats button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.cats button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt{width:100%;text-align:left;display:block;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:7px}
+.opt[aria-pressed="true"]{border-color:var(--sky-2);box-shadow:inset 0 0 0 1px var(--sky-2);background:var(--sky-ll)}
+.opt[disabled]{opacity:.5;cursor:not-allowed}
+.opt .linea{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.opt b{font-size:15px;color:var(--navy);line-height:1.25}
+.opt .pr{font:800 15px/1.2 var(--d);color:var(--sky-2);white-space:nowrap}
+.opt small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.opt .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--navy-2);background:var(--sky-ll);border-radius:7px;padding:3px 7px;white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.opt[aria-pressed="true"] .chip{background:#fff}
+.dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.dia-b{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 4px;text-align:center}
+.dia-b small{display:block;font-size:11px;color:var(--soft);font-weight:600}
+.dia-b b{display:block;font:700 16px/1.15 var(--d);color:var(--navy)}
+.dia-b em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--ok)}
+.dia-b em.poco{color:var(--warn)}
+.dia-b[aria-pressed="true"]{border-color:var(--sky-2);box-shadow:inset 0 0 0 1px var(--sky-2);background:var(--sky-ll)}
+.dia-b[disabled]{opacity:.5;cursor:not-allowed}
+.dia-b[disabled] em{color:var(--bad)}
+.lugares{font-size:12px;font-weight:700;white-space:nowrap}
+.lugares.ok{color:var(--ok)}.lugares.no{color:var(--bad)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 2px 0}
+.hint.izaje{background:var(--pink-l);color:#7d1f48;border-radius:10px;padding:8px 10px;margin:0 0 10px}
+.field{display:grid;gap:5px;margin-bottom:11px;font-size:13px;font-weight:600;color:var(--navy)}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-weight:400;font-size:15px;min-height:44px;width:100%}
+.field textarea{min-height:60px;resize:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.amb{border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:8px;background:#fff}
+.amb.tiene{border-color:#bfe2f6;background:var(--sky-lll)}
+.amb-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.amb-h b{font-size:14px;color:var(--navy)}
+.amb-h small{font-size:11.5px;color:var(--ok);font-weight:700}
+.amb-acts{display:flex;gap:6px;margin-top:8px}
+.amb-acts button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 6px;font-size:12.5px;font-weight:700;color:var(--sky-3);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.amb-acts button svg{width:15px;height:15px}
+.amb textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;min-height:54px;resize:none;background:#fff}
+.thumbs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.th{width:46px;height:46px;border-radius:9px;overflow:hidden;background:var(--sky-l);display:grid;place-items:center;position:relative;flex:0 0 46px}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th svg{width:28px;height:28px;color:var(--navy-2)}
+.th .pl{position:absolute;inset:auto 3px 3px auto;background:rgba(0,0,0,.55);color:#fff;font-size:9px;font-weight:700;border-radius:4px;padding:1px 3px}
+.ejemplo-b{width:100%;border:1px dashed #9fd2f0;background:var(--sky-ll);border-radius:12px;padding:9px;font-size:13px;font-weight:700;color:var(--sky-3);margin-bottom:10px}
+.mini-res{background:var(--sky-ll);border-radius:14px;padding:10px 13px;font-size:13px;margin-top:4px}
+.mini-res div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.mini-res span{color:var(--muted);flex:0 0 auto}
+.mini-res b{text-align:right;color:var(--navy)}
+.mini-res .tot{border-top:1px solid #c9e4f5;margin-top:5px;padding-top:7px}
+.mini-res .tot b{font:800 16px var(--d)}
+.mini-res .sena b{color:var(--pink-2);font:800 16px var(--d)}
+.pago{display:grid;gap:6px;margin-top:10px}
+.pago .opt{padding:9px 12px;margin:0}
+.alias{font:700 14px var(--s);color:var(--navy);background:#fff;border:1px dashed #9fd2f0;border-radius:9px;padding:6px 9px;margin-top:6px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.cta{width:100%;border:0;border-radius:14px;background:var(--sky-2);color:#fff;font-weight:700;font-size:15px;min-height:50px}
+.cta[disabled]{background:#e3e9ee;color:#8c97a3;cursor:not-allowed}
+.done{text-align:center;padding-top:6px}
+.check{width:58px;height:58px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
+.done h2{font-size:22px}
+.done p{color:var(--muted);font-size:13.5px;margin:6px 0 12px}
+.wa{background:#efeae2;border-radius:16px;padding:12px;text-align:left}
+.wa small{display:block;font-size:11px;color:#7c837f;margin-bottom:6px}
+.bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:9px 11px;font-size:13px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bubble.out{background:var(--wa);border-radius:12px 12px 4px 12px;margin-left:10px}
+
+.recibe h3{font-size:21px}
+.recibe > p{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.feed{display:grid;gap:10px}
+.notif{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--muted);box-shadow:0 6px 20px -14px rgba(27,37,70,.35)}
+.notif b{color:var(--navy);display:block}
+.notif small{color:var(--soft);font-size:12px}
+.notif.nuevo{background:var(--navy);border-color:var(--navy);color:#d6dcef;animation:entra .5s ease}
+.notif.nuevo b{color:#fff}
+.notif.nuevo small{color:#a9b4d6}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.vacio{color:var(--soft);font-size:14px;border:1px dashed #b9cfe0;border-radius:16px;padding:14px}
+
+/* secciones */
+section.s{padding:84px 0}
+.s-head{max-width:720px;margin-bottom:32px}
+.s-head h2{font-size:clamp(27px,3.2vw,42px);line-height:1.06;letter-spacing:-.03em}
+.s-head p{color:var(--muted);font-size:17px;margin:12px 0 0}
+.catg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cat{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:0;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
+.cat:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(27,37,70,.4)}
+.cat .ft{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover;display:block;background:var(--sky-l)}
+.cat .cb{padding:16px 16px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cat .num{font:700 11.5px/1 var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-2)}
+.cat h3{font-size:19px;line-height:1.15;margin-top:6px}
+.cat .ds{font-size:14px;color:var(--muted);line-height:1.4}
+.cat .precio{font:800 30px/1 var(--d);color:var(--navy);letter-spacing:-.02em;margin:14px 0 2px}
+.cat .precio small{font:600 12px var(--s);color:var(--soft);letter-spacing:0;display:block;margin-top:4px}
+.cat dl{margin:10px 0 0;display:grid;gap:6px;font-size:13.5px}
+.cat dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}
+.cat dt{color:var(--soft)}
+.cat dd{margin:0;color:var(--navy);font-weight:600;text-align:right}
+.cat em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--sky-2);margin-top:auto;padding-top:14px}
+.vip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.vip .v{display:flex;gap:6px}
+.vip .v span{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:800 20px var(--logo);color:var(--navy);background:#f6d743;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}
+.vip .v span:nth-child(2){background:#8fd3f5}.vip .v span:nth-child(3){background:#f7b2cf}
+.vip p{margin:0;color:var(--muted);font-size:15px}
+.vip p b{color:var(--navy)}
+.pie-g{margin-top:12px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.cols > div{padding:28px}
+.cols > div + div{background:var(--navy);color:#d6dcef}
+.cols h3{font-size:21px;margin-bottom:14px}
+.cols > div + div h3{color:#fff}
+.cols ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
+.cols li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.cols li::before{content:"–";color:var(--soft)}
+.cols > div + div li::before{content:"✓";color:var(--pink);font-weight:700}
+.cols q{font-style:italic;color:var(--navy-2)}
+
+/* plan completo */
+.completo{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.aviso-grid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:56px;align-items:center}
+.wa-scr{background:#efeae2}
+.wa-top{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#fff;border-bottom:1px solid #e6e1d9}
+.wa-top .av{width:34px;height:34px;border-radius:50%;background:var(--sky);display:grid;place-items:center;flex:0 0 34px}
+.wa-top .av svg{width:27px;height:27px}
+.wa-top b{display:block;font-size:14.5px;line-height:1.2;color:#111}
+.wa-top small{font-size:11.5px;color:#667}
+.chat{flex:1;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px;min-height:0;
+  background-color:#efeae2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.chat .fecha{align-self:center;background:#fff;color:#667;font-size:11px;font-weight:600;border-radius:7px;padding:3px 9px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.chat .bubble{max-width:88%;font-size:13px}
+.chat .bubble.out{align-self:flex-end;margin-left:0}
+.chat .hora{display:block;text-align:right;font-size:10px;color:#8a918c;margin-top:2px}
+.chat .auto{display:inline-block;font-size:10px;font-weight:700;color:var(--sky-2);margin-bottom:3px;letter-spacing:.02em}
+.qr{display:grid;gap:5px;max-width:88%}
+.qr button{border:0;background:#fff;border-radius:10px;padding:9px;font-weight:700;font-size:13px;color:#027eb5;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.qr button[disabled]{color:#9aa;cursor:default}
+.mp{display:flex;align-items:center;gap:9px;background:#f2f8fd;border-radius:8px;padding:8px;margin:6px 0 2px}
+.mp i{flex:0 0 30px;height:30px;border-radius:50%;background:#00b1ea;color:#fff;font:800 10px/30px var(--s);text-align:center;font-style:normal}
+.mp b{font-size:12.5px;display:block;line-height:1.2}
+.mp small{font-size:11px;color:#778}
+.pasos{display:grid;gap:14px;margin-top:26px;counter-reset:p}
+.paso{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.paso::before{counter-increment:p;content:counter(p);width:40px;height:40px;border-radius:12px;background:var(--info-bg);color:var(--info);display:grid;place-items:center;font:800 17px var(--d)}
+.paso b{display:block;font-size:16px;color:var(--navy)}
+.paso span{color:var(--muted);font-size:15px}
+.mas{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.mas span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--navy);font-weight:600}
+
+/* quienes */
+.sede{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fotos figure{margin:0;border-radius:18px;overflow:hidden;background:var(--sky-l);position:relative}
+.fotos figure:first-child{grid-column:1/-1}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.fotos figure:first-child img{aspect-ratio:16/9}
+.fotos figcaption{position:absolute;left:10px;bottom:10px;background:rgba(27,37,70,.78);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:4px 8px}
+.sede h2{font-size:clamp(27px,3.2vw,42px);line-height:1.06;letter-spacing:-.03em}
+.sede dl{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.sede dt{font-size:13px;color:var(--soft)}
+.sede dd{margin:2px 0 0;font-size:16px;color:var(--navy);font-weight:600;line-height:1.35}
+.resenas{display:grid;gap:10px;margin-top:22px}
+.resena{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;color:var(--navy-2)}
+.resena small{display:block;color:var(--soft);font-size:12.5px;margin-top:4px}
+.cierre{text-align:center;padding:76px 0}
+.cierre h2{font-size:clamp(28px,3.2vw,42px);max-width:20ch;margin:0 auto;letter-spacing:-.03em}
+.cierre button{margin-top:22px;border:0;background:var(--navy);color:#fff;border-radius:999px;padding:14px 26px;font-weight:700}
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* panel */
+.panel{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 100px)}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:22px 14px}
+.side h3{font-size:16px;padding:0 10px;margin-bottom:12px}
+.side button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:transparent;border-radius:10px;padding:10px;font-weight:600;font-size:14px;color:var(--muted);text-align:left}
+.side button[aria-current="true"]{background:var(--sky-ll);color:var(--sky-3)}
+.side button.pc small{color:var(--info);opacity:1}
+.badge{background:var(--pink-2);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:2px 7px;min-width:20px;text-align:center}
+.badge:empty{display:none}
+.pmain{padding:26px 28px 60px;min-width:0}
+.pmain h2{font-size:30px}
+.pmain .sub{color:var(--muted);margin:4px 0 22px;max-width:780px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:800 30px/1.1 var(--d);color:var(--navy);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.daybar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.daybar button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;text-align:center;min-width:66px}
+.daybar button small{display:block;font-size:11.5px;color:var(--soft);font-weight:600}
+.daybar button b{font:800 16px var(--d);color:var(--navy)}
+.daybar button em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--sky-2)}
+.daybar button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.daybar button[aria-pressed="true"] *{color:#fff}
+.lane{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.lane-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.lane-h h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.lane-h h3 svg{width:22px;height:22px;color:var(--sky-2)}
+.tl{position:relative;height:34px;background:repeating-linear-gradient(90deg,var(--bg) 0,var(--bg) calc(100%/13 - 1px),var(--line) calc(100%/13 - 1px),var(--line) calc(100%/13));border-radius:9px;margin-bottom:4px;overflow:hidden}
+.tl .bl{position:absolute;top:3px;bottom:3px;border-radius:7px;background:var(--sky);color:#fff;font-size:11.5px;font-weight:700;padding:0 7px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;border:0;text-align:left}
+.tl .bl.pend{background:repeating-linear-gradient(45deg,var(--pink),var(--pink) 6px,#f39cc0 6px,#f39cc0 12px)}
+.tl .bl.cerrado{background:#cfd6dd;color:#5d6773}
+.tl-h{position:relative;height:14px;font-size:10.5px;color:var(--soft);font-weight:600;margin-bottom:12px}
+.tl-h span{position:absolute;top:0;transform:translateX(-50%)}
+.tl-h span:first-child{transform:none}.tl-h span:last-child{transform:translateX(-100%)}
+.muds{display:grid;gap:10px}
+.mud{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:14px;padding:12px 14px;background:#fff}
+.mud.pend{border-left-color:var(--pink)}
+.mud.nueva{background:var(--sky-lll);animation:entra .5s ease}
+.mud .h{font:800 17px/1.05 var(--d);color:var(--navy)}
+.mud .h small{display:block;font:600 11px var(--s);color:var(--soft);margin-top:3px}
+.mud b{font-size:15.5px;color:var(--navy)}
+.mud .d{font-size:13.5px;color:var(--muted);line-height:1.4}
+.mud .t{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mud .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;display:inline-block}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.new{background:var(--pink-2);color:#fff}.tag.pk{background:var(--pink-l);color:#8b2353}.tag.info{background:var(--info-bg);color:var(--info)}.tag.gr{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.act{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--sky-3);white-space:nowrap}
+.act.fill{background:var(--sky-2);color:#fff;border-color:var(--sky-2)}
+.act.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.act.blue{background:var(--info);border-color:var(--info);color:#fff}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 170px 230px;gap:14px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:15px;color:var(--navy)}
+.row small{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}
+.row .r{justify-self:end;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.row.nueva{background:var(--sky-lll)}
+.row-h{background:var(--bg);font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;padding-block:9px}
+.vacia{padding:18px 16px;color:var(--muted);font-size:14px}
+.precios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.pc-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.pc-card h3{font-size:17px}
+.pc-card > small{display:block;color:var(--muted);font-size:13px;margin:2px 0 12px}
+.pc-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pc-f label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.pc-f input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px;font-weight:700;color:var(--navy);width:100%;min-height:42px}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:700}
+.money input{padding-left:22px}
+.cupo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.cupo button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--sky-3);padding:0}
+.cupo b{min-width:18px;text-align:center;color:var(--navy);font-size:16px}
+.pc-sena{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:26px}
+.pc-sena p{margin:0;color:var(--muted);font-size:14px;flex:1;min-width:220px}
+.dispo{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dr{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line)}
+.dr:last-child{border-bottom:0}
+.dr b{font:700 15px var(--d);color:var(--navy)}
+.tg{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.tg button{width:44px;height:26px;border-radius:999px;border:0;background:#cfd6dd;position:relative;padding:0;flex:0 0 44px}
+.tg button::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.tg button[aria-pressed="true"]{background:var(--sky-2)}
+.tg button[aria-pressed="true"]::after{left:21px}
+.h3s{font-size:19px;margin:0 0 10px}
+
+.modal{position:fixed;inset:0;background:rgba(27,37,70,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.on{display:flex}
+.modal .card{max-width:430px;width:100%;background:#fff;border-radius:22px;padding:22px;max-height:calc(100vh - 32px);overflow-y:auto}
+.modal h3{font-size:20px;margin-bottom:12px}
+.modal .acts{display:flex;gap:8px;margin-top:14px}
+.modal .acts button{flex:1;min-height:46px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--sky-3)}
+.modal .acts button.fill{background:var(--sky-2);color:#fff;border-color:var(--sky-2)}
+.modal .card.ficha{max-width:620px;padding:0}
+.fi-h{padding:20px 22px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.fi-h h3{margin:0 0 4px}
+.fi-h p{margin:0;color:var(--muted);font-size:14px}
+.x{border:0;background:var(--bg);width:36px;height:36px;border-radius:10px;font-size:20px;line-height:1;color:var(--muted);flex:0 0 36px}
+.fi-b{padding:16px 22px 22px;display:grid;gap:16px}
+.fi-dirs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fi-dir{border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.fi-dir small{display:block;font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.fi-dir b{display:block;font-size:15px;color:var(--navy);margin-top:3px;line-height:1.3}
+.fi-dir span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.fi-dir .tag{margin-top:7px}
+.fi-sec h4{margin:0 0 8px;font:700 13px var(--s);color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.fi-amb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.fi-amb b{font-size:14.5px;color:var(--navy)}
+.fi-amb p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.fi-amb .thumbs .th{width:58px;height:58px;flex-basis:58px}
+.fi-plata{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fi-plata div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.fi-plata small{display:block;font-size:12px;color:var(--soft)}
+.fi-plata b{font:800 18px var(--d);color:var(--navy)}
+.fi-acts{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 350px}
+  .recibe{grid-column:1/-1}
+  .feed{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .catg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  .row .r{grid-column:1/-1;justify-self:start;justify-content:flex-start}
+  .row-h{display:none}
+}
+@media (max-width:860px){
+  .hero{padding:32px 0 48px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .arco{width:520px;transform:translate(-50%,-10%)}
+  .cols,.sede,.aviso-grid{grid-template-columns:1fr}
+  .aviso-grid{gap:34px}
+  .aviso-grid .phone{order:2}
+  .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .side h3{display:none}
+  .side button{padding:8px 10px;background:var(--bg)}
+  .pmain{padding:22px 16px 60px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi b{font-size:24px}
+  .mud{grid-template-columns:62px minmax(0,1fr)}
+  .mud .acts{grid-column:1/-1;justify-content:flex-start}
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row > :nth-child(2){grid-column:1/-1;order:3}
+  .row .r{order:4}
+  .precios{grid-template-columns:1fr}
+  .dr{grid-template-columns:1fr 1fr;row-gap:8px}
+  .dr b{grid-column:1/-1}
+  section.s{padding:58px 0}
+  .vip{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .catg{grid-template-columns:1fr}
+  .sede dl{grid-template-columns:1fr}
+  .fi-dirs,.fi-plata{grid-template-columns:1fr}
+  .top .base{display:none}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .logo .ico{flex-basis:36px;height:36px}
+  .logo .ico svg{width:29px;height:29px}
+  .logo .txt b{font-size:18px}
+  .switch button{padding:7px 11px;font-size:13px}
+  .switch .lg{display:none}
+  .phone{padding:8px;border-radius:40px}
+  .screen{border-radius:32px}
+  .pc-f{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arco" viewBox="0 0 48 48"><g fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M8 33a16 16 0 0 1 32 0" stroke="#ef5350"/><path d="M11.6 33a12.4 12.4 0 0 1 24.8 0" stroke="#f7a531"/><path d="M15.2 33a8.8 8.8 0 0 1 17.6 0" stroke="#f6d743"/><path d="M18.8 33a5.2 5.2 0 0 1 10.4 0" stroke="#5cc46f"/></g><path d="M4.5 37.5a5 5 0 0 1 5-5 6.2 6.2 0 0 1 11.6 1.6 3.9 3.9 0 0 1-.6 7.6H8.6a4.1 4.1 0 0 1-4.1-4.2z" fill="#fff"/><path d="M27 38a4.2 4.2 0 0 1 4.2-4.2 5.3 5.3 0 0 1 9.8 1.4 3.4 3.4 0 0 1-.4 6.8H30.4A3.4 3.4 0 0 1 27 38z" fill="#fff"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5V7.5a1.5 1.5 0 0 1 1.5-1.5h10.5v10.5"/><path d="M14.5 9h3.6l3.4 3.8v3.7h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 16.5h6"/></g></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 16.5V5h13v11.5"/><path d="M14.5 9h4l3.5 3.8v3.7h-2"/><circle cx="6" cy="17.3" r="1.8"/><circle cx="17.5" cy="17.3" r="1.8"/><path d="M8 16.5h7.6"/><path d="M1.5 9h13"/></g></symbol>
+  <symbol id="i-pers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3"/><circle cx="17.2" cy="9" r="2.4"/><path d="M16.8 14.4c2.3.2 3.8 1.8 4.2 4.4"/></g></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="m-sofa" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 14v-3a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3"/><path d="M4 22v-6a2 2 0 0 1 4 0v2h16v-2a2 2 0 0 1 4 0v6z"/><path d="M7 22v3M25 22v3"/></g></symbol>
+  <symbol id="m-cama" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9v16M28 18v7M4 21h24v-3a3 3 0 0 0-3-3H14v6"/><rect x="6.5" y="12.5" width="5" height="3.5" rx="1.5"/></g></symbol>
+  <symbol id="m-heladera" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="4" width="14" height="24" rx="2"/><path d="M9 13h14M12.5 8v2.5M12.5 16.5v4"/></g></symbol>
+  <symbol id="m-caja" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 11l11-5 11 5v12l-11 5-11-5z"/><path d="M5 11l11 5 11-5M16 16v12"/></g></symbol>
+  <symbol id="m-mesa" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h24M7 12v13M25 12v13M7 18h18"/></g></symbol>
+  <symbol id="m-lavarropas" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="5" width="18" height="22" rx="2"/><circle cx="16" cy="17" r="5.5"/><path d="M7 10h18"/></g></symbol>
+  <symbol id="m-placard" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="20" height="24" rx="1.5"/><path d="M16 4v24M13 15v3M19 15v3"/></g></symbol>
+  <symbol id="m-tele" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="15" rx="1.5"/><path d="M12 26h8M16 22v4"/></g></symbol>
+  <symbol id="m-bici" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="20" r="5"/><circle cx="24" cy="20" r="5"/><path d="M8 20l5-9h7l4 9M13 11l3 9h-8M19 8h3"/></g></symbol>
+  <symbol id="m-planta" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h12l-2 8h-8z"/><path d="M16 20v-6M16 14c0-4 3-7 7-7 0 4-3 7-7 7zM16 16c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="lft">
+      <a class="logo" href="#" aria-label="Mudanzas Don Diego"><span class="ico"><svg aria-hidden="true"><use href="#arco"/></svg></span><span class="txt"><small>MUDANZAS</small><b>DON DIEGO</b></span></a>
+      <span class="base">Base Tigre · Rincón de Milberg</span>
+    </div>
+    <div class="switch" role="group" aria-label="Cambiar vista">
+      <button type="button" data-v="clientes" aria-pressed="true">Clientes<small>Plan Inicial</small></button>
+      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de Diego</span><small>Inicial y completo</small></button>
+    </div>
+  </div>
+</header>
+<div class="nota-ej"><div class="wrap">Ejemplo de Compila del Plan Inicial, con la marca, las fotos y las bases que Don Diego muestra en su camioneta y en Google. Categorías, precios y horarios son de ejemplo: Diego los cambia desde su panel. Lo marcado como "Plan completo" se suma en el plan siguiente.</div></div>
+
+<!-- ================= CLIENTES ================= -->
+<div id="v-clientes">
+  <section class="hero">
+    <span class="nube n1"></span><span class="nube n2"></span><span class="nube n3"></span>
+    <svg class="arco" viewBox="0 0 48 30" aria-hidden="true"><g fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 29a20 20 0 0 1 40 0" stroke="#ef5350"/><path d="M7 29a17 17 0 0 1 34 0" stroke="#f7a531"/><path d="M10 29a14 14 0 0 1 28 0" stroke="#f6d743"/><path d="M13 29a11 11 0 0 1 22 0" stroke="#5cc46f"/><path d="M16 29a8 8 0 0 1 16 0" stroke="#36a9e6"/></g></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i>Reserva online · precio fijo</span>
+        <h1>Tu mudanza reservada, <em>sin llamar</em></h1>
+        <p class="lead">Elegís la categoría con su precio, el día y el horario libre, cargás las direcciones y las fotos de cada ambiente, y reservás con la seña. A Don Diego le llega todo junto por WhatsApp.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cada categoría ya dice el vehículo, los ayudantes y las horas.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Solo aparecen los horarios en que la camioneta o el camión están libres.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Piso, escalera, ascensor y fotos por ambiente, de una sola vez.</li>
+        </ul>
+        <div class="nota-g"><b>5.0</b><span><span class="stars">★★★★★</span><br>en Google, con 56 opiniones</span></div>
+      </div>
+
+      <div class="phone" aria-label="Ejemplo de la reserva en el celular">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="apphead">
+            <div class="who"><span class="mi"><svg aria-hidden="true"><use href="#arco"/></svg></span>Mudanzas Don Diego · Reserva</div>
+            <h2 id="a-tit">Qué mudanza es?</h2>
+            <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="appbody" id="a-body"></div>
+          <div class="appfoot" id="a-foot"><button class="cta" id="a-cta" type="button" disabled>Elegí una categoría</button></div>
+        </div>
+      </div>
+
+      <div class="recibe">
+        <h3>Lo que le llega a Diego</h3>
+        <p>Hacé una reserva en el celular y mirá cómo aparece acá.</p>
+        <div class="feed" id="feed">
+          <div class="vacio" id="feed-vacio">Todavía no entró ninguna reserva hoy.</div>
+          <div class="notif"><small>Ayer · 22:10 <span class="ej">EJEMPLO</span></small><b>Reserva: 2 o 3 ambientes</b>Jue 17/12, 14 a 20 · Benavídez → Escobar · 9 fotos</div>
+          <div class="notif"><small>Ayer · 18:35 <span class="ej">EJEMPLO</span></small><b>Reserva: Flete chico</b>Vie 18/12, 17 a 19 · Tigre → San Fernando · lista</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="tag-x ini">Incluido en el Plan Inicial</span>
+        <h2>Categorías con precio fijo, como las pensó Diego</h2>
+        <p>Cada una dice qué vehículo va, cuántos ayudantes y cuántas horas incluye. Tocás una y la reserva arranca en el celular con esa categoría elegida.</p>
+      </div>
+      <div class="catg" id="catg"></div>
+      <div class="vip">
+        <div class="v" aria-hidden="true"><span>V</span><span>I</span><span>P</span></div>
+        <p><b>Viajes a todo el país, izajes por balcón y pisos por escalera.</b> Son los servicios VIP que Don Diego lleva pintados en la camioneta. Como cada uno es distinto, se cotizan aparte por WhatsApp.</p>
+      </div>
+      <p class="pie-g"><span class="ej">EJEMPLO</span> Precios, ayudantes, horas y seña de ejemplo. Diego los cambia desde su panel y el celular se actualiza al toque.</p>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><h2>Del "quiero mudarme" a la mudanza en la agenda</h2></div>
+      <div class="cols">
+        <div><h3>Hoy</h3><ul>
+          <li>El mensaje automático le pide al cliente fecha y lugar, si es casa o edificio, piso, escalera, ascensor exclusivo y fotos por ambiente.</li>
+          <li>Cada cliente contesta a su manera, en partes, y falta siempre algo.</li>
+          <li>El precio y el día se arreglan por teléfono, uno por uno.</li>
+          <li>Las mudanzas de la semana quedan repartidas entre chats, llamadas y la memoria.</li></ul></div>
+        <div><h3>Con el Plan Inicial</h3><ul>
+          <li>El cliente ve el precio fijo de cada categoría antes de escribir.</li>
+          <li>Elige solo entre los horarios libres de la camioneta y del camión.</li>
+          <li>La reserva llega completa: carga, descarga, piso, acceso y fotos de cada ambiente.</li>
+          <li>Diego ve la agenda de cada día y la ficha de cada mudanza en el celular.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s completo">
+    <div class="wrap aviso-grid">
+      <div class="phone" aria-label="Ejemplo de la seña con Mercado Pago y el recordatorio por WhatsApp">
+        <div class="screen wa-scr">
+          <div class="sbar" style="background:#fff"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="wa-top"><span class="av"><svg aria-hidden="true"><use href="#arco"/></svg></span><div><b>Mudanzas Don Diego</b><small>Cuenta de empresa</small></div></div>
+          <div class="chat" id="chat"></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag-x">Plan completo · opcional</span>
+        <div class="s-head" style="margin-bottom:0">
+          <h2>La seña se cobra sola y el día antes sale el recordatorio</h2>
+          <p>En el Plan Inicial la seña se transfiere y Diego confirma con un toque. Con el plan completo se paga con Mercado Pago en el momento, el turno se confirma solo y el cliente recibe todo por WhatsApp. Probalo en el celular.</p>
+        </div>
+        <div class="pasos">
+          <div class="paso"><div><b>Reserva y paga la seña en el momento</b><span>Con Mercado Pago, tarjeta o dinero en cuenta. Diego no tiene que mirar comprobantes.</span></div></div>
+          <div class="paso"><div><b>Si no paga en 2 horas, el turno se libera</b><span>Vuelve a aparecer como libre para otro cliente.</span></div></div>
+          <div class="paso"><div><b>El día antes le llega el recordatorio</b><span>Con la hora, el vehículo, el saldo y qué tiene que dejar listo.</span></div></div>
+        </div>
+        <div class="mas"><span>Todas las bases en un mismo panel</span><span>Varias camionetas y camiones</span><span>Pedido de reseña en Google al terminar</span><span>Historial de clientes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap sede">
+      <div class="fotos">
+        <figure><img src="camioneta.webp" alt="Camioneta celeste y rosa de Mudanzas Don Diego con el arcoíris y el teléfono 11 4048 8847" width="1024" height="576" loading="lazy"><figcaption>La camioneta de Don Diego</figcaption></figure>
+        <figure><img src="equipo.webp" alt="Dos del equipo de Don Diego cargando una heladera" width="800" height="600" loading="lazy"></figure>
+        <figure><img src="embalaje.webp" alt="Un mueble embalado por el equipo de Don Diego" width="800" height="600" loading="lazy"></figure>
+      </div>
+      <div>
+        <h2>Mudanzas y Fletes Don Diego</h2>
+        <dl>
+          <div><dt>Base Tigre</dt><dd>Martín Rodríguez 1527, Rincón de Milberg</dd></div>
+          <div><dt>Teléfono</dt><dd>11 4048-8847</dd></div>
+          <div><dt>Otras bases</dt><dd>Caballito · Lomas de Zamora · Nordelta · Canning · Bella Vista · Pilar</dd></div>
+          <div><dt>Google</dt><dd>5.0, con 56 opiniones</dd></div>
+        </dl>
+        <div class="resenas">
+          <div class="resena">"Super super recomendables. Muy cuidadosos. Amables. Rápidos."<small>Matías, en Google</small></div>
+          <div class="resena">"Son super puntuales."<small>S. Carballo, en Google</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cierre wrap">
+    <h2>Querés ver cómo le quedan las mudanzas a Diego?</h2>
+    <button type="button" data-ir-panel>Abrir el panel de Diego</button>
+  </div>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="v-panel" hidden>
+  <div class="panel">
+    <nav class="side" aria-label="Secciones del panel">
+      <h3>Don Diego · Base Tigre</h3>
+      <button type="button" data-p="agenda" aria-current="true"><span>Agenda<small>Plan Inicial</small></span></button>
+      <button type="button" data-p="reservas" aria-current="false"><span>Reservas nuevas<small>Plan Inicial</small></span><span class="badge" id="b-res"></span></button>
+      <button type="button" data-p="precios" aria-current="false"><span>Precios y días<small>Plan Inicial</small></span></button>
+      <button type="button" class="pc" data-p="senas" aria-current="false"><span>Señas y avisos<small>Plan completo</small></span></button>
+    </nav>
+    <main class="pmain">
+      <div id="p-agenda">
+        <h2 id="ag-tit">Mudanzas de hoy</h2>
+        <p class="sub">Lo que tiene cada vehículo en el día. Tocá una mudanza para ver la ficha completa: direcciones, piso, acceso y fotos de cada ambiente.</p>
+        <div class="kpis">
+          <div class="kpi"><b id="k-dia">0</b><span>mudanzas este día</span></div>
+          <div class="kpi"><b id="k-conf">0</b><span>confirmadas con seña</span></div>
+          <div class="kpi"><b id="k-pend">0</b><span>esperando la seña</span></div>
+          <div class="kpi"><b id="k-sem">0</b><span>en los próximos 7 días</span></div>
+        </div>
+        <div class="daybar" id="daybar" role="group" aria-label="Elegir día"></div>
+        <div id="lanes"></div>
+      </div>
+      <div id="p-reservas" hidden>
+        <h2>Reservas nuevas</h2>
+        <p class="sub">Entran desde la web y te llegan también por WhatsApp. El horario queda tomado mientras esperás la seña. Cuando ves la transferencia, tocás "Seña recibida" y le mandás la confirmación al cliente.</p>
+        <div class="rows" id="rows-res"></div>
+      </div>
+      <div id="p-precios" hidden>
+        <h2>Precios y días</h2>
+        <p class="sub">Lo que cambies acá es lo que ve el cliente en el celular. Probá subir un precio y mirá la página de clientes.</p>
+        <div class="precios" id="precios"></div>
+        <div class="pc-sena"><div class="cupo">Seña <button type="button" data-sena="-5" aria-label="Bajar seña">−</button><b id="sena-n">20</b>%<button type="button" data-sena="5" aria-label="Subir seña">+</button></div><p>Se calcula sobre el precio de la categoría. El saldo se paga el día de la mudanza.</p></div>
+        <h3 class="h3s">Días abiertos</h3>
+        <div class="dispo" id="dispo"></div>
+      </div>
+      <div id="p-senas" hidden>
+        <h2>Señas y avisos</h2>
+        <div class="plan-av"><b>Esto es del plan completo.</b> El Plan Inicial es la reserva desde el celular, la agenda, la ficha de cada mudanza y los precios editables, con la seña por transferencia. Esto suma el cobro con Mercado Pago, la liberación automática de turnos sin pagar y el recordatorio del día anterior.</div>
+        <div class="kpis">
+          <div class="kpi"><b id="k-cob">$0</b><span>en señas esta semana</span></div>
+          <div class="kpi"><b id="k-sp">0</b><span>pagadas con Mercado Pago</span></div>
+          <div class="kpi"><b id="k-esp">0</b><span>link enviado, sin pagar</span></div>
+          <div class="kpi"><b id="k-rec">0</b><span>recordatorios de mañana</span></div>
+        </div>
+        <div class="rows" id="rows-sen"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer><div class="wrap">Ejemplo hecho por Compila Software para Mudanzas y Fletes Don Diego (Base Tigre, Martín Rodríguez 1527, Rincón de Milberg). La marca, las fotos, las bases y los servicios VIP salen de su camioneta y de su ficha de Google. Categorías, precios, horarios, clientes y mudanzas son de ejemplo. Lo marcado como "Plan completo" se suma en el plan siguiente. No se envía ningún mensaje ni se cobra nada.</div></footer>
+
+<input type="file" id="file" accept="image/*,video/*" multiple hidden>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="card">
+    <h3 id="m-t">Mensaje por WhatsApp</h3>
+    <div class="wa"><small id="m-para"></small><div class="bubble out" id="m-msg"></div></div>
+    <div class="acts"><button type="button" id="m-no">Cancelar</button><button type="button" class="fill" id="m-ok">Abrir WhatsApp</button></div>
+  </div>
+</div>
+<div class="modal" id="mficha" role="dialog" aria-modal="true" aria-labelledby="f-t">
+  <div class="card ficha" id="ficha"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Real: marca, fotos, bases, servicios VIP, dirección y teléfono (camioneta y Google Maps).
+// EJEMPLO: categorías, precios, ayudantes, horas, horarios, seña, clientes y mudanzas.
+const VEH={u:{n:"Camioneta",l:"camioneta",ic:"i-van"},c:{n:"Camión",l:"camión",ic:"i-truck"}};
+const CATS=[
+ {id:"chico",n:"Flete chico",s:"Un mueble, electrodomésticos o unas cajas",veh:"u",ay:1,hs:2,precio:85000,extra:40000,img:"equipo.webp",
+  turnos:[[8,10],[10,12],[13,15],[15,17],[17,19],[19,21]],amb:["Lo que hay que llevar"]},
+ {id:"mono",n:"Mudanza 1 ambiente",s:"Monoambiente o departamento chico",veh:"u",ay:2,hs:4,precio:190000,extra:45000,img:"camioneta.webp",
+  turnos:[[8,12],[13,17],[17,21]],amb:["Ambiente principal","Cocina","Baño, balcón y otros"]},
+ {id:"media",n:"Mudanza 2 o 3 ambientes",s:"Departamento o casa mediana",veh:"c",ay:3,hs:6,precio:390000,extra:65000,img:"camion.webp",
+  turnos:[[8,14],[14,20]],amb:["Living y comedor","Dormitorio 1","Dormitorio 2","Cocina","Baño, balcón y otros"]},
+ {id:"grande",n:"Casa grande",s:"4 ambientes o más, con patio o cochera",veh:"c",ay:4,hs:10,precio:640000,extra:70000,img:"embalaje.webp",
+  turnos:[[8,18]],amb:["Living y comedor","Dormitorio principal","Otros dormitorios","Cocina y lavadero","Patio, cochera y otros"]}
+];
+let SENA=20;
+const DIAS=[
+ {k:"15",c:"Mar",l:"martes 15/12",hoy:1},{k:"16",c:"Mié",l:"miércoles 16/12"},{k:"17",c:"Jue",l:"jueves 17/12"},{k:"18",c:"Vie",l:"viernes 18/12"},
+ {k:"19",c:"Sáb",l:"sábado 19/12"},{k:"21",c:"Lun",l:"lunes 21/12"},{k:"22",c:"Mar",l:"martes 22/12"},{k:"23",c:"Mié",l:"miércoles 23/12"}
+];
+const ABIERTO={}; DIAS.forEach(d=>ABIERTO[d.k]={u:true,c:true});
+const LOCS=["Tigre","Rincón de Milberg","Nordelta","Benavídez","Gral. Pacheco","Don Torcuato","San Fernando","San Isidro","Vicente López","Escobar","Pilar","Bella Vista","San Miguel","CABA","Otra localidad"];
+const ACC={ex:"Ascensor exclusivo",com:"Ascensor común",esc:"Solo escalera"};
+const P=(loc,dir,tipo,piso,acc)=>({loc,dir,tipo,piso:piso||"",acc:acc||null});
+// mudanzas de ejemplo
+const AG=[
+ {d:"15",cat:"mono",ini:8,fin:12,cli:"Lucía Fernández",tel:"11 5•••• 2210",o:P("Tigre","Av. Cazón al 1100","Edificio","3","ex"),h:P("Nordelta","Av. de los Lagos al 7000","Edificio","5","com"),
+  amb:[{n:"Ambiente principal",f:["cama","sofa","tele"],l:"Cama de 2 plazas, sillón de 2 cuerpos, TV 50\""},{n:"Cocina",f:["heladera","caja"],l:"Heladera con freezer, 6 cajas"},{n:"Baño, balcón y otros",f:[],l:"2 plantas grandes del balcón"}],est:"conf"},
+ {d:"15",cat:"media",ini:8,fin:14,cli:"Martín Ruiz",tel:"11 6•••• 7781",o:P("Benavídez","Barrio cerrado, lote 112","Casa"),h:P("Escobar","Belgrano al 600","Casa"),
+  amb:[{n:"Living y comedor",f:["sofa","mesa","tele"],l:"Sillón esquinero, mesa de 8 con sillas, rack"},{n:"Dormitorio 1",f:["cama","placard"],l:"Cama king, placard de 3 puertas (se desarma)"},{n:"Dormitorio 2",f:["cama"],l:"Cucheta"},{n:"Cocina",f:["heladera","lavarropas"],l:""},{n:"Baño, balcón y otros",f:["bici","planta"],l:"2 bicis y macetas del patio"}],est:"conf"},
+ {d:"15",cat:"chico",ini:15,fin:17,cli:"Sofía Gómez",tel:"11 3•••• 0457",o:P("San Fernando","Constitución al 900","Edificio","2","esc"),h:P("Tigre","Liniers al 300","Casa"),
+  amb:[{n:"Lo que hay que llevar",f:["heladera","lavarropas"],l:"Heladera y lavarropas"}],est:"conf"},
+ {d:"16",cat:"grande",ini:8,fin:18,cli:"Familia Pereyra",tel:"11 4•••• 9902",o:P("Nordelta","Barrio Los Alisos, lote 40","Casa"),h:P("Pilar","Barrio cerrado, lote 215","Casa"),
+  amb:[{n:"Living y comedor",f:["sofa","mesa","tele"],l:"Piano vertical (ojo), sillones, mesa de 10"},{n:"Dormitorio principal",f:["cama","placard"],l:""},{n:"Otros dormitorios",f:["cama","cama"],l:"3 camas de 1 plaza, escritorios"},{n:"Cocina y lavadero",f:["heladera","lavarropas"],l:"Heladera side by side"},{n:"Patio, cochera y otros",f:["bici","planta","caja"],l:"Mesa de jardín, 4 bicis, herramientas"}],est:"conf"},
+ {d:"16",cat:"chico",ini:8,fin:10,cli:"Gustavo Paz",tel:"11 2•••• 3345",o:P("Tigre","Av. Santa María al 2400","Casa"),h:P("Rincón de Milberg","Ituzaingó al 1500","Casa"),
+  amb:[{n:"Lo que hay que llevar",f:["sofa"],l:"Un sillón de 3 cuerpos"}],est:"conf"},
+ {d:"16",cat:"mono",ini:13,fin:17,cli:"Camila Ortiz",tel:"11 5•••• 6612",o:P("CABA","Av. Cabildo al 2800","Edificio","7","com"),h:P("Don Torcuato","Av. Ángel T. de Alvear al 1900","Edificio","1","esc"),
+  amb:[{n:"Ambiente principal",f:["cama","placard"],l:""},{n:"Cocina",f:["heladera"],l:"Heladera chica y microondas"},{n:"Baño, balcón y otros",f:["caja"],l:"10 cajas"}],est:"pend"},
+ {d:"17",cat:"mono",ini:8,fin:12,cli:"Tomás Aguirre",tel:"11 6•••• 1209",o:P("Gral. Pacheco","Av. Boulogne Sur Mer al 900","Edificio","4","ex"),h:P("Tigre","Av. Cazón al 600","Edificio","9","ex"),
+  amb:[{n:"Ambiente principal",f:["cama","tele"],l:"Cama, escritorio, TV"},{n:"Cocina",f:["heladera"],l:""},{n:"Baño, balcón y otros",f:["planta"],l:""}],est:"conf"},
+ {d:"17",cat:"media",ini:14,fin:20,cli:"Paula Díaz",tel:"11 3•••• 8800",o:P("Benavídez","Av. Benavídez al 500","Casa"),h:P("Escobar","Barrio cerrado, lote 33","Casa"),
+  amb:[{n:"Living y comedor",f:["sofa","mesa"],l:""},{n:"Dormitorio 1",f:["cama","placard"],l:""},{n:"Dormitorio 2",f:["cama"],l:""},{n:"Cocina",f:["heladera","lavarropas"],l:""},{n:"Baño, balcón y otros",f:["caja"],l:""}],est:"pend"},
+ {d:"18",cat:"media",ini:8,fin:14,cli:"Hernán Molina",tel:"11 4•••• 5521",o:P("San Isidro","Av. Centenario al 1200","Edificio","6","ex"),h:P("Tigre","Barrio cerrado, lote 77","Casa"),
+  amb:[{n:"Living y comedor",f:["sofa","tele","mesa"],l:"Biblioteca grande, se desarma"},{n:"Dormitorio 1",f:["cama"],l:""},{n:"Dormitorio 2",f:["cama","placard"],l:""},{n:"Cocina",f:["heladera"],l:""},{n:"Baño, balcón y otros",f:["planta"],l:"Macetas grandes del balcón"}],est:"conf"},
+ {d:"18",cat:"chico",ini:10,fin:12,cli:"Rocío Benítez",tel:"11 2•••• 4410",o:P("Tigre","Paseo Victorica al 400","Casa"),h:P("Nordelta","Av. del Puerto al 200","Edificio","2","ex"),
+  amb:[{n:"Lo que hay que llevar",f:["mesa","caja"],l:"Mesa con 4 sillas y 5 cajas"}],est:"conf"},
+ {d:"18",cat:"chico",ini:17,fin:19,cli:"Julián Sosa",tel:"11 5•••• 3388",o:P("Tigre","Sarmiento al 700","Casa"),h:P("San Fernando","Pasteur al 1100","Edificio","3","esc"),
+  amb:[{n:"Lo que hay que llevar",f:[],l:"Lavarropas, 2 cajas y un colchón de 2 plazas"}],est:"pend"},
+ {d:"19",cat:"mono",ini:8,fin:12,cli:"Valentina Ríos",tel:"11 6•••• 0921",o:P("Vicente López","Av. Maipú al 1800","Edificio","10","com"),h:P("Tigre","Av. Liniers al 900","Casa"),
+  amb:[{n:"Ambiente principal",f:["cama","sofa"],l:""},{n:"Cocina",f:["heladera","caja"],l:""},{n:"Baño, balcón y otros",f:[],l:""}],est:"conf"},
+ {d:"19",cat:"grande",ini:8,fin:18,cli:"Familia Acosta",tel:"11 4•••• 7713",o:P("Bella Vista","Senador Morón al 1300","Casa"),h:P("Rincón de Milberg","Barrio cerrado, lote 9","Casa"),
+  amb:[{n:"Living y comedor",f:["sofa","mesa","tele"],l:""},{n:"Dormitorio principal",f:["cama","placard"],l:""},{n:"Otros dormitorios",f:["cama"],l:""},{n:"Cocina y lavadero",f:["heladera","lavarropas"],l:""},{n:"Patio, cochera y otros",f:["bici","planta"],l:"Parrilla de hierro (pesada)"}],est:"conf"},
+ {d:"21",cat:"mono",ini:13,fin:17,cli:"Agustina Luna",tel:"11 3•••• 6070",o:P("Escobar","Tapia de Cruz al 600","Casa"),h:P("Tigre","Av. Cazón al 1500","Edificio","4","ex"),
+  amb:[{n:"Ambiente principal",f:["cama"],l:""},{n:"Cocina",f:["heladera"],l:""},{n:"Baño, balcón y otros",f:["caja"],l:""}],est:"conf"},
+ {d:"23",cat:"media",ini:8,fin:14,cli:"Diego Castro",tel:"11 2•••• 9134",o:P("Pilar","Barrio cerrado, lote 150","Casa"),h:P("CABA","Av. Rivadavia al 5000","Edificio","3","esc"),
+  amb:[{n:"Living y comedor",f:["sofa","mesa"],l:"Todo por escalera: ojo con el sillón"},{n:"Dormitorio 1",f:["cama","placard"],l:""},{n:"Dormitorio 2",f:["cama"],l:""},{n:"Cocina",f:["heladera","lavarropas"],l:""},{n:"Baño, balcón y otros",f:[],l:""}],est:"conf"}
+];
+// Plan completo (señas con Mercado Pago), EJEMPLO
+AG.forEach((a,i)=>{a.mp=a.est==="conf"?"pago":"link";a.cuando=a.est==="pend"?(i%2?"Ayer 22:10":"Hoy 8:05"):"";});
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const cat=id=>CATS.find(c=>c.id===id);
+const dia=k=>DIAS.find(d=>d.k===k);
+const plata=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const sena=c=>Math.round(c.precio*SENA/100/1000)*1000;
+const hs=t=>`${t[0]} a ${t[1]} hs`;
+const ini=n=>n.trim().split(" ")[0];
+const ocupado=(d,veh,t,skip)=>AG.some(a=>a!==skip&&a.d===d&&cat(a.cat).veh===veh&&a.ini<t[1]&&t[0]<a.fin);
+const libre=(d,c,t)=>ABIERTO[d][c.veh]&&!ocupado(d,c.veh,t);
+const libres=(d,c)=>c.turnos.filter(t=>libre(d,c,t)).length;
+const use=(id,cls)=>`<svg ${cls?`class="${cls}"`:""} aria-hidden="true"><use href="#${id}"/></svg>`;
+const tile=f=>typeof f==="string"?`<span class="th" title="${f}">${use("m-"+f)}</span>`:f.v?`<span class="th"><video src="${f.u}" muted playsinline preload="metadata"></video><span class="pl">VIDEO</span></span>`:`<span class="th"><img src="${f.u}" alt=""></span>`;
+const lugarTxt=p=>p.tipo==="Edificio"?`Edificio, ${p.piso==="PB"?"planta baja":"piso "+p.piso} · ${ACC[p.acc]}`:"Casa";
+const escalera=p=>p.tipo==="Edificio"&&p.acc==="esc"&&p.piso!=="PB"&&+p.piso>=2;
+
+// ---------- celular ----------
+const nuevoP=()=>({loc:"",dir:"",tipo:null,piso:"",acc:null});
+const nuevoSt=()=>({paso:1,cat:null,d:null,t:null,o:nuevoP(),h:nuevoP(),amb:{},n:"",tel:"",pago:"transf"});
+let st=nuevoSt(), ultPaso=0, ambFile=null;
+const DRES=DIAS.filter(d=>!d.hoy);
+function ambs(){const c=cat(st.cat);c.amb.forEach(n=>{if(!st.amb[n])st.amb[n]={f:[],l:"",abierta:false};});return c.amb.map(n=>({n,...st.amb[n]}));}
+function app(){
+  const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
+  $$("#a-prog i").forEach((i,j)=>i.classList.toggle("on",j<Math.min(st.paso,6)));
+  $("#a-foot").hidden=st.paso===7;
+  const c=st.cat&&cat(st.cat);
+  if(st.paso===1){
+    tit.textContent="Qué mudanza es?";
+    body.innerHTML=CATS.map(k=>`<button type="button" class="opt" data-c="${k.id}" aria-pressed="${st.cat===k.id}"><span class="linea"><b>${k.n}</b><span class="pr">${plata(k.precio)}</span></span><small>${k.s}</small><span class="meta"><span class="chip">${use(VEH[k.veh].ic)}${VEH[k.veh].n}</span><span class="chip">${use("i-pers")}${k.ay} ayudante${k.ay>1?"s":""}</span><span class="chip">${use("i-reloj")}Hasta ${k.hs} hs</span></span></button>`).join("")
+      +`<p class="hint">Viajes al interior e izajes por balcón se cotizan aparte por WhatsApp.</p>`;
+    $$("#a-body [data-c]").forEach(b=>b.onclick=()=>{if(st.cat!==b.dataset.c){st.cat=b.dataset.c;st.d=null;st.t=null;st.amb={};}app();});
+    cta.disabled=!st.cat; cta.textContent=st.cat?"Elegir día y horario":"Elegí una categoría";
+    cta.onclick=()=>{st.paso=2;app();};
+  }
+  if(st.paso===2){
+    tit.textContent="Qué día y a qué hora?";
+    body.innerHTML=`<button class="back" type="button" data-back>← ${esc(c.n)}</button>
+      <div class="dias">${DRES.map(d=>{const l=libres(d.k,c),tot=c.turnos.length;
+        return `<button type="button" class="dia-b" data-d="${d.k}" aria-pressed="${st.d===d.k}" ${l===0?"disabled":""}><small>${d.c}</small><b>${d.k}/12</b><em class="${l&&l<tot?"poco":""}">${l===0?"Lleno":l===tot?"Libre":l===1?"Queda 1":`Quedan ${l}`}</em></button>`}).join("")}</div>
+      <div>${st.d?`<p class="lbl">Horario · ${VEH[c.veh].l} con ${c.ay} ayudante${c.ay>1?"s":""}</p>`+c.turnos.map((t,i)=>{const ok=libre(st.d,c,t);
+        return `<button type="button" class="opt" data-t="${i}" aria-pressed="${st.t===i}" ${ok?"":"disabled"}><span class="linea"><b>${hs(t)}</b><span class="lugares ${ok?"ok":"no"}">${ok?"Libre":"Ocupado"}</span></span></button>`}).join("")
+        :`<p class="hint">Solo se ven los días en que ${c.veh==="u"?"la camioneta":"el camión"} tiene horarios libres.</p>`}</div>`;
+    $("[data-back]").onclick=()=>{st.paso=1;app();};
+    $$("#a-body [data-d]").forEach(b=>b.onclick=()=>{st.d=b.dataset.d;st.t=null;app();});
+    $$("#a-body [data-t]").forEach(b=>b.onclick=()=>{st.t=+b.dataset.t;app();});
+    cta.disabled=!(st.d&&st.t!==null); cta.textContent=cta.disabled?"Elegí día y horario":"Seguir";
+    cta.onclick=()=>{st.paso=3;app();};
+  }
+  if(st.paso===3||st.paso===4){
+    const k=st.paso===3?"o":"h", p=st[k];
+    tit.textContent=st.paso===3?"Dónde cargamos?":"Dónde descargamos?";
+    body.innerHTML=`<button class="back" type="button" data-back>← ${st.paso===3?"Cambiar día":"Cambiar la carga"}</button>
+      <label class="field">Localidad<select id="f-loc"><option value="">Elegí</option>${LOCS.map(l=>`<option ${p.loc===l?"selected":""}>${l}</option>`).join("")}</select></label>
+      <label class="field">Calle y número<input id="f-dir" autocomplete="off" placeholder="Ej: Av. Cazón 1200" value="${esc(p.dir)}"></label>
+      <p class="lbl">Es casa o edificio?</p>
+      <div class="cats" role="group" aria-label="Casa o edificio">${["Casa","Edificio"].map(x=>`<button type="button" data-tipo="${x}" aria-pressed="${p.tipo===x}">${x}</button>`).join("")}</div>
+      <div id="f-edif" ${p.tipo==="Edificio"?"":"hidden"}>
+        <label class="field">Piso<select id="f-piso"><option value="">Elegí</option>${["PB",...Array.from({length:20},(_,i)=>String(i+1))].map(x=>`<option value="${x}" ${p.piso===x?"selected":""}>${x==="PB"?"Planta baja":x}</option>`).join("")}</select></label>
+        <p class="lbl">Cómo se sube?</p>
+        <div class="cats" role="group" aria-label="Acceso">${Object.entries(ACC).map(([a,t])=>`<button type="button" data-acc="${a}" aria-pressed="${p.acc===a}">${t}</button>`).join("")}</div>
+        <p class="hint izaje" id="f-iz" ${escalera(p)?"":"hidden"}>Si algún mueble no pasa por la escalera, Don Diego hace izajes por balcón. Lo coordinan por WhatsApp.</p>
+      </div>`;
+    $("[data-back]").onclick=()=>{st.paso--;app();};
+    const valida=()=>{const ok=p.loc&&p.dir.trim()&&p.tipo&&(p.tipo==="Casa"||(p.piso&&p.acc));cta.disabled=!ok;cta.textContent=ok?"Seguir":"Completá la dirección";$("#f-iz").hidden=!escalera(p);};
+    $("#f-loc").onchange=e=>{p.loc=e.target.value;valida();};
+    $("#f-dir").oninput=e=>{p.dir=e.target.value;valida();};
+    $("#f-piso").onchange=e=>{p.piso=e.target.value;valida();};
+    $$("#a-body [data-tipo]").forEach(b=>b.onclick=()=>{p.tipo=b.dataset.tipo;$$("#a-body [data-tipo]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#f-edif").hidden=p.tipo!=="Edificio";valida();});
+    $$("#a-body [data-acc]").forEach(b=>b.onclick=()=>{p.acc=b.dataset.acc;$$("#a-body [data-acc]").forEach(x=>x.setAttribute("aria-pressed",x===b));valida();});
+    valida();
+    cta.onclick=()=>{st.paso++;app();};
+  }
+  if(st.paso===5){
+    tit.textContent="Qué llevamos?";
+    const A=ambs();
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar la descarga</button>
+      <p class="hint" style="margin:0 2px 10px">Por ambiente: subí fotos o un video, o escribí la lista. Con eso Diego sabe qué va y no hay sorpresas.</p>
+      <button type="button" class="ejemplo-b" id="f-ej">Probar con fotos de ejemplo</button>
+      ${A.map((a,i)=>{const n=a.f.length, tiene=n||a.l.trim();return `<div class="amb ${tiene?"tiene":""}"><div class="amb-h"><b>${esc(a.n)}</b><small>${n?`${n} archivo${n>1?"s":""}`:""}${n&&a.l.trim()?" · ":""}${a.l.trim()?"lista":""}</small></div>
+        ${n?`<div class="thumbs">${a.f.slice(0,5).map(tile).join("")}${n>5?`<span class="th" style="font-weight:800;color:var(--navy)">+${n-5}</span>`:""}</div>`:""}
+        <div class="amb-acts"><button type="button" data-foto="${i}">${use("i-cam")}Fotos o video</button><button type="button" data-lista="${i}" aria-pressed="${a.abierta}">${use("i-lista")}${a.abierta?"Cerrar lista":"Escribir lista"}</button></div>
+        ${a.abierta?`<textarea data-txt="${i}" placeholder="Ej: cama 2 plazas, mesa de luz, 4 cajas">${esc(a.l)}</textarea>`:""}</div>`}).join("")}`;
+    $("[data-back]").onclick=()=>{st.paso=4;app();};
+    $("#f-ej").onclick=()=>{const ej=[["cama","placard"],["sofa","tele"],["heladera","caja"],["mesa","caja"],["bici","planta"]];A.forEach((a,i)=>{st.amb[a.n].f=st.amb[a.n].f.filter(x=>typeof x!=="string").concat(ej[i%ej.length]);});app();};
+    $$("#a-body [data-foto]").forEach(b=>b.onclick=()=>{ambFile=A[+b.dataset.foto].n;$("#file").value="";$("#file").click();});
+    $$("#a-body [data-lista]").forEach(b=>b.onclick=()=>{const a=st.amb[A[+b.dataset.lista].n];a.abierta=!a.abierta;app();if(a.abierta){const t=$(`#a-body [data-txt="${b.dataset.lista}"]`);t&&t.focus({preventScroll:true});}});
+    $$("#a-body [data-txt]").forEach(t=>t.oninput=()=>{st.amb[A[+t.dataset.txt].n].l=t.value;valida();});
+    const valida=()=>{const ok=Object.values(st.amb).some(a=>a.f.length||a.l.trim());cta.disabled=!ok;cta.textContent=ok?"Seguir":"Sumá fotos o una lista";};
+    valida();
+    cta.onclick=()=>{st.paso=6;app();};
+  }
+  if(st.paso===6){
+    const d=dia(st.d), t=c.turnos[st.t], s=sena(c);
+    tit.textContent="Reservá con la seña";
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar lo que llevamos</button>
+      <div class="duo"><label class="field">Nombre<input id="f-n" autocomplete="off" placeholder="Ana López" value="${esc(st.n)}"></label>
+      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789" value="${esc(st.tel)}"></label></div>
+      <div class="mini-res">
+        <div><span>Categoría</span><b>${c.n}</b></div>
+        <div><span>Día</span><b>${d.l}, ${hs(t)}</b></div>
+        <div><span>Va</span><b>${VEH[c.veh].n} y ${c.ay} ayudante${c.ay>1?"s":""}</b></div>
+        <div><span>Recorrido</span><b>${esc(st.o.loc)} → ${esc(st.h.loc)}</b></div>
+        <div class="tot"><span>Precio</span><b>${plata(c.precio)}</b></div>
+        <div class="sena"><span>Seña para reservar (${SENA}%)</span><b>${plata(s)}</b></div>
+        <div><span>Saldo el día de la mudanza</span><b>${plata(c.precio-s)}</b></div>
+      </div>
+      <p class="lbl" style="margin-top:12px">Cómo pagás la seña</p>
+      <div class="pago">
+        <button type="button" class="opt" data-pago="transf" aria-pressed="${st.pago==="transf"}"><span class="linea"><b>Transferencia</b><span class="tag ok">Plan Inicial</span></span>${st.pago==="transf"?`<span class="alias"><span>Alias: DONDIEGO.MUDANZAS</span><span class="ej">EJEMPLO</span></span><small style="margin-top:5px">Mandás el comprobante por WhatsApp y Diego te confirma.</small>`:""}</button>
+        <button type="button" class="opt" data-pago="mp" aria-pressed="false"><span class="linea"><b>Mercado Pago</b><span class="tag info">Plan completo</span></span><small>Se paga acá mismo y el turno queda confirmado solo.</small></button>
+      </div>
+      <p class="hint">Hora extra: ${plata(c.extra)}. Si querés cambiar el día, avisás por WhatsApp.</p>`;
+    $("[data-back]").onclick=()=>{st.paso=5;app();};
+    $$("#a-body [data-pago]").forEach(b=>b.onclick=()=>{if(b.dataset.pago==="mp"){toast("Mercado Pago es del plan completo. Abajo, en esta página, ves cómo funciona.");return;}st.pago="transf";app();});
+    const valida=()=>{cta.disabled=!(st.n.trim()&&st.tel.trim());cta.textContent=cta.disabled?"Completá tus datos":"Reservar y mandar por WhatsApp";};
+    $("#f-n").oninput=e=>{st.n=e.target.value;valida();};
+    $("#f-t").oninput=e=>{st.tel=e.target.value;valida();};
+    valida();
+    cta.onclick=()=>{registrar();st.paso=7;app();};
+  }
+  if(st.paso===7){
+    const d=dia(st.d), t=c.turnos[st.t], s=sena(c);
+    tit.textContent="Reserva enviada";
+    body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Listo, ${esc(ini(st.n))}!</h2>
+      <p>El horario queda guardado. Transferí la seña y mandá el comprobante: Diego te confirma por WhatsApp.</p>
+      <div class="wa"><small>Se abre WhatsApp con tu reserva para Don Diego</small><div class="bubble out">${msgReserva(ult)}</div></div>
+      <button class="back" type="button" id="otra" style="margin-top:14px">Hacer otra reserva</button></div>`;
+    $("#otra").onclick=()=>{st=nuevoSt();app();};
+  }
+  if(st.paso!==ultPaso){body.scrollTop=0;ultPaso=st.paso;}
+}
+function msgReserva(a){
+  const c=cat(a.cat), d=dia(a.d), tot=a.amb.reduce((n,x)=>n+x.f.length,0);
+  const amb=a.amb.filter(x=>x.f.length||x.l.trim()).map(x=>`${esc(x.n)}: ${x.f.length?`${x.f.length} foto${x.f.length>1?"s":""}`:""}${x.f.length&&x.l.trim()?", ":""}${esc(x.l.trim())}`).join(". ");
+  return `Hola Don Diego! Quiero reservar: <b>${c.n}</b> (${plata(c.precio)}) el ${d.l} de ${a.ini} a ${a.fin} hs.<br>Carga: ${esc(a.o.dir)}, ${esc(a.o.loc)} · ${lugarTxt(a.o)}.<br>Descarga: ${esc(a.h.dir)}, ${esc(a.h.loc)} · ${lugarTxt(a.h)}.<br>${amb}.<br>Te paso el comprobante de la seña de ${plata(sena(c))}. Soy ${esc(a.cli)}.`;
+}
+let ult=null;
+function registrar(){
+  const c=cat(st.cat), t=c.turnos[st.t];
+  ult={d:st.d,cat:st.cat,ini:t[0],fin:t[1],cli:st.n.trim(),tel:st.tel.trim(),o:{...st.o,dir:st.o.dir.trim()},h:{...st.h,dir:st.h.dir.trim()},
+    amb:ambs().map(a=>({n:a.n,f:[...a.f],l:a.l})),est:"pend",web:1,nueva:1,mp:"link",cuando:"Recién"};
+  AG.push(ult);
+  $("#feed-vacio").hidden=true;
+  const fotos=ult.amb.reduce((n,x)=>n+x.f.length,0), d=dia(st.d), el=document.createElement("div"); el.className="notif nuevo";
+  el.innerHTML=`<small>Recién · desde la web</small><b>Reserva: ${c.n}</b>${d.c} ${d.k}/12, ${hs(t)} · ${esc(ult.o.loc)} → ${esc(ult.h.loc)}${fotos?` · ${fotos} foto${fotos>1?"s":""}`:" · lista"}`;
+  $("#feed").insertBefore(el,$("#feed").children[1]);
+  diaSel=st.d; panel();
+}
+$("#file").onchange=e=>{const fs=[...e.target.files];if(!fs.length||!ambFile)return;
+  st.amb[ambFile].f.push(...fs.map(f=>({u:URL.createObjectURL(f),v:f.type.startsWith("video")})));app();};
+
+// ---------- categorías ----------
+function cats(){
+  $("#catg").innerHTML=CATS.map((k,i)=>`<button type="button" class="cat" data-cat="${k.id}"><img class="ft" src="${k.img}" alt="" width="800" height="600" loading="lazy"><span class="cb"><span class="num">Categoría ${i+1}</span><h3>${k.n}</h3><span class="ds">${k.s}</span><span class="precio">${plata(k.precio)}<small>Seña ${plata(sena(k))} · hora extra ${plata(k.extra)}</small></span>
+    <dl><div><dt>Vehículo</dt><dd>${VEH[k.veh].n}</dd></div><div><dt>Ayudantes</dt><dd>${k.ay}</dd></div><div><dt>Incluye</dt><dd>Hasta ${k.hs} horas</dd></div><div><dt>Horarios</dt><dd>${k.turnos.length===1?hs(k.turnos[0]):`${k.turnos[0][0]} a ${k.turnos[k.turnos.length-1][1]} hs`}</dd></div></dl>
+    <em>Reservar →</em></span></button>`).join("");
+  $$("[data-cat]").forEach(b=>b.onclick=()=>{const keep=st;st=nuevoSt();st.n=keep.n;st.tel=keep.tel;st.cat=b.dataset.cat;st.paso=2;app();$(".hero .phone").scrollIntoView({behavior:"smooth",block:"center"});});
+}
+
+// ---------- chat plan completo ----------
+let chatEstado=0;
+function chat(){
+  const c=$("#chat");
+  let h=`<span class="fecha">Lunes</span>
+   <div class="bubble out">Hola! Reservé la mudanza de 2 o 3 ambientes para el jueves 17/12 de 8 a 14.<span class="hora">20:41 ✓✓</span></div>
+   <div class="bubble"><span class="auto">AUTOMÁTICO</span><br>Hola Paula! Para confirmar tu turno pagá la seña de <b>$ 78.000</b> acá. Si no se paga en 2 horas, el horario se libera.${chatEstado?`<div class="mp"><i>MP</i><div><b>Seña pagada · $ 78.000</b><small>Mercado Pago · 20:44</small></div></div>`:""}<span class="hora">20:41</span></div>`;
+  if(!chatEstado) h+=`<div class="qr"><button type="button" data-q="pagar">Pagar con Mercado Pago</button></div>`;
+  if(chatEstado>=1) h+=`<div class="bubble"><span class="auto">AUTOMÁTICO</span><br>Seña recibida! ✅ Tu mudanza quedó confirmada: <b>jueves 17/12 de 8 a 14 hs</b>, camión con 3 ayudantes. Saldo el día de la mudanza: $ 312.000.<span class="hora">20:44</span></div>
+   <span class="fecha">Miércoles</span>
+   <div class="bubble"><span class="auto">RECORDATORIO</span><br>Paula, mañana a las 8 llegamos a Av. Benavídez al 500 con el camión. Dejá libre la entrada y tené las cajas cerradas. Si algo cambió, avisanos por acá.<span class="hora">18:00</span></div>`;
+  if(chatEstado===1) h+=`<div class="qr"><button type="button" data-q="ok">Confirmo, los espero</button><button type="button" data-q="cambio">Necesito cambiar algo</button></div>`;
+  if(chatEstado===2) h+=`<div class="bubble out">Confirmo, los espero<span class="hora">18:03 ✓✓</span></div><div class="bubble"><span class="auto">AUTOMÁTICO</span><br>Genial, nos vemos mañana! 🚚🌈<span class="hora">18:03</span></div>`;
+  if(chatEstado===3) h+=`<div class="bubble out">Necesito cambiar algo<span class="hora">18:03 ✓✓</span></div><div class="bubble"><span class="auto">AUTOMÁTICO</span><br>Dale, contanos qué cambió y Diego te responde enseguida.<span class="hora">18:03</span></div>`;
+  if(chatEstado>=2) h+=`<button type="button" class="back" id="chat-re" style="align-self:center;margin-top:4px">Ver de nuevo</button>`;
+  c.innerHTML=h;
+  $$("#chat [data-q]").forEach(b=>b.onclick=()=>{chatEstado={pagar:1,ok:2,cambio:3}[b.dataset.q];chat();c.scrollTop=c.scrollHeight;});
+  if($("#chat-re")) $("#chat-re").onclick=()=>{chatEstado=0;chat();c.scrollTop=0;};
+}
+
+// ---------- panel ----------
+let diaSel="15";
+function mudCard(a){const c=cat(a.cat),i=AG.indexOf(a),fotos=a.amb.reduce((n,x)=>n+x.f.length,0);
+  return `<div class="mud ${a.est==="pend"?"pend":""} ${a.nueva?"nueva":""}"><div class="h">${a.ini} a ${a.fin}<small>${c.hs} hs incl.</small></div>
+    <div><b>${c.n} · ${esc(a.cli)}</b><div class="d">${esc(a.o.loc)} → ${esc(a.h.loc)} · ${c.ay} ayudante${c.ay>1?"s":""}</div>
+    <div class="t">${a.est==="conf"?'<span class="tag ok">Seña recibida</span>':'<span class="tag pk">Esperando la seña</span>'}${a.web?'<span class="tag new">Reserva web</span>':""}${[a.o,a.h].some(escalera)?'<span class="tag warn">Escalera</span>':""}${[a.o,a.h].some(p=>p.acc==="ex")?'<span class="tag gr">Ascensor exclusivo</span>':""}<span class="tag gr">${fotos?`${fotos} foto${fotos>1?"s":""}`:"Con lista"}</span></div></div>
+    <div class="acts"><button class="act navy" type="button" data-ficha="${i}">Ver ficha</button><button class="act" type="button" data-camino="${i}">Avisar que vamos</button></div></div>`;}
+function panel(){
+  $("#daybar").innerHTML=DIAS.map(d=>{const n=AG.filter(a=>a.d===d.k).length;return `<button type="button" data-ds="${d.k}" aria-pressed="${diaSel===d.k}"><small>${d.hoy?"Hoy":d.c}</small><b>${d.k}/12</b><em>${n} mudanza${n===1?"":"s"}</em></button>`}).join("");
+  $$("[data-ds]").forEach(b=>b.onclick=()=>{diaSel=b.dataset.ds;panel();});
+  const d=dia(diaSel), del=AG.filter(a=>a.d===diaSel);
+  $("#ag-tit").textContent=d.hoy?"Mudanzas de hoy · martes 15/12":"Mudanzas del "+d.l;
+  $("#k-dia").textContent=del.length; $("#k-conf").textContent=del.filter(a=>a.est==="conf").length;
+  $("#k-pend").textContent=AG.filter(a=>a.est==="pend").length; $("#k-sem").textContent=AG.filter(a=>a.d!=="15"&&a.d!=="23").length;
+  const ticks=[8,10,12,14,16,18,21].map(h=>`<span style="left:${(h-8)/13*100}%">${h}</span>`).join("");
+  $("#lanes").innerHTML=["u","c"].map(v=>{const l=del.filter(a=>cat(a.cat).veh===v).sort((a,b)=>a.ini-b.ini);
+    const blocks=ABIERTO[diaSel][v]?l.map(a=>`<button type="button" class="bl ${a.est==="pend"?"pend":""}" data-ficha="${AG.indexOf(a)}" style="left:${(a.ini-8)/13*100}%;width:${(a.fin-a.ini)/13*100}%" title="${esc(a.cli)}">${a.ini}-${a.fin} ${esc(ini(a.cli))}</button>`).join(""):`<span class="bl cerrado" style="left:0;width:100%">Cerrado este día</span>`;
+    return `<div class="lane"><div class="lane-h"><h3>${use(VEH[v].ic)}${VEH[v].n}</h3><span class="lugares ${ABIERTO[diaSel][v]?"ok":"no"}">${ABIERTO[diaSel][v]?`${l.length} mudanza${l.length===1?"":"s"}`:"Cerrado"}</span></div>
+      <div class="tl">${blocks}</div><div class="tl-h">${ticks}</div>
+      <div class="muds">${l.length?l.map(mudCard).join(""):`<div class="vacia rows">Sin mudanzas para ${v==="u"?"la camioneta":"el camión"} este día.</div>`}</div></div>`;}).join("");
+
+  // reservas
+  const pend=AG.filter(a=>a.est==="pend"||a.web).sort((a,b)=>(b.nueva||0)-(a.nueva||0)||DIAS.findIndex(x=>x.k===a.d)-DIAS.findIndex(x=>x.k===b.d));
+  $("#b-res").textContent=AG.filter(a=>a.est==="pend").length||"";
+  $("#rows-res").innerHTML=pend.length?`<div class="row row-h"><span>Cliente y categoría</span><span>Día y recorrido</span><span>Estado</span><span></span></div>`+pend.map(a=>{const c=cat(a.cat),i=AG.indexOf(a),dd=dia(a.d);
+    return `<div class="row ${a.nueva?"nueva":""}"><div><b>${esc(a.cli)}</b><small>${c.n} · ${plata(c.precio)} · ${a.cuando||""}</small></div><div><b style="font-size:14px">${dd.c} ${dd.k}/12, ${a.ini} a ${a.fin} hs</b><small>${esc(a.o.loc)} → ${esc(a.h.loc)}</small></div><span style="justify-self:start">${a.est==="pend"?'<span class="tag pk">Esperando la seña</span>':'<span class="tag ok">Confirmada</span>'}</span><span class="r"><button class="act" type="button" data-ficha="${i}">Ver ficha</button>${a.est==="pend"?`<button class="act fill" type="button" data-conf="${i}">Seña recibida</button>`:""}</span></div>`}).join(""):`<div class="vacia">No hay reservas nuevas.</div>`;
+
+  // precios
+  $("#precios").innerHTML=CATS.map((k,i)=>`<div class="pc-card"><h3>${k.n}</h3><small>${VEH[k.veh].n} · horarios ${k.turnos.map(t=>`${t[0]}-${t[1]}`).join(", ")}</small>
+    <div class="pc-f"><label>Precio<span class="money"><input type="text" inputmode="numeric" data-pr="${i}" value="${k.precio.toLocaleString("es-AR")}" aria-label="Precio de ${k.n}"></span></label>
+    <label>Hora extra<span class="money"><input type="text" inputmode="numeric" data-ex="${i}" value="${k.extra.toLocaleString("es-AR")}" aria-label="Hora extra de ${k.n}"></span></label>
+    <label>Ayudantes<span class="cupo"><button type="button" data-ay="${i}|-1" aria-label="Menos ayudantes">−</button><b>${k.ay}</b><button type="button" data-ay="${i}|1" aria-label="Más ayudantes">+</button></span></label>
+    <label>Horas incluidas<span class="cupo"><button type="button" data-hs="${i}|-1" aria-label="Menos horas">−</button><b>${k.hs}</b><button type="button" data-hs="${i}|1" aria-label="Más horas">+</button></span></label></div></div>`).join("");
+  const num=v=>+String(v).replace(/\D/g,"");
+  $$("[data-pr]").forEach(inp=>inp.onchange=()=>{const k=CATS[+inp.dataset.pr],n=num(inp.value);if(n<1000){inp.value=k.precio.toLocaleString("es-AR");return;}k.precio=n;refresca();toast(`${k.n}: ahora ${plata(n)}. El celular ya lo muestra.`);});
+  $$("[data-ex]").forEach(inp=>inp.onchange=()=>{const k=CATS[+inp.dataset.ex],n=num(inp.value);if(n<1000){inp.value=k.extra.toLocaleString("es-AR");return;}k.extra=n;refresca();});
+  $$("[data-ay]").forEach(b=>b.onclick=()=>{const [i,s]=b.dataset.ay.split("|"),k=CATS[+i],n=k.ay+(+s);if(n<1||n>8)return;k.ay=n;refresca();});
+  $$("[data-hs]").forEach(b=>b.onclick=()=>{const [i,s]=b.dataset.hs.split("|"),k=CATS[+i],n=k.hs+(+s);if(n<1||n>12)return;k.hs=n;refresca();});
+  $("#sena-n").textContent=SENA;
+  $("#dispo").innerHTML=DIAS.map(d=>`<div class="dr"><b>${d.c} ${d.k}/12${d.hoy?" · hoy":""}</b>${["u","c"].map(v=>{const n=AG.filter(a=>a.d===d.k&&cat(a.cat).veh===v).length;return `<span class="tg"><button type="button" data-ab="${d.k}|${v}" aria-pressed="${ABIERTO[d.k][v]}" aria-label="${VEH[v].n} el ${d.l}"></button>${VEH[v].n} · ${n} mudanza${n===1?"":"s"}</span>`}).join("")}</div>`).join("");
+  $$("[data-ab]").forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.ab.split("|");if(ABIERTO[k][v]&&AG.some(a=>a.d===k&&cat(a.cat).veh===v)){toast("Ese día ya hay mudanzas: primero movelas a otro día.");return;}ABIERTO[k][v]=!ABIERTO[k][v];refresca();toast(ABIERTO[k][v]?`${VEH[v].n} abierta el ${dia(k).l}: ya aparece en el celular.`:`${VEH[v].n} cerrada el ${dia(k).l}: ya no se puede reservar.`);});
+
+  // señas (plan completo)
+  const sem=AG.filter(a=>a.d!=="23");
+  $("#k-cob").textContent=plata(sem.filter(a=>a.mp==="pago").reduce((n,a)=>n+sena(cat(a.cat)),0));
+  $("#k-sp").textContent=AG.filter(a=>a.mp==="pago").length; $("#k-esp").textContent=AG.filter(a=>a.mp==="link").length;
+  $("#k-rec").textContent=AG.filter(a=>a.d==="16").length;
+  $("#rows-sen").innerHTML=`<div class="row row-h"><span>Mudanza</span><span>Seña</span><span>Recordatorio</span><span></span></div>`+AG.filter(a=>a.d!=="15").sort((a,b)=>DIAS.findIndex(x=>x.k===a.d)-DIAS.findIndex(x=>x.k===b.d)||a.ini-b.ini).map(a=>{const c=cat(a.cat),dd=dia(a.d),i=AG.indexOf(a);
+    return `<div class="row"><div><b>${esc(a.cli)}</b><small>${c.n} · ${dd.c} ${dd.k}/12, ${a.ini} a ${a.fin} hs</small></div><div>${a.mp==="pago"?`<b style="font-size:14px">${plata(sena(c))} pagada</b><small>Mercado Pago · turno confirmado solo</small>`:`<b style="font-size:14px">${plata(sena(c))} sin pagar</b><small>Link enviado · se libera en 1 h 40 min</small>`}</div><span style="justify-self:start">${a.d==="16"?'<span class="tag info">Sale hoy a las 18</span>':'<span class="tag gr">Sale el día antes</span>'}</span><span class="r">${a.mp==="link"?`<button class="act blue" type="button" data-link="${i}">Reenviar link</button>`:""}</span></div>`}).join("");
+  $$("[data-link]").forEach(b=>b.onclick=()=>toast("Con el plan completo el link de pago le llega solo por WhatsApp. En este ejemplo no se envía."));
+
+  $$("[data-ficha]").forEach(b=>b.onclick=()=>ficha(AG[+b.dataset.ficha]));
+  $$("[data-conf]").forEach(b=>b.onclick=()=>abrir("conf",AG[+b.dataset.conf]));
+  $$("[data-camino]").forEach(b=>b.onclick=()=>abrir("camino",AG[+b.dataset.camino]));
+}
+function refresca(){cats();panel();if(st.paso<=2||st.paso===6)app();}
+$$("[data-sena]").forEach(b=>b.onclick=()=>{const n=SENA+(+b.dataset.sena);if(n<10||n>50)return;SENA=n;refresca();toast(`La seña ahora es del ${n}%.`);});
+
+function ficha(a){
+  const c=cat(a.cat), d=dia(a.d), s=sena(c), i=AG.indexOf(a);
+  const dir=(t,p)=>`<div class="fi-dir"><small>${t}</small><b>${esc(p.dir)}</b><span>${esc(p.loc)}</span><span>${lugarTxt(p)}</span>${escalera(p)?'<span class="tag warn">Escalera, piso '+p.piso+': ver izaje</span>':""}</div>`;
+  $("#ficha").innerHTML=`<div class="fi-h"><div><h3 id="f-t">${c.n} · ${esc(a.cli)}</h3><p>${d.l}, ${a.ini} a ${a.fin} hs · ${VEH[c.veh].n} y ${c.ay} ayudante${c.ay>1?"s":""} · ${a.tel}</p><div style="margin-top:8px">${a.est==="conf"?'<span class="tag ok">Seña recibida</span>':'<span class="tag pk">Esperando la seña</span>'} ${a.web?'<span class="tag new">Reserva web</span>':'<span class="ej">EJEMPLO</span>'}</div></div><button class="x" type="button" id="f-x" aria-label="Cerrar">×</button></div>
+    <div class="fi-b">
+      <div class="fi-dirs">${dir("Carga",a.o)}${dir("Descarga",a.h)}</div>
+      <div class="fi-sec"><h4>Qué llevamos</h4>${a.amb.map(x=>`<div class="fi-amb"><b>${esc(x.n)}</b>${x.f.length?`<div class="thumbs">${x.f.map(tile).join("")}</div>`:""}${x.l.trim()?`<p>${esc(x.l)}</p>`:""}${!x.f.length&&!x.l.trim()?`<p>Sin nada cargado.</p>`:""}</div>`).join("")}</div>
+      <div class="fi-plata"><div><small>Precio</small><b>${plata(c.precio)}</b></div><div><small>Seña</small><b>${plata(s)}</b></div><div><small>Saldo</small><b>${plata(c.precio-s)}</b></div></div>
+      <div class="fi-acts"><button class="act fill" type="button" id="f-wa">Escribirle por WhatsApp</button><button class="act" type="button" id="f-map">Cómo llegar a la carga</button>${a.est==="pend"?`<button class="act navy" type="button" id="f-conf">Seña recibida</button>`:""}</div>
+    </div>`;
+  $("#mficha").classList.add("on"); $("#mficha .card").scrollTop=0; $("#f-x").focus();
+  $("#f-x").onclick=cerrarF;
+  $("#f-wa").onclick=()=>toast(`Se abre el chat con ${ini(a.cli)} en WhatsApp. En este ejemplo no se abre.`);
+  $("#f-map").onclick=()=>toast(`Se abre Google Maps con ${a.o.dir}, ${a.o.loc}. En este ejemplo no se abre.`);
+  if($("#f-conf")) $("#f-conf").onclick=()=>{cerrarF();abrir("conf",AG[i]);};
+}
+const cerrarF=()=>$("#mficha").classList.remove("on");
+$("#mficha").onclick=e=>{if(e.target.id==="mficha")cerrarF()};
+
+let pend=null;
+function abrir(tipo,a){
+  pend={tipo,a}; const c=cat(a.cat), d=dia(a.d), s=sena(c);
+  $("#m-t").textContent=tipo==="conf"?"Confirmar la mudanza":"Avisar que van en camino";
+  $("#m-para").textContent=`Para ${a.cli} · ${a.tel}`;
+  $("#m-msg").innerHTML=tipo==="conf"
+    ?`Hola ${esc(ini(a.cli))}! Recibimos la seña de ${plata(s)}. Tu mudanza quedó confirmada para el ${d.l} de ${a.ini} a ${a.fin} hs: ${VEH[c.veh].l} con ${c.ay} ayudante${c.ay>1?"s":""}. El saldo de ${plata(c.precio-s)} se paga ese día. Gracias! Don Diego`
+    :`Hola ${esc(ini(a.cli))}! Somos Mudanzas Don Diego, estamos yendo para ${esc(a.o.dir)}, ${esc(a.o.loc)}. Llegamos en unos 20 minutos.`;
+  $("#m-ok").textContent="Abrir WhatsApp";
+  $("#modal").classList.add("on"); $("#m-ok").focus();
+}
+const cerrar=()=>$("#modal").classList.remove("on");
+$("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerrar()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrar();cerrarF();}});
+$("#m-ok").onclick=()=>{cerrar(); const {tipo,a}=pend;
+  if(tipo==="conf"){a.est="conf";a.mp="pago";diaSel=a.d;panel();toast(`Confirmada: ${a.cli}, ${dia(a.d).l}. En este ejemplo no se envía el WhatsApp.`);return;}
+  toast("Se abre WhatsApp con el mensaje escrito y lo mandás con un toque. En este ejemplo no se envía.");
+};
+
+function vista(v){$$(".switch button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("#v-clientes").hidden=v!=="clientes";$("#v-panel").hidden=v!=="panel";window.scrollTo({top:0});}
+$$(".switch button").forEach(b=>b.onclick=()=>vista(b.dataset.v));
+$("[data-ir-panel]").onclick=()=>vista("panel");
+$$(".side button").forEach(b=>b.onclick=()=>{$$(".side button").forEach(x=>x.setAttribute("aria-current",x===b));["agenda","reservas","precios","senas"].forEach(p=>$("#p-"+p).hidden=p!==b.dataset.p);});
+
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3600);}
+cats();app();chat();panel();
+</script>
+</body>
+</html>
