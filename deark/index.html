@@ -12,83 +12,70 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --negro:#0d0a14; --negro-2:#1a1424; --negro-3:#2a2236;
-  --lila:#c8a6ff; --lila-2:#7b45e0; --lila-bg:#efe6ff;
+  --negro:#0d0a14; --negro-3:#2a2236;
+  --lila:#c8a6ff; --lila-bg:#efe6ff;
   --rosa:#d81b78; --rosa-2:#ad1260; --rosa-neon:#ff4fb0; --rosa-bg:#fde2f0; --rosa-tag:#f7b7d6;
   --oro:#ffc94a;
-  --paper:#ffffff; --bg:#f6f4f8; --line:#e5e0ea; --ink:#16121c; --muted:#5f5968; --soft:#8c8695;
+  --paper:#fff; --line:#e7e2ec; --ink:#16121c; --muted:#5f5968; --soft:#8c8695;
   --ok:#137a4a; --ok-bg:#dcf3e6; --warn:#8a5500; --warn-bg:#fcefd4; --bad:#b4233f; --bad-bg:#fde4e9;
+  --full:#5a3e00; --full-bg:#ffe9a8;
   --wa:#d9fdd3;
   --k-kid:#e43f8f; --k-teen:#7b45e0; --k-adu:#b0177a; --k-ent:#c98a00; --k-zum:#0f8a7d;
   --d:"Archivo",system-ui,sans-serif;
   --s:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pw:340px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--s);-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
+body{margin:0;min-height:100vh;color:#ece7f3;font:15px/1.45 var(--s);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(70% 45% at 85% 0%,rgba(123,69,224,.45),transparent 70%),radial-gradient(60% 40% at 10% 100%,rgba(216,27,120,.28),transparent 70%),var(--negro)}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--lila-2);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--d);font-weight:800;font-stretch:112%;color:var(--negro);margin:0;letter-spacing:-.02em}
-.ej{display:inline-block;font:700 10.5px/1 var(--s);letter-spacing:.03em;background:var(--warn-bg);color:var(--warn);padding:4px 7px;border-radius:6px;vertical-align:middle}
+:focus-visible{outline:3px solid var(--lila);outline-offset:2px;border-radius:6px}
 [hidden]{display:none!important}
-.tag-x{display:inline-block;font-size:12.5px;font-weight:700;color:var(--negro);background:#ece8f0;border-radius:8px;padding:5px 10px;margin-bottom:12px}
-.tag-x.ini{color:var(--ok);background:var(--ok-bg)}
-.tag-x.full{color:#5a3e00;background:#ffe9a8}
-.plan-av{background:#fff8e1;color:#4a3700;border:1px solid #f6dd8c;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:20px;max-width:780px}
-.plan-av b{color:#3a2b00}
+h1,h2,h3{font-family:var(--d);font-weight:800;font-stretch:112%;margin:0;letter-spacing:-.02em}
+.ej{display:inline-block;font:700 9px/1 var(--s);letter-spacing:.04em;background:var(--warn-bg);color:var(--warn);padding:2px 4px;border-radius:4px;vertical-align:1px}
 
-/* barra */
-.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--negro);min-width:0}
-.brand img{height:40px;width:40px;border-radius:50%;display:block}
-.brand b{font:900 19px/1 var(--d);font-stretch:118%;letter-spacing:-.01em;white-space:nowrap}
-.brand b i{font-style:normal;color:var(--rosa)}
-.brand small{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:500;border-left:1px solid var(--line);padding-left:11px}
-.switch{display:flex;background:#f2eff5;border:1px solid var(--line);border-radius:999px;padding:4px;flex:0 0 auto}
-.switch button{border:0;background:transparent;color:var(--muted);padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;line-height:1.15}
-.switch button small{display:block;font-size:10.5px;font-weight:600;opacity:.75;line-height:1.1;margin-top:1px}
-.switch button[aria-pressed="true"]{background:var(--negro);color:#fff}
-.nota-ej{background:var(--negro);color:#bdb6c9;font-size:13px;border-bottom:1px solid rgba(255,255,255,.08)}
-.nota-ej .wrap{padding-block:8px}
+.top{max-width:1160px;margin:0 auto;padding:26px 20px 8px;display:flex;align-items:center;gap:16px}
+.top img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,79,176,.5),0 0 30px -6px var(--rosa-neon);flex:0 0 auto}
+.top h1{color:#fff;font-size:30px;line-height:1;font-stretch:120%}
+.top h1 i{font-style:normal;color:var(--rosa-neon)}
+.top p{margin:5px 0 0;color:#bfb6cc;font-size:14.5px}
+.top p b{color:var(--oro);font-weight:700}
 
-/* hero */
-.hero{background:var(--negro);color:#e7e2ef;padding:56px 0 70px;overflow:hidden;position:relative}
-.hero .foto{position:absolute;inset:0;background:url(salon.jpg) center 30%/cover no-repeat;opacity:.3;filter:saturate(1.1)}
-.hero .velo{position:absolute;inset:0;background:radial-gradient(60% 70% at 82% 10%,rgba(123,69,224,.45),rgba(123,69,224,0) 70%),radial-gradient(50% 60% at 50% 100%,rgba(216,27,120,.35),rgba(216,27,120,0) 70%),linear-gradient(90deg,rgba(13,10,20,.97) 0%,rgba(13,10,20,.85) 38%,rgba(13,10,20,.6) 70%,rgba(13,10,20,.85) 100%)}
-.hero .stars{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 78%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 14%,#fff,transparent),radial-gradient(1px 1px at 88% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 40%,#ffd6ee,transparent),radial-gradient(1px 1px at 75% 85%,#fff,transparent)}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 350px minmax(0,290px);gap:40px;align-items:center}
-.hero-grid > *{min-width:0}
-.kicker{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 var(--s);letter-spacing:.06em;text-transform:uppercase;color:var(--lila);margin-bottom:18px}
-.kicker i{font-style:normal;color:var(--oro);text-shadow:0 0 12px rgba(255,201,74,.8);font-size:14px}
-.hero h1{color:#fff;font-size:clamp(38px,4.8vw,62px);line-height:.98;font-weight:900;font-stretch:122%;letter-spacing:-.025em;max-width:11ch}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--rosa-neon),var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .kr{display:block;font:700 15px/1 system-ui,sans-serif;color:var(--rosa-neon);letter-spacing:.12em;margin-top:14px;opacity:.9}
-.hero p.lead{color:#c7c0d3;font-size:18px;max-width:37ch;margin:16px 0 0}
-.hero ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:9px;font-size:15px;color:#e7e2ef}
-.hero li{display:flex;gap:10px;align-items:flex-start}
-.hero li i{flex:0 0 18px;height:18px;margin-top:2px;font-style:normal;color:var(--oro);font-size:13px;line-height:18px;text-align:center}
-.nota-g{margin-top:26px;display:flex;align-items:baseline;gap:10px;color:#ada6ba;font-size:14px;flex-wrap:wrap}
-.nota-g b{font:900 36px/1 var(--d);font-stretch:118%;color:#fff;letter-spacing:-.03em}
-.nota-g span.est{color:var(--oro);letter-spacing:2px;font-size:15px}
+.vistas{position:sticky;top:0;z-index:10;padding:10px 16px;background:linear-gradient(var(--negro) 70%,rgba(13,10,20,0))}
+.vistas div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:4px;gap:4px}
+.vistas button{border:0;background:transparent;color:#cfc8da;border-radius:12px;padding:7px 4px;font-weight:700;font-size:13.5px;line-height:1.15}
+.vistas button small{display:block;font-size:10.5px;font-weight:600;opacity:.8}
+.vistas button[aria-pressed="true"]{background:#fff;color:var(--negro)}
+.vistas button[aria-pressed="true"] small{color:var(--rosa-2);opacity:1}
 
-.phone{width:350px;max-width:100%;margin:0 auto;background:#050407;border-radius:44px;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.14),0 0 70px -18px rgba(255,79,176,.5)}
-.screen{aspect-ratio:9/16;background:var(--paper);color:var(--ink);border-radius:35px;display:flex;flex-direction:column;overflow:hidden}
-.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:12px;font-weight:700}
-.sbar i{width:86px;height:22px;background:#050407;border-radius:12px;display:block}
-.apphead{padding:6px 18px 11px;border-bottom:1px solid var(--line)}
+.tres{max-width:1160px;margin:0 auto;padding:18px 20px 30px;display:grid;grid-template-columns:repeat(3,var(--pw));justify-content:center;gap:34px}
+.vista{display:flex;flex-direction:column;align-items:center;min-width:0}
+.cap{text-align:center;margin-bottom:16px;min-height:62px}
+.cap .pl{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;margin-bottom:7px;background:rgba(255,255,255,.1);color:#e6dff0}
+.cap .pl.ini{background:#173f2c;color:#9ff0c4}
+.cap .pl.full{background:var(--full-bg);color:var(--full)}
+.cap h2{color:#fff;font-size:19px;line-height:1.15}
+
+.phone{width:var(--pw);height:calc(var(--pw) * 19.5 / 9);min-height:0;flex:0 0 auto;background:#050407;border-radius:50px;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.16),0 0 60px -22px rgba(255,79,176,.55)}
+.vista.full .phone{box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.16),0 0 0 3px rgba(255,201,74,.35),0 0 60px -22px rgba(255,201,74,.5)}
+.screen{position:relative;height:100%;background:var(--paper);color:var(--ink);border-radius:41px;display:flex;flex-direction:column;overflow:hidden;font-size:13.5px}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:13px 26px 4px;font-size:12px;font-weight:700;flex:0 0 auto}
+.sbar i{width:84px;height:23px;background:#050407;border-radius:12px;display:block}
+.apphead{padding:4px 16px 10px;border-bottom:1px solid var(--line);flex:0 0 auto}
 .apphead .ah{display:flex;align-items:center;gap:7px;color:var(--soft);font-size:12px}
 .apphead .ah img{width:18px;height:18px;border-radius:50%}
-.apphead h2{font-size:21px;line-height:1.1;margin-top:4px}
+.apphead .ah .pl{margin-left:auto;font-size:10px;font-weight:700;border-radius:999px;padding:2px 7px;background:var(--ok-bg);color:var(--ok)}
+.apphead .ah .pl.full{background:var(--full-bg);color:var(--full)}
+.apphead h3{font-size:20px;line-height:1.1;margin-top:4px;color:var(--negro)}
 .prog{display:flex;gap:4px;margin-top:9px}
 .prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
 .prog i.on{background:var(--rosa)}
-.prog i.full{background:#f3cf5a}
-.appbody{flex:1;overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch;min-height:0}
-.appfoot{padding:11px 14px 14px;border-top:1px solid var(--line);background:var(--paper)}
+.body{flex:1;overflow-y:auto;padding:12px 13px 14px;-webkit-overflow-scrolling:touch;min-height:0;overscroll-behavior:contain}
+.foot{padding:10px 13px 16px;border-top:1px solid var(--line);flex:0 0 auto}
+
 .back{border:0;background:none;color:var(--rosa);font-weight:600;font-size:13px;padding:0;margin-bottom:8px}
 .modo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .modo button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 9px;text-align:left;line-height:1.2}
@@ -96,550 +83,207 @@ h1,h2,h3{font-family:var(--d);font-weight:800;font-stretch:112%;color:var(--negr
 .modo button small{font-size:11px;color:var(--muted)}
 .modo button[aria-pressed="true"]{border-color:var(--rosa);box-shadow:inset 0 0 0 1px var(--rosa);background:#fff6fb}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.cats button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.cats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .cats button[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:#fff}
-.opt{width:100%;text-align:left;display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:7px}
-.opt .ic{flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font:800 11.5px var(--d);font-stretch:110%}
-.opt b{display:block;font-size:15px;color:var(--negro);line-height:1.25}
-.opt small{color:var(--muted);font-size:12.5px}
-.opt .edad{display:inline-block;font-size:10.5px;font-weight:700;color:#7a1d47;background:var(--rosa-tag);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.opt{width:100%;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 11px;margin-bottom:7px}
+.opt .ic{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 11px var(--d);font-stretch:110%}
+.opt b{display:block;font-size:14.5px;color:var(--negro);line-height:1.25}
+.opt small{color:var(--muted);font-size:12px}
+.edad{display:inline-block;font-size:10px;font-weight:700;color:#7a1d47;background:var(--rosa-tag);border-radius:5px;padding:1px 5px;margin-right:4px;vertical-align:1px;white-space:nowrap}
 .opt[aria-pressed="true"]{border-color:var(--rosa);box-shadow:inset 0 0 0 1px var(--rosa);background:#fff6fb}
-.opt[disabled]{opacity:.55;cursor:not-allowed}
+.opt[disabled]{opacity:.5;cursor:not-allowed}
 .grp{display:block}
-.grp .linea{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.grp .linea b{display:flex;align-items:center;gap:8px}
+.linea{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.linea b{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .tick{flex:0 0 18px;height:18px;border-radius:6px;border:1.5px solid #c9c3cf;display:grid;place-items:center;background:#fff}
 .tick.r{border-radius:50%}
 .opt[aria-pressed="true"] .tick{background:var(--rosa);border-color:var(--rosa)}
 .opt[aria-pressed="true"] .tick::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.seats{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
-.seats i{width:12px;height:12px;border-radius:50%;background:var(--negro-3)}
+.seats{display:flex;gap:3px;margin-top:7px;flex-wrap:wrap}
+.seats i{width:11px;height:11px;border-radius:50%;background:var(--negro-3)}
 .seats i.free{background:#fff;box-shadow:inset 0 0 0 1.5px var(--negro-3)}
 .seats i.you{background:var(--rosa);box-shadow:none}
-.lugares{font-size:12px;font-weight:700;white-space:nowrap}
-.lugares.ok{color:var(--ok)}.lugares.poco{color:var(--warn)}.lugares.no{color:var(--bad)}
-.hint{font-size:12.5px;color:var(--muted);margin:6px 2px 0}
-.precio{background:#f7f5f9;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px;color:var(--ink);margin:4px 0 2px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lug{font-size:11.5px;font-weight:700;white-space:nowrap}
+.lug.ok{color:var(--ok)}.lug.poco{color:var(--warn)}.lug.no{color:var(--bad)}
+.hint{font-size:11.5px;color:var(--soft);margin:6px 2px 0}
+.precio{background:#f7f5f9;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12.5px;margin:4px 0 2px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .precio b{font-size:14px;white-space:nowrap}
-.field{display:grid;gap:5px;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--negro)}
-.field input{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;font-weight:400;font-size:15px;min-height:42px;width:100%}
+.field{display:grid;gap:4px;margin-bottom:9px;font-size:12.5px;font-weight:600;color:var(--negro)}
+.field input{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:#fff;font-weight:400;font-size:15px;min-height:40px;width:100%}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{flex:1;border:0;background:#fff;padding:9px 6px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:8px 6px;font-size:13px;font-weight:600;color:var(--muted)}
 .seg button + button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--negro);color:#fff}
-.mini-res{background:#f7f5f9;border-radius:14px;padding:10px 13px;font-size:13px;margin-top:4px}
-.mini-res div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
-.mini-res span{color:var(--muted)}
-.mini-res b{text-align:right}
-.pago-full{display:flex;gap:8px;align-items:flex-start;background:#fff8e1;border:1px solid #f6dd8c;border-radius:12px;padding:8px 10px;font-size:12px;color:#4a3700;margin-bottom:10px}
-.pago-full b{color:#3a2b00}
-.pago .monto-p{margin-left:auto;font-weight:800;font-size:14px;color:var(--negro);white-space:nowrap}
-.badge-f{display:inline-block;font-size:10px;font-weight:700;color:#5a3e00;background:#ffe9a8;border-radius:5px;padding:1px 6px;margin-right:2px;vertical-align:1px}
-.badge-i{display:inline-block;font-size:10px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:5px;padding:1px 6px;margin-right:2px;vertical-align:1px}
-.cta{width:100%;border:0;border-radius:14px;background:var(--rosa);color:#fff;font-weight:700;font-size:15px;min-height:50px}
+.badge-f,.badge-i{display:inline-block;font-size:9.5px;font-weight:700;border-radius:5px;padding:1px 5px;margin-right:4px;vertical-align:1px}
+.badge-f{color:var(--full);background:var(--full-bg)}
+.badge-i{color:var(--ok);background:var(--ok-bg)}
+.monto-p{margin-left:auto;font-weight:800;font-size:13.5px;color:var(--negro);white-space:nowrap}
+.cta{width:100%;border:0;border-radius:14px;background:var(--rosa);color:#fff;font-weight:700;font-size:15px;min-height:48px}
 .cta[disabled]{background:#ece8f0;color:#9a94a3;cursor:not-allowed}
-.done{text-align:center;padding-top:10px}
-.check{width:60px;height:60px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
-.done h2{font-size:22px}
-.done p{color:var(--muted);font-size:14px;margin:6px 0 14px}
-.recibo{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff8e1;border:1px solid #f6dd8c;border-radius:12px;padding:9px 11px;font-size:12.5px;margin-bottom:10px;text-align:left}
-.recibo b{display:block;font-size:13.5px;color:var(--ok)}
-.timbre{display:flex;gap:9px;align-items:flex-start;text-align:left;background:var(--lila-bg);border-radius:12px;padding:9px 11px;font-size:12.5px;color:#3b1f73;margin-bottom:10px}
-.timbre b{color:#2a1260}
-.wa{background:#efeae2;border-radius:16px;padding:12px;text-align:left}
-.wa small{display:block;font-size:11px;color:#7d776c;margin-bottom:6px}
-.bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:9px 11px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.bubble.out{background:var(--wa);border-radius:12px 12px 4px 12px;margin-left:14px}
+.done{text-align:center;padding-top:6px}
+.check{width:54px;height:54px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
+.done h3{font-size:20px;color:var(--negro)}
+.done > p{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.timbre{display:flex;gap:8px;text-align:left;background:var(--lila-bg);border-radius:12px;padding:8px 10px;font-size:12px;color:#3b1f73;margin-bottom:9px}
+.wa{background:#efeae2;border-radius:14px;padding:10px;text-align:left}
+.wa small{display:block;font-size:10.5px;color:#7d776c;margin-bottom:5px}
+.bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:12.5px;line-height:1.42;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bubble.out{background:var(--wa);border-radius:12px 12px 4px 12px}
+.ir{margin-top:12px;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700;color:var(--rosa-2);font-size:13px}
 
-.recibe h3{font-size:20px;color:#fff}
-.recibe > p{color:#ada6ba;font-size:14px;margin:6px 0 16px}
-.feed{display:grid;gap:10px}
-.notif{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:12px 14px;font-size:14px;color:#d6d0e0;backdrop-filter:blur(6px)}
-.notif b{color:#fff;display:block}
-.notif small{color:#9b94a8;font-size:12px}
-.notif .ej{margin-left:4px}
-.notif.nuevo{background:#fff;border-color:#fff;color:var(--ink);animation:entra .5s ease}
-.notif.nuevo b{color:var(--negro)}.notif.nuevo small{color:var(--rosa)}
-@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.vacio{color:#9b94a8;font-size:14px;border:1px dashed rgba(255,255,255,.24);border-radius:16px;padding:14px}
-
-/* secciones */
-section.s{padding:84px 0}
-.s-head{max-width:700px;margin-bottom:32px}
-.s-head h2{font-size:clamp(27px,3.2vw,40px);line-height:1.06;letter-spacing:-.03em}
-.s-head p{color:var(--muted);font-size:17px;margin:12px 0 0}
-
-/* grilla semanal */
-.grilla{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 20px 50px -34px rgba(13,10,20,.4)}
-.semana{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.dia h3{background:var(--negro);color:var(--rosa-neon);font:900 14px/1 var(--d);font-stretch:122%;letter-spacing:.03em;text-transform:uppercase;text-align:center;padding:11px 4px;border-radius:8px;margin-bottom:8px}
-.dia h3 small{display:block;font:600 10.5px/1 var(--s);color:#9b94a8;letter-spacing:0;text-transform:none;margin-top:4px}
-.clases{display:grid;gap:6px;align-content:start}
-.clase{display:block;width:100%;text-align:left;border:0;border-radius:9px;padding:8px 9px 9px;color:#fff;transition:transform .15s}
-.clase:hover{transform:translateY(-2px)}
-.clase small{display:block;font:700 12px/1.1 var(--s);opacity:.92}
-.clase b{display:block;font:800 13.5px/1.15 var(--d);margin-top:3px;font-stretch:108%}
-.clase span{display:block;font-size:11.5px;opacity:.92;margin-top:1px}
-.clase em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;margin-top:6px;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:999px}
-.clase.lleno{opacity:.45}
-.clase.off{display:none}
-.sin{font-size:12px;color:var(--soft);text-align:center;padding:8px 2px}
-.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.filtros button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--muted)}
-.filtros button[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:#fff}
-.pie-g{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
-
-.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
-.cols > div{padding:28px}
-.cols > div + div{background:var(--negro);color:#d2cbdc}
-.cols h3{font-size:21px;margin-bottom:14px}
-.cols > div + div h3{color:#fff}
-.cols ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
-.cols li{display:grid;grid-template-columns:20px 1fr;gap:8px}
-.cols li::before{content:"–";color:var(--soft)}
-.cols > div + div li::before{content:"★";color:var(--oro);font-size:13px}
-
-.tarifas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
-.tarifa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.tarifa span{display:block;font-size:13px;color:var(--muted)}
-.tarifa b{display:block;font:800 22px/1.15 var(--d);color:var(--negro);margin-top:4px}
-.tarifa small{font-size:12px;color:var(--soft)}
-
-.completo{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.av-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start}
-.chat{background:#efeae2;border-radius:22px;overflow:hidden;border:1px solid #e2dccf;max-width:470px}
-.chat-h{display:flex;align-items:center;gap:10px;background:#f7f5f1;padding:11px 14px;border-bottom:1px solid #e2dccf}
-.chat-h img{width:36px;height:36px;border-radius:50%}
-.chat-h b{display:block;font-size:14.5px;color:#111}
-.chat-h small{font-size:12px;color:#6f6a60}
-.chat-b{padding:14px;display:grid;gap:8px}
-.chat-b .dia-c{justify-self:center;background:#fff;border-radius:8px;padding:3px 10px;font-size:11.5px;color:#6f6a60}
-.chat-b .bubble{max-width:88%;font-size:14px}
-.chat-b .bubble.out{justify-self:end;margin-left:0}
-.chat-b .bubble small{display:block;text-align:right;font-size:10.5px;color:#8c877d;margin-top:2px}
-.chat-b .auto{justify-self:start;font-size:11px;font-weight:700;color:#5a3e00;background:#ffe9a8;border-radius:6px;padding:2px 7px}
-.reglas{display:grid;gap:10px}
-.regla{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.regla .n{flex:0 0 34px;height:34px;border-radius:10px;background:var(--negro);color:var(--rosa-neon);display:grid;place-items:center;font:800 14px var(--d)}
-.regla b{display:block;color:var(--negro);font-size:15.5px}
-.regla span{color:var(--muted);font-size:14px}
-
-.sede{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center}
-.sede img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;display:block}
-.sede h2{font-size:clamp(27px,3.2vw,40px);line-height:1.06;letter-spacing:-.03em}
-.sede h2 i{font-style:normal;color:var(--rosa)}
-.sede > div > p{color:var(--muted);font-size:16px;margin:12px 0 0;max-width:46ch}
-.sede dl{margin:22px 0 0;display:grid;gap:14px;grid-template-columns:1fr 1fr}
-.sede dt{font-size:13px;color:var(--soft)}
-.sede dd{margin:2px 0 0;font-size:16px;color:var(--negro);font-weight:600}
-.cierre{text-align:center;padding:76px 0}
-.cierre h2{font-size:clamp(28px,3.2vw,40px);max-width:20ch;margin:0 auto;letter-spacing:-.03em}
-.cierre button{margin-top:22px;border:0;background:var(--rosa);color:#fff;border-radius:999px;padding:14px 26px;font-weight:700}
-footer{padding:26px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-
-/* panel */
-.panel{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 100px)}
-.side{background:var(--paper);border-right:1px solid var(--line);padding:22px 14px}
-.side h3{font-size:15px;padding:0 10px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.side h3 img{width:26px;height:26px;border-radius:50%}
-.side button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:transparent;border-radius:10px;padding:9px 10px;font-weight:600;font-size:14px;color:var(--muted);text-align:left;line-height:1.2}
-.side button small{display:block;font-size:10.5px;font-weight:700;margin-top:2px;color:var(--ok)}
-.side button small.full{color:#8a6100}
-.side button[aria-current="true"]{background:#f2eff5;color:var(--negro)}
-.badge{background:var(--rosa);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:2px 7px;min-width:20px;text-align:center}
-.badge.r{background:var(--bad)}
-.badge:empty{display:none}
-.pmain{padding:26px 28px 60px;min-width:0}
-.pmain h2{font-size:29px}
-.pmain .sub{color:var(--muted);margin:4px 0 22px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
-.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.kpi b{display:block;font:800 29px/1.1 var(--d);color:var(--negro);white-space:nowrap}
-.kpi span{font-size:13px;color:var(--muted)}
-.kpi.alert b{color:var(--bad)}
-.kpi.good b{color:var(--ok)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted)}
-.chips button[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:#fff}
-.chips select,.aviso-f select{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;font-size:13px;font-weight:600;color:var(--negro);max-width:100%}
-.rows{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px 150px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-.row .tag{justify-self:start}
-.row .act{justify-self:end}
-.row:last-child{border-bottom:0}
-.row b{display:block;font-size:15px}
-.row small{color:var(--soft);font-size:12.5px}
-.row .monto{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
-.row.nueva{background:#fff6fb}
-.row .acts2{display:flex;gap:6px;justify-self:end}
-.vacia{padding:18px 16px;color:var(--muted);font-size:14px}
-.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.debe{background:var(--bad-bg);color:var(--bad)}.tag.new{background:var(--rosa-bg);color:var(--rosa-2)}.tag.vence{background:var(--warn-bg);color:var(--warn)}.tag.full{background:#ffe9a8;color:#5a3e00}.tag.pr{background:var(--lila-bg);color:#4b1fa3}
-.act{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--rosa-2);white-space:nowrap}
+.tabs{display:flex;border-top:1px solid var(--line);background:#fbfafc;padding:6px 8px 14px;gap:4px;flex:0 0 auto}
+.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:6px 2px;font-size:11.5px;font-weight:700;color:var(--soft);position:relative;line-height:1.1}
+.tabs button i{display:block;font-style:normal;font-size:16px;margin-bottom:2px}
+.tabs button[aria-pressed="true"]{color:var(--rosa-2);background:var(--rosa-bg)}
+.tabs button.f{color:#9c7a1f}
+.tabs button.f[aria-pressed="true"]{color:var(--full);background:var(--full-bg)}
+.tabs .nb{position:absolute;top:1px;right:8px;background:var(--rosa);color:#fff;border-radius:999px;font-size:9.5px;padding:1px 5px;font-style:normal}
+.tabs .nb.r{background:var(--bad)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.kp div{background:#f7f5f9;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.kp b{display:block;font:800 19px/1.1 var(--d);color:var(--negro);white-space:nowrap}
+.kp span{font-size:11px;color:var(--muted)}
+.kp .g b{color:var(--ok)}.kp .a b{color:var(--bad)}
+.sec{font:700 11px/1 var(--s);letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin:12px 2px 7px}
+.card{border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:7px;background:#fff}
+.card.nueva{border-color:var(--rosa-tag);background:#fff8fc}
+.card b{display:block;font-size:14px;color:var(--negro)}
+.card small{display:block;color:var(--muted);font-size:12px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.debe{background:var(--bad-bg);color:var(--bad)}.tag.new{background:var(--rosa-bg);color:var(--rosa-2)}.tag.vence{background:var(--warn-bg);color:var(--warn)}.tag.full{background:var(--full-bg);color:var(--full)}.tag.pr{background:var(--lila-bg);color:#4b1fa3}
+.act{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--rosa-2);white-space:nowrap}
 .act.fill{background:var(--rosa);color:#fff;border-color:var(--rosa)}
-.next{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:1px solid #f6dd8c;border-radius:14px;padding:12px 16px;font-size:14px;color:#4a3700}
-.next button{border:0;background:none;padding:0;font-weight:700;color:#6b4d00;text-decoration:underline;text-underline-offset:3px}
-.cursos-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.cp{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;border-top:6px solid var(--rosa)}
-.cp h3{font-size:17px;font-stretch:112%}
-.cp > small{color:var(--muted);font-size:13px}
-.cp .g{margin-top:12px;font-size:13px;padding-top:10px;border-top:1px dashed var(--line)}
-.cp .g:first-of-type{border-top:0;padding-top:0}
-.cp .g > div:first-child{display:flex;justify-content:space-between;gap:6px 8px;font-weight:600;align-items:center;flex-wrap:wrap}
-.hor{display:flex;gap:5px;align-items:center}
-.hor select,.hor input{border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:#fff;font-size:12.5px;font-weight:600;color:var(--negro);min-height:28px}
-.hor input{width:84px}
-.cupo{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:var(--muted)}
-.cupo button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--rosa-2);line-height:1;padding:0}
-.cupo b{min-width:18px;text-align:center;color:var(--negro)}
-.cp .ver{margin-top:10px;border:0;background:none;padding:0;color:var(--rosa);font-weight:700;font-size:13px}
-.drawer{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;display:grid;gap:3px;font-size:13px;color:var(--ink)}
-.drawer div{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.drawer .tag{font-size:11px;padding:2px 8px}
-.precios-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;max-width:820px}
-.pp{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.pp label{display:block;font-size:13px;color:var(--muted);font-weight:600}
-.pp .in{display:flex;align-items:center;gap:6px;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+.acts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.cl{border:1px solid var(--line);border-left:5px solid var(--rosa);border-radius:13px;padding:9px 10px;margin-bottom:8px}
+.cl > b{display:block;font-size:14px;color:var(--negro)}
+.cl > small{color:var(--muted);font-size:11.5px}
+.sl{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.sl .linea{gap:6px}
+.hor{display:flex;gap:4px}
+.hor select,.hor input{border:1px solid var(--line);border-radius:8px;padding:2px 4px;background:#fff;font-size:12px;font-weight:600;color:var(--negro);min-height:28px}
+.hor select{width:88px}.hor input{width:78px}
+.cupo{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;color:var(--muted)}
+.cupo button.n{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--rosa-2);padding:0}
+.cupo b{min-width:16px;text-align:center;color:var(--negro)}
+.cupo .act{margin-left:auto;padding:4px 9px}
+.ver{border:0;background:none;padding:0;margin-top:7px;color:var(--rosa);font-weight:700;font-size:12px}
+.lista{margin-top:5px;display:grid;gap:4px;font-size:12.5px}
+.lista div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.lista .act{padding:2px 8px;font-size:11px}
+.pp{border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:8px}
+.pp label{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.pp .in{display:flex;align-items:center;gap:5px;margin-top:5px;border:1px solid var(--line);border-radius:10px;padding:0 10px}
 .pp .in span{font-weight:700;color:var(--soft)}
-.pp input{border:0;outline:0;padding:9px 0;width:100%;font:800 20px var(--d);color:var(--negro);background:transparent;min-width:0}
-.pp small{display:block;font-size:12px;color:var(--soft);margin-top:6px}
-.av-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px;align-items:start}
-.av-p > *{min-width:0}
-#av-clase{width:100%;text-overflow:ellipsis}
-.pmain > div{min-width:0}
-.cfg{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.cfg .it{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
-.cfg .it:last-child{border-bottom:0}
-.cfg .it b{display:block;font-size:15px;color:var(--negro)}
-.cfg .it small{color:var(--muted);font-size:13px}
-.tog{flex:0 0 46px;height:28px;border-radius:999px;border:0;background:#d8d3dd;position:relative;padding:0}
-.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pp input{border:0;outline:0;padding:7px 0;width:100%;font:800 18px var(--d);color:var(--negro);background:transparent;min-width:0}
+.pp small{display:block;font-size:11px;color:var(--soft);margin-top:4px}
+.chips{display:flex;gap:5px;margin-bottom:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:#fff}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row2 .m{font-weight:800;font-size:13px;white-space:nowrap}
+.card .row2 small{display:inline;font-size:11px;color:var(--soft)}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it b{display:block;font-size:13px;color:var(--negro)}
+.it small{color:var(--muted);font-size:11.5px}
+.tog{flex:0 0 40px;height:24px;border-radius:999px;border:0;background:#d8d3dd;position:relative;padding:0}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .tog[aria-pressed="true"]{background:var(--ok)}
-.tog[aria-pressed="true"]::after{left:21px}
-.aviso-f{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
-.aviso-f h3{font-size:18px;margin-bottom:4px}
-.aviso-f p{color:var(--muted);font-size:14px;margin:0 0 12px}
-.aviso-f .fila{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.aviso-f .fila button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted)}
-.aviso-f .fila button[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:#fff}
-.aviso-f .env{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
-.log{margin-top:16px}
-.log .row{grid-template-columns:minmax(0,1fr) auto}
+.tog[aria-pressed="true"]::after{left:19px}
+.box{border:1px solid var(--line);border-radius:13px;padding:4px 11px;margin-bottom:8px}
+.avf select{width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff;font-size:12.5px;font-weight:600;color:var(--negro);margin:8px 0 6px}
+.avf .chips{flex-wrap:wrap}
 
-.modal{position:fixed;inset:0;background:rgba(13,10,20,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
-.modal.on{display:flex}
-.modal .card{max-width:400px;width:100%;background:#fff;border-radius:22px;padding:22px}
-.modal h3{font-size:20px;margin-bottom:12px}
-.modal .acts{display:flex;gap:8px;margin-top:14px}
-.modal .acts button{flex:1;min-height:46px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--rosa-2)}
-.modal .acts button.fill{background:var(--rosa);color:#fff;border-color:var(--rosa)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--negro);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none}
+.sheet{position:absolute;inset:0;background:rgba(13,10,20,.45);display:flex;align-items:flex-end;z-index:5}
+.sheet > div{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:14px 14px 22px}
+.sheet h4{margin:0 0 9px;font:800 16px var(--d);color:var(--negro)}
+.sheet .bt{display:flex;gap:7px;margin-top:11px}
+.sheet .bt button{flex:1;min-height:42px;border-radius:11px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--rosa-2)}
+.sheet .bt button.fill{background:#1fa855;border-color:#1fa855;color:#fff}
+
+.pie{max-width:1160px;margin:0 auto;padding:8px 20px 34px;text-align:center;color:#8f879c;font-size:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:#fff;color:var(--negro);padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1080px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) 350px}
-  .recibe{grid-column:1/-1}
-  .feed{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-  .semana{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
-  .av-p{grid-template-columns:minmax(0,1fr)}
-  .tarifas{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:820px){
-  .hero{padding:34px 0 48px}
-  .hero .velo{background:radial-gradient(80% 50% at 80% 0%,rgba(123,69,224,.45),rgba(123,69,224,0) 70%),linear-gradient(180deg,rgba(13,10,20,.72) 0%,rgba(13,10,20,.92) 45%,rgba(13,10,20,.97) 100%)}
-  .hero-grid{grid-template-columns:1fr;gap:32px}
-  .av-grid,.cols,.sede{grid-template-columns:1fr}
-  .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .side h3{display:none}
-  .side button{width:auto;flex:1 1 calc(50% - 6px);gap:8px;border:1px solid var(--line)}
-  .pmain{padding:22px 16px 60px}
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kpi b{font-size:24px}
-  .row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
-  .row .monto{grid-column:1}
-  .row .tag{justify-self:end}
-  .row .tag + .tag{grid-column:1;justify-self:start}
-  .row .act,.row .acts2{grid-column:1/-1;justify-self:start}
-  .log .row{grid-template-columns:minmax(0,1fr) auto}
-  section.s{padding:58px 0}
+@media (min-width:1150px){.vistas{display:none}}
+@media (max-width:1149px){
+  .tres{grid-template-columns:var(--pw);padding-top:6px}
+  .vista:not(.on){display:none}
 }
 @media (max-width:600px){
-  .semana{grid-template-columns:1fr}
-  .clases{grid-template-columns:1fr 1fr}
-  .grilla{padding:10px;border-radius:18px}
-  .sede dl{grid-template-columns:1fr}
+  :root{--pw:min(80vw,340px)}
+  .top{padding:18px 16px 4px;gap:12px}
+  .top img{width:48px;height:48px}
+  .top h1{font-size:25px}
+  .top p{font-size:13px}
+  .cap{min-height:0;margin-bottom:12px}
+  .phone{border-radius:44px;padding:8px}
+  .screen{border-radius:37px;font-size:13px}
+  .sbar{padding:11px 22px 3px}
+  .sbar i{width:72px;height:20px}
 }
-@media (max-width:480px){
-  .wrap{padding:0 16px}
-  .brand small{display:none}
-  .brand img{height:34px;width:34px}
-  .brand b{font-size:17px}
-  .switch button{padding:7px 11px;font-size:13px}
-  .switch .lg{display:none}
-  .phone{width:318px;padding:8px;border-radius:40px}
-  .screen{border-radius:32px}
-  .tarifa b{font-size:19px}
-}
-@media (max-width:370px){.brand b{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#" aria-label="Salón DearK, Garín"><img src="logo.jpg" alt="" width="150" height="150"><b>Dear<i>K</i></b><small>Salón DearK I · Garín</small></a>
-    <div class="switch" role="group" aria-label="Cambiar vista">
-      <button type="button" data-v="alumnos" aria-pressed="true">Alumnos<small>Plan Inicial</small></button>
-      <button type="button" data-v="panel" aria-pressed="false">Panel<span class="lg"> de Isabel</span><small>Inicial y completo</small></button>
-    </div>
+  <img src="logo.jpg" alt="Logo de DearK" width="150" height="150">
+  <div>
+    <h1>Salón Dear<i>K</i></h1>
+    <p>K-Pop en Garín · <b>4.6 ★</b> en Google</p>
   </div>
 </header>
-<div class="nota-ej"><div class="wrap">Ejemplo de Compila del Plan Inicial para el Salón DearK. La dirección, el horario del salón y las propuestas son los que DearK publica; la grilla de clases, los cupos, los precios y los alumnos son de ejemplo y los cargan ustedes. Lo marcado como "Plan completo" se suma en el plan siguiente.</div></div>
 
-<!-- ================= ALUMNOS ================= -->
-<div id="v-alumnos">
-  <section class="hero">
-    <div class="foto" aria-hidden="true"></div><div class="velo" aria-hidden="true"></div><div class="stars" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker"><i>★</i>Academia de K-Pop · Garín</span>
-        <h1>Tu lugar en DearK, <em>desde el celu</em></h1>
-        <span class="kr" lang="ko">디얼케이 · SE UNA ESTRELLA</span>
-        <p class="lead">La alumna ve las clases y los lugares que quedan, se anota o pide su clase de prueba, y a Isabel le llega todo por WhatsApp, escrito y ordenado.</p>
-        <ul>
-          <li><i>★</i>K-Pop para todas las edades, por nivel, más MVideo + Modelaje y Zumba.</li>
-          <li><i>★</i>Cada clase muestra sus lugares y se cierra sola cuando se llena.</li>
-          <li><i>★</i>Isabel cambia cupos, horarios y precios desde su celu.</li>
-        </ul>
-        <div class="nota-g"><b>4.6</b><span class="est">★★★★★</span>en Google</div>
-      </div>
+<nav class="vistas" aria-label="Elegir vista"><div>
+  <button type="button" data-ver="alumna" aria-pressed="true">Alumna<small>así se anota</small></button>
+  <button type="button" data-ver="ini" aria-pressed="false">Isabel<small>Plan Inicial</small></button>
+  <button type="button" data-ver="full" aria-pressed="false">Isabel<small>Plan completo</small></button>
+</div></nav>
 
-      <div class="phone" aria-label="Ejemplo de la inscripción en el celular">
-        <div class="screen">
-          <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
-          <div class="apphead">
-            <div class="ah"><img src="logo.jpg" alt="" width="18" height="18">Salón DearK · Garín</div>
-            <h2 id="a-tit">Qué querés bailar?</h2>
-            <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="appbody" id="a-body"></div>
-          <div class="appfoot" id="a-foot"><button class="cta" id="a-cta" type="button" disabled>Elegí una clase</button></div>
-        </div>
+<main class="tres">
+  <section class="vista on" id="v-alumna" aria-label="Cómo lo ve la alumna">
+    <div class="cap"><span class="pl">Lo que ve la alumna</span><h2>Elige, ve lugares, se anota</h2></div>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+      <div class="apphead">
+        <div class="ah"><img src="logo.jpg" alt="" width="18" height="18">Salón DearK · Garín</div>
+        <h3 id="a-tit">Qué querés bailar?</h3>
+        <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
-
-      <div class="recibe">
-        <h3>Lo que le llega a Isabel</h3>
-        <p>Anotate en el celu y mirá cómo aparece acá.</p>
-        <div class="feed" id="feed">
-          <div class="vacio" id="feed-vacio">Todavía no entró ninguna inscripción hoy.</div>
-          <div class="notif"><small>Ayer · 21:40</small><b>Clase de prueba: K-Pop Kids</b>Martina, 8 años · sábado 19/12 10:30 <span class="ej">EJEMPLO</span></div>
-          <div class="notif"><small>Ayer · 18:15</small><b>Inscripción 2027: K-Pop Teens</b>Camila · martes y jueves 18:00 <span class="ej">EJEMPLO</span></div>
-        </div>
-      </div>
-    </div>
+      <div class="body" id="a-body"></div>
+      <div class="foot" id="a-foot"><button class="cta" id="a-cta" type="button" disabled>Elegí una clase</button></div>
+    </div></div>
   </section>
 
-  <section class="s">
-    <div class="wrap">
-      <div class="s-head">
-        <span class="tag-x ini">Incluido en el Plan Inicial</span>
-        <h2>La semana del salón, con los lugares de cada clase</h2>
-        <p>Cada clase dice cuántos lugares le quedan. Si la tocás, arranca la inscripción con esa clase elegida. Los días y horarios los cambia Isabel desde el panel.</p>
-      </div>
-      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por grupo"></div>
-      <div class="grilla"><div class="semana" id="semana"></div></div>
-      <div class="pie-g"><span>Salón abierto de martes a sábado, 10 a 20:30 hs. Zumba de los lunes con Charly, como la publicaron.</span><span>Grilla, edades y lugares: <span class="ej">EJEMPLO</span></span></div>
-    </div>
+  <section class="vista" id="v-ini" aria-label="Cómo lo ve Isabel, Plan Inicial">
+    <div class="cap"><span class="pl ini">Isabel · Plan Inicial</span><h2>Pedidos, cupos y precios</h2></div>
+    <div class="phone"><div class="screen" id="p-ini">
+      <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+      <div class="apphead"><div class="ah"><img src="logo.jpg" alt="" width="18" height="18">Panel de Isabel<span class="pl">Plan Inicial</span></div><h3 class="pt"></h3></div>
+      <div class="body"></div>
+      <div class="tabs"></div>
+    </div></div>
   </section>
 
-  <section class="s" style="padding-top:0">
-    <div class="wrap">
-      <div class="s-head"><h2>Del "me pasás los horarios?" al lugar reservado</h2></div>
-      <div class="cols">
-        <div><h3>Hoy</h3><ul>
-          <li>Cada familia escribe por WhatsApp o Instagram para preguntar horarios, edades, precios y si hay lugar.</li>
-          <li>Como el salón atiende solo con turno, cada visita o clase de prueba se coordina chat por chat.</li>
-          <li>Los lugares de cada grupo se cuentan a mano.</li>
-          <li>Los datos de cada alumna llegan sueltos y hay que pasarlos a la planilla.</li></ul></div>
-        <div><h3>Con el Plan Inicial</h3><ul>
-          <li>La alumna ve las clases con sus lugares y se anota a cualquier hora, también los domingos.</li>
-          <li>La clase de prueba se pide con día y hora, y le llega la dirección con el aviso de tocar timbre.</li>
-          <li>Todo llega al WhatsApp de Isabel con los datos escritos y el precio que corresponde.</li>
-          <li>En el panel ve las alumnas de cada clase y cambia cupos, días, horarios y precios desde el celu.</li></ul></div>
-      </div>
-      <div class="tarifas" id="tarifas"></div>
-      <p class="hint" style="margin-top:10px">Precios de ejemplo: los cargan ustedes en el panel y se actualizan solos en toda la página. Garín: se le paga a la profe Izzy, en efectivo, tarjeta, Mercado Pago o transferencia.</p>
-    </div>
+  <section class="vista full" id="v-full" aria-label="Cómo lo ve Isabel, Plan completo">
+    <div class="cap"><span class="pl full">Isabel · Plan completo</span><h2>Más cuotas, pagos y avisos</h2></div>
+    <div class="phone"><div class="screen" id="p-full">
+      <div class="sbar"><span>9:41</span><i></i><span>5G</span></div>
+      <div class="apphead"><div class="ah"><img src="logo.jpg" alt="" width="18" height="18">Panel de Isabel<span class="pl full">Plan completo</span></div><h3 class="pt"></h3></div>
+      <div class="body"></div>
+      <div class="tabs"></div>
+    </div></div>
   </section>
+</main>
 
-  <section class="s completo">
-    <div class="wrap">
-      <div class="s-head">
-        <span class="tag-x full">Plan completo · opcional</span>
-        <h2>Con el plan completo, también las cuotas</h2>
-        <p>Se suma el pago online de la matrícula o la cuota al anotarse, quién está al día y quién debe en cada clase, y los avisos que salen solos por WhatsApp. Nadie tiene que mandarlos uno por uno. Así lo recibe la familia:</p>
-      </div>
-      <div class="av-grid">
-        <div class="chat" aria-label="Ejemplo del chat de WhatsApp de una alumna">
-          <div class="chat-h"><img src="logo.jpg" alt="" width="36" height="36"><div><b>Salón DearK</b><small>cuenta de empresa</small></div></div>
-          <div class="chat-b">
-            <span class="dia-c">8 de marzo</span>
-            <span class="auto">Automático</span>
-            <div class="bubble">Hola Cami! Te recordamos que la cuota de marzo de K-Pop Teens vence el 10/3. Podés pagarla desde el link de pago. <small>10:00</small></div>
-            <span class="dia-c">11 de marzo</span>
-            <span class="auto">Automático</span>
-            <div class="bubble">Hola Cami! La cuota de marzo venció ayer y todavía figura pendiente. Si ya la pagaste, ignorá este mensaje. Gracias! <small>10:00</small></div>
-            <div class="bubble out">Ay se me pasó, ya la pagué 🙈 <small>10:42 ✓✓</small></div>
-            <span class="auto">Automático</span>
-            <div class="bubble">Recibido, gracias! Ya figurás al día. Nos vemos el martes ⭐ <small>10:43</small></div>
-          </div>
-        </div>
-        <div class="reglas">
-          <div class="regla"><span class="n">1</span><div><b>Matrícula o primera cuota al anotarse</b><span>Paga con el link de pago y el lugar queda confirmado sin escribirse con nadie.</span></div></div>
-          <div class="regla"><span class="n">2</span><div><b>Recordatorio antes del vencimiento</b><span>A cada alumna que todavía no pagó, con el link de pago.</span></div></div>
-          <div class="regla"><span class="n">3</span><div><b>Aviso de cuota vencida</b><span>Al día siguiente, solo a las que siguen pendientes. A las que pagaron no les llega nada.</span></div></div>
-          <div class="regla"><span class="n">4</span><div><b>Avisos a toda una clase</b><span>"Hoy no hay clase", "cambia el horario" o "ensayo para el show": le llega a cada alumna de esa clase.</span></div></div>
-          <p class="hint" style="margin-top:4px">Alumna, fechas y el link son de ejemplo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="s">
-    <div class="wrap sede">
-      <img src="salon.jpg" alt="Alumnas de DearK bailando K-Pop frente a una cámara" width="1040" height="780" loading="lazy">
-      <div>
-        <span class="tag-x">El salón</span>
-        <h2>Salón Dear<i>K</i> I</h2>
-        <p>Academia de arte y danza especializada en K-Pop, con videos, shows, certificados y profesorado de K-Pop. Destinado también a otras disciplinas.</p>
-        <dl>
-          <div><dt>Dirección</dt><dd>Sta. Fe 949 F, Garín (Puerta Blanca)</dd></div>
-          <div><dt>Horario</dt><dd>Martes a sábado, 10 a 20:30 hs</dd></div>
-          <div><dt>Ingreso</dt><dd>Tocar timbre, solo con turno</dd></div>
-          <div><dt>Instagram</dt><dd>@deark_bsas</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <div class="cierre wrap">
-    <h2>Querés ver cómo lo maneja Isabel?</h2>
-    <button type="button" data-ir-panel>Abrir el panel de DearK</button>
-  </div>
-</div>
-
-<!-- ================= PANEL ================= -->
-<div id="v-panel" hidden>
-  <div class="panel">
-    <nav class="side" aria-label="Secciones del panel">
-      <h3><img src="logo.jpg" alt="" width="26" height="26">Salón DearK</h3>
-      <button type="button" data-p="clases" aria-current="true"><span>Clases y alumnas<small>Plan Inicial</small></span></button>
-      <button type="button" data-p="insc" aria-current="false"><span>Pedidos nuevos<small>Plan Inicial</small></span><span class="badge" id="b-insc"></span></button>
-      <button type="button" data-p="precios" aria-current="false"><span>Precios<small>Plan Inicial</small></span></button>
-      <button type="button" data-p="cuotas" aria-current="false"><span>Cuotas<small class="full">Plan completo</small></span><span class="badge r" id="b-cuotas"></span></button>
-      <button type="button" data-p="avisos" aria-current="false"><span>Avisos<small class="full">Plan completo</small></span></button>
-    </nav>
-    <main class="pmain">
-      <div id="p-clases">
-        <h2>Clases y alumnas</h2>
-        <p class="sub">Cada círculo es un lugar. Cambiás el día y la hora, subís o bajás el cupo, cerrás una clase y ves la lista con su WhatsApp. La página se actualiza sola.</p>
-        <div class="kpis">
-          <div class="kpi"><b id="k-alumnos">0</b><span>alumnas anotadas</span></div>
-          <div class="kpi"><b id="k-pruebas">0</b><span>clases de prueba pedidas</span></div>
-          <div class="kpi"><b id="k-llenas">0</b><span>clases completas o cerradas</span></div>
-          <div class="kpi"><b id="k-libres">0</b><span>lugares libres</span></div>
-        </div>
-        <div class="cursos-p" id="cursos-p"></div>
-      </div>
-
-      <div id="p-insc" hidden>
-        <h2>Inscripciones y clases de prueba</h2>
-        <p class="sub">Las que entran desde el celu aparecen acá y en tu WhatsApp. Confirmás con un toque y se abre WhatsApp con el mensaje escrito para la alumna.</p>
-        <div class="rows" id="rows-insc"></div>
-      </div>
-
-      <div id="p-precios" hidden>
-        <h2>Precios</h2>
-        <p class="sub">Los cambiás acá y se actualizan en la página y en la inscripción. Probá cambiar uno y mirá la vista de alumnos.</p>
-        <div class="precios-p" id="precios-p"></div>
-      </div>
-
-      <div id="p-cuotas" hidden>
-        <h2>Cuotas de marzo</h2>
-        <div class="plan-av"><b>Esto es del plan completo.</b> El Plan Inicial es la inscripción desde el celu, las clases con sus alumnas, cupos, horarios y precios, y los pedidos nuevos. Esto se suma si querés llevar las cuotas y los pagos en el mismo sistema.</div>
-        <p class="sub">Vencieron el 10. Cuando una alumna paga con el link, queda al día sola; si le paga a Izzy en el salón, la marcás con un toque.</p>
-        <div class="kpis">
-          <div class="kpi good"><b id="k-pago">0</b><span>al día</span></div>
-          <div class="kpi alert"><b id="k-nopago">0</b><span>deben marzo</span></div>
-          <div class="kpi"><b id="k-cobrado">$ 0</b><span>cobrado</span></div>
-          <div class="kpi"><b id="k-falta">$ 0</b><span>falta cobrar</span></div>
-        </div>
-        <div class="chips" id="chips">
-          <button type="button" data-f="nopago" aria-pressed="true">Deben</button>
-          <button type="button" data-f="pago" aria-pressed="false">Al día</button>
-          <select id="f-clase" aria-label="Filtrar por clase"></select>
-        </div>
-        <div class="rows" id="rows"></div>
-        <div class="next"><span>El aviso de cuota vencida les sale solo a las que deben.</span><button type="button" data-ir-avisos>Ver los avisos</button></div>
-      </div>
-
-      <div id="p-avisos" hidden>
-        <h2>Avisos</h2>
-        <div class="plan-av"><b>Esto es del plan completo.</b> Junto con las cuotas, los avisos a las alumnas salen solos por WhatsApp.</div>
-        <div class="av-p">
-          <div>
-            <div class="cfg">
-              <div class="it"><div><b>Recordatorio antes del vencimiento</b><small>El 8, dos días antes, con el link de pago</small></div><button type="button" class="tog" data-tog="0" aria-pressed="true" aria-label="Recordatorio antes del vencimiento"></button></div>
-              <div class="it"><div><b>Aviso de cuota vencida</b><small>El 11, solo a las que no pagaron</small></div><button type="button" class="tog" data-tog="1" aria-pressed="true" aria-label="Aviso de cuota vencida"></button></div>
-              <div class="it"><div><b>Recordatorio de la clase de prueba</b><small>El día anterior, con la dirección y "tocar timbre"</small></div><button type="button" class="tog" data-tog="2" aria-pressed="true" aria-label="Recordatorio de la clase de prueba"></button></div>
-              <div class="it"><div><b>Al pagar, queda al día sola</b><small>Con el link de pago o la transferencia informada</small></div><button type="button" class="tog" data-tog="3" aria-pressed="true" aria-label="Marcar al día al pagar"></button></div>
-            </div>
-            <div class="aviso-f">
-              <h3>Avisar a toda una clase</h3>
-              <p>Elegís la clase y el aviso, y le llega a cada alumna por WhatsApp.</p>
-              <div class="fila"><select id="av-clase" aria-label="Clase"></select></div>
-              <div class="fila" id="av-tipos" role="group" aria-label="Tipo de aviso">
-                <button type="button" data-t="0" aria-pressed="true">No hay clase hoy</button>
-                <button type="button" data-t="1" aria-pressed="false">Cambio de horario</button>
-                <button type="button" data-t="2" aria-pressed="false">Ensayo para el show</button>
-              </div>
-              <div class="env"><span id="av-cuantos"></span><button type="button" class="act fill" id="av-enviar">Enviar aviso</button></div>
-            </div>
-            <div class="log">
-              <h3 style="font-size:18px;margin-bottom:10px">Avisos de cuota vencida del 11/3</h3>
-              <div class="rows" id="rows-log"></div>
-            </div>
-          </div>
-          <div class="chat" aria-label="Ejemplo del aviso que recibe una alumna">
-            <div class="chat-h"><img src="logo.jpg" alt="" width="36" height="36"><div><b>Salón DearK</b><small>así lo recibe la alumna</small></div></div>
-            <div class="chat-b">
-              <span class="dia-c">Hoy</span>
-              <span class="auto">Automático</span>
-              <div class="bubble" id="av-prev"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-</div>
-
-<footer><div class="wrap">Ejemplo hecho por Compila Software para el Salón DearK I, Sta. Fe 949 F, Garín. Dirección, horario del salón, "solo con turno", la forma de pago con la profe Izzy y las propuestas (K-Pop por edad y nivel, MVideo + Modelaje, Zumba de los lunes) salen de lo que DearK publica en su web, Google e Instagram. La grilla de clases, edades, cupos, precios, alumnas, pagos y fechas son de ejemplo. Lo marcado como "Plan completo" se suma en el plan siguiente. No se cobra nada ni se envía ningún mensaje real.</div></footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
-  <div class="card">
-    <h3 id="m-t">Mensaje por WhatsApp</h3>
-    <div class="wa"><small id="m-para"></small><div class="bubble out" id="m-msg"></div></div>
-    <div class="acts"><button type="button" id="m-no">Cancelar</button><button type="button" class="fill" id="m-ok">Abrir WhatsApp</button></div>
-  </div>
-</div>
+<p class="pie">Ejemplo de Compila Software para el Salón DearK I, Sta. Fe 949 F, Garín. Grupos, horarios, cupos, precios y alumnas son de ejemplo. No se cobra ni se envía nada real.</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Propuestas reales de DearK: K-Pop por edad y nivel, MVideo + Modelaje (DearK Entertainment), Zumba lunes 9 hs con Charly.
-// Nombres de grupos, edades, días, horarios, cupos (c) y ocupados (o): EJEMPLO, dentro del horario del salón (mar a sáb 10 a 20:30).
-const CATS=[["kid","Kids"],["teen","Teens"],["adu","+16"],["ent","MVideo y modelaje"],["zum","Zumba"]];
+// Real: K-Pop por edad y nivel, MVideo + Modelaje, Zumba lunes 9 hs con Charly, salón mar a sáb 10 a 20:30, se le paga a la profe Izzy.
+// EJEMPLO: nombres de grupos, edades, días, horarios, cupos (c), ocupados (o), precios, alumnas.
+const CATS=[["kid","Kids"],["teen","Teens"],["adu","+16"],["ent","MVideo"],["zum","Zumba"]];
 const COL={kid:"var(--k-kid)",teen:"var(--k-teen)",adu:"var(--k-adu)",ent:"var(--k-ent)",zum:"var(--k-zum)"};
 const CL=[
  {id:"kids",n:"K-Pop Kids",e:"6 a 10 años",p:"Izzy",k:"kid",ic:"KIDS",chico:1,g:[{d:"Mar",h:"17:00",c:12,o:9},{d:"Sáb",h:"10:30",c:12,o:11}]},
@@ -652,64 +296,63 @@ const CL=[
 const DIAS=[["Lun","Lunes"],["Mar","Martes"],["Mié","Miércoles"],["Jue","Jueves"],["Vie","Viernes"],["Sáb","Sábado"]];
 const DS={Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes","Sáb":"sábado"};
 const PL={Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes","Sáb":"sábados"};
-const PROX={Lun:"21/12",Mar:"22/12","Mié":"23/12",Jue:"17/12",Vie:"18/12","Sáb":"19/12"}; // próxima fecha desde hoy, de ejemplo
+const PROX={Lun:"21/12",Mar:"22/12","Mié":"23/12",Jue:"17/12",Vie:"18/12","Sáb":"19/12"};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const plata=n=>"$ "+Number(n).toLocaleString("es-AR");
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const cur=id=>CL.find(c=>c.id===id);
-// Precios: EJEMPLO, editables desde el panel.
 const P={c1:{t:"Cuota, 1 vez por semana",v:32000,s:"por mes"},c2:{t:"Cuota, 2 veces por semana",v:45000,s:"por mes"},mat:{t:"Matrícula 2027",v:15000,s:"una vez por año"},prueba:{t:"Clase de prueba",v:7000,s:"se descuenta si se anota"}};
 const cuota=n=>n>=2?P.c2.v:P.c1.v;
 const junta=a=>a.length===1?a[0]:a.slice(0,-1).join(", ")+" y "+a[a.length-1];
-const gname=g=>`${g.d} ${g.h}`;
 const glargo=g=>`${PL[g.d]} ${g.h}`;
 const cap=s=>s.replace(/^./,m=>m.toUpperCase());
+const fecha=g=>`${DS[g.d]} ${PROX[g.d]} ${g.h}`;
 const seats=(tot,occ,you)=>Array.from({length:tot},(_,i)=>`<i class="${i<occ?"":i===occ&&you?"you":"free"}"></i>`).join("");
+const libres=(t,o)=>{const l=t-o;return {l,cl:l===0?"no":l<=2?"poco":"ok",t:l===0?"Completa":l===1?"Queda 1":`Quedan ${l}`};};
 const est=g=>g.x?{l:0,cl:"no",t:"Cerrada"}:libres(g.c,g.o);
-const libres=(tot,occ)=>{const l=tot-occ;return {l,cl:l===0?"no":l<=2?"poco":"ok",t:l===0?"Completa":l===1?"Queda 1 lugar":`Quedan ${l}`};};
 
-// ---------- alumnas de ejemplo ----------
 const NOMK=["Martina","Olivia","Emma","Mía","Lola","Renata","Zoe","Catalina","Delfina","Isabella","Pilar","Alma","Bianca","Lara","Clara","Valentina","Sol","Jazmín"];
 const NOMA=["Camila","Agustina","Lucía","Micaela","Florencia","Julieta","Rocío","Milagros","Brenda","Daiana","Antonella","Paula","Natalia","Belén","Celeste","Morena","Candela","Abril","Victoria","Malena","Mariana","Gabriela","Romina","Silvina"];
 const INI="ABCDFGHLMNOPRSTV";
-const ALUMNOS=[]; let k=0;
-CL.forEach(c=>c.g.forEach((g,gi)=>{for(let i=0;i<g.o;i++){k++;
-  const L=c.chico?NOMK:NOMA, ya=k%5!==0;
-  ALUMNOS.push({n:`${L[(k*7)%L.length]} ${INI[(k*5+Math.floor(k/L.length))%INI.length]}.`,c:c.id,gis:[gi],ya,pago:ya?(k%6!==1):null});
-}}));
-const cami=ALUMNOS.find(a=>a.c==="teens1"&&a.ya); cami.n="Camila R."; cami.pago=false;
+const AL=[]; let k=0;
+CL.forEach(c=>c.g.forEach((g,gi)=>{for(let i=0;i<g.o;i++){k++;const L=c.chico?NOMK:NOMA;
+  AL.push({n:`${L[(k*7)%L.length]} ${INI[(k*5+Math.floor(k/L.length))%INI.length]}.`,c:c.id,gis:[gi],ya:k%5!==0,pago:k%6!==1,online:k%3===0});}}));
+const INSC=[
+ {n:"Martina L.",c:"kids",gis:[1],e:"nueva",pg:"salon",prueba:true,h:"Ayer 21:40"},
+ {n:"Abril S.",c:"adu",gis:[0],e:"nueva",pg:"mat",h:"Ayer 19:02"},
+ {n:"Camila R.",c:"teens1",gis:[0,1],e:"ok",pg:"salon",h:"Ayer 18:15"}];
+const montoOnline=a=>a.pg==="mat"?P.mat.v:a.pg==="mat1"?P.mat.v+cuota(a.gis.length):a.pg==="prueba"?P.prueba.v:0;
 
-// ---------- app del celular ----------
+// ================= app de la alumna =================
 const nuevo=()=>({paso:1,modo:"insc",cat:"teen",curso:null,gis:[],datos:null,ya:"no",pago:"salon"});
 let st=nuevo(), ultPaso=0;
 function app(){
   const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit"), pr=st.modo==="prueba";
-  $$("#a-prog i").forEach((i,j)=>{i.classList.toggle("on",j<Math.min(st.paso,4)&&j<3);i.classList.toggle("full",j===3&&st.paso>=4);});
+  $$("#a-prog i").forEach((i,j)=>i.classList.toggle("on",j<st.paso));
   $("#a-foot").hidden=st.paso===5;
   if(st.paso===1){
     tit.textContent="Qué querés bailar?";
-    body.innerHTML=`<div class="modo" role="group" aria-label="Qué querés hacer"><button type="button" data-modo="insc" aria-pressed="${!pr}"><b>Inscribirme</b><small>Lugar fijo para 2027</small></button><button type="button" data-modo="prueba" aria-pressed="${pr}"><b>Clase de prueba</b><small>Un día, con turno</small></button></div>`
+    body.innerHTML=`<div class="modo" role="group" aria-label="Qué querés hacer"><button type="button" data-modo="insc" aria-pressed="${!pr}"><b>Inscribirme</b><small>Lugar fijo 2027</small></button><button type="button" data-modo="prueba" aria-pressed="${pr}"><b>Clase de prueba</b><small>Un día, con turno</small></button></div>`
       +`<div class="cats" role="group" aria-label="Grupo">${CATS.map(([id,t])=>`<button type="button" data-cat="${id}" aria-pressed="${st.cat===id}">${t}</button>`).join("")}</div>`
-      +CL.filter(c=>c.k===st.cat).map(c=>`<button type="button" class="opt" data-c="${c.id}" aria-pressed="${st.curso===c.id}"><span class="ic" style="background:${COL[c.k]}">${c.ic}</span><span><b>${c.n}<span class="edad">${c.e}</span></b><small>con ${c.p} · ${junta([...new Set(c.g.map(g=>PL[g.d]))])}</small></span></button>`).join("")
-      +`<p class="hint">Grupos y horarios de ejemplo: los carga Isabel.</p>`;
-    $$("#a-body [data-modo]").forEach(b=>b.onclick=()=>{st.modo=b.dataset.modo;st.gis=[];app();});
-    $$("#a-body [data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st.curso=null;app();});
-    $$("#a-body .opt").forEach(b=>b.onclick=()=>{st.curso=b.dataset.c;st.gis=[];app();});
+      +CL.filter(c=>c.k===st.cat).map(c=>`<button type="button" class="opt" data-c="${c.id}" aria-pressed="${st.curso===c.id}"><span class="ic" style="background:${COL[c.k]}">${c.ic}</span><span><b>${c.n}</b><small><span class="edad">${c.e}</span>${junta([...new Set(c.g.map(g=>PL[g.d]))])}</small></span></button>`).join("")
+      +`<p class="hint">Grupos y horarios <span class="ej">EJEMPLO</span></p>`;
+    body.querySelectorAll("[data-modo]").forEach(b=>b.onclick=()=>{st.modo=b.dataset.modo;st.gis=[];app();});
+    body.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st.curso=null;app();});
+    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.curso=b.dataset.c;st.gis=[];app();});
     cta.disabled=!st.curso; cta.textContent=st.curso?"Ver días y lugares":"Elegí una clase";
     cta.onclick=()=>{const c=cur(st.curso);if(c.g.length===1&&est(c.g[0]).l>0)st.gis=[0];st.paso=2;app();};
   }
   if(st.paso===2){
     const c=cur(st.curso);
-    tit.textContent=pr?"Qué día venís a probar?":c.g.length>1?"Qué días venís?":"Tu horario";
+    tit.textContent=pr?"Qué día venís a probar?":"Qué días venís?";
     body.innerHTML=`<button class="back" type="button" data-back>← Cambiar clase</button>`
       +c.g.map((g,gi)=>{const s=est(g), sel=st.gis.includes(gi);
-        return `<button type="button" class="opt grp" data-g="${gi}" aria-pressed="${sel}" ${s.l===0?"disabled":""}><span class="linea"><b><span class="tick${pr?" r":""}" aria-hidden="true"></span>${pr?`${cap(DS[g.d])} ${PROX[g.d]} · ${g.h}`:cap(glargo(g))}</b><span class="lugares ${s.cl}">${s.t}</span></span><small>${c.n} · ${c.e}</small><span class="seats" aria-hidden="true">${seats(g.c,g.o,sel)}</span></button>`}).join("")
-      +(st.gis.length?`<div class="precio"><span>${pr?P.prueba.t:`${st.gis.length} ${st.gis.length===1?"vez":"veces"} por semana`}</span><b>${plata(pr?P.prueba.v:cuota(st.gis.length))}${pr?"":' <small style="font-weight:600;color:var(--muted)">por mes</small>'}</b></div>`:"")
-      +`<p class="hint">${pr?"Es un solo día: te esperamos con turno. ":c.g.length>1?"Podés marcar más de un día: la cuota se ajusta sola. ":""}Lugares y precios de ejemplo.</p>`;
-    $("[data-back]").onclick=()=>{st.paso=1;app();};
-    $$("#a-body [data-g]").forEach(b=>b.onclick=()=>{const gi=+b.dataset.g;
-      if(pr) st.gis=[gi]; else st.gis=st.gis.includes(gi)?st.gis.filter(x=>x!==gi):[...st.gis,gi].sort();
-      app();});
+        return `<button type="button" class="opt grp" data-g="${gi}" aria-pressed="${sel}" ${s.l===0?"disabled":""}><span class="linea"><b><span class="tick${pr?" r":""}" aria-hidden="true"></span>${pr?cap(fecha(g)):cap(glargo(g))}</b><span class="lug ${s.cl}">${s.t}</span></span><span class="seats" aria-hidden="true">${seats(g.c,g.o,sel)}</span></button>`}).join("")
+      +(st.gis.length?`<div class="precio"><span>${pr?"Clase de prueba":`${st.gis.length} ${st.gis.length===1?"vez":"veces"} por semana`}</span><b>${plata(pr?P.prueba.v:cuota(st.gis.length))}${pr?"":" /mes"}</b></div>`:"")
+      +`<p class="hint">${pr?"":c.g.length>1?"Podés marcar más de un día. ":""}Lugares y precios <span class="ej">EJEMPLO</span></p>`;
+    body.querySelector("[data-back]").onclick=()=>{st.paso=1;app();};
+    body.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const gi=+b.dataset.g;
+      st.gis=pr?[gi]:st.gis.includes(gi)?st.gis.filter(x=>x!==gi):[...st.gis,gi].sort();app();});
     cta.disabled=!st.gis.length; cta.textContent=st.gis.length?"Seguir":"Elegí un horario";
     cta.onclick=()=>{st.paso=3;app();};
   }
@@ -719,49 +362,43 @@ function app(){
     body.innerHTML=`<button class="back" type="button" data-back>← Cambiar ${pr?"día":"días"}</button>
       <label class="field">Nombre y apellido<input id="f-n" autocomplete="off" placeholder="${c.chico?"Martina Pérez":"Camila Ríos"}"></label>
       <div class="dos"><label class="field">Edad<input id="f-e" type="number" inputmode="numeric" min="4" max="99" placeholder="${c.chico?"12":"19"}"></label>
-      <div class="field">Ya baila en DearK?<div class="seg" role="group" aria-label="Ya baila en DearK"><button type="button" data-ya="si" aria-pressed="${st.ya==="si"}">Sí</button><button type="button" data-ya="no" aria-pressed="${st.ya==="no"}">No</button></div></div></div>
-      ${c.chico?'<label class="field">Mamá, papá o adulto a cargo<input id="f-r" autocomplete="off" placeholder="Laura"></label>':""}
-      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"></label>
-      <div class="mini-res"><div><span>${c.n}</span><b>${esc(pr?`${DS[c.g[st.gis[0]].d]} ${PROX[c.g[st.gis[0]].d]} ${c.g[st.gis[0]].h}`:junta(st.gis.map(i=>gname(c.g[i]))))}</b></div></div>`;
-    $("[data-back]").onclick=()=>{st.paso=2;app();};
-    $$("[data-ya]").forEach(b=>b.onclick=()=>{st.ya=b.dataset.ya;$$("[data-ya]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+      <div class="field">Ya baila acá?<div class="seg" role="group" aria-label="Ya baila en DearK"><button type="button" data-ya="si" aria-pressed="${st.ya==="si"}">Sí</button><button type="button" data-ya="no" aria-pressed="${st.ya==="no"}">No</button></div></div></div>
+      ${c.chico?'<label class="field">Adulto a cargo<input id="f-r" autocomplete="off" placeholder="Laura"></label>':""}
+      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"></label>`;
+    body.querySelector("[data-back]").onclick=()=>{st.paso=2;app();};
+    body.querySelectorAll("[data-ya]").forEach(b=>b.onclick=()=>{st.ya=b.dataset.ya;body.querySelectorAll("[data-ya]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
     const valida=()=>{cta.disabled=!($("#f-n").value.trim()&&$("#f-t").value.trim());};
-    $$("#a-body input").forEach(i=>i.oninput=valida); valida();
+    body.querySelectorAll("input").forEach(i=>i.oninput=valida); valida();
     cta.textContent="Seguir";
     cta.onclick=()=>{st.datos={n:$("#f-n").value.trim(),e:$("#f-e").value,r:$("#f-r")?$("#f-r").value.trim():"",t:$("#f-t").value.trim()};st.paso=4;app();};
   }
   if(st.paso===4){
     const q=cuota(st.gis.length);
-    tit.textContent=pr?"Pago de la prueba":"Matrícula y cuota";
-    const ops=pr?[
-      ["salon","Pago en el salón","A la profe Izzy: efectivo, tarjeta, MP o transferencia",null,"i"],
-      ["prueba","Pagar la clase ahora","Link de pago",P.prueba.v,"f"]]:[
-      ["salon","Pago en el salón","A la profe Izzy: efectivo, tarjeta, MP o transferencia",null,"i"],
-      ["mat","Pagar la matrícula ahora","Link de pago",P.mat.v,"f"],
-      ["mat1","Matrícula y primera cuota","Link de pago",P.mat.v+q,"f"]];
+    tit.textContent="Cómo pagás?";
+    const ops=pr?[["salon","En el salón","A Izzy: efectivo, tarjeta, MP o transferencia",null,"i"],["prueba","Pagar ahora online","Link de pago",P.prueba.v,"f"]]
+      :[["salon","En el salón","A Izzy: efectivo, tarjeta, MP o transferencia",null,"i"],["mat","Matrícula online","Link de pago",P.mat.v,"f"],["mat1","Matrícula y 1ª cuota","Link de pago",P.mat.v+q,"f"]];
     if(!ops.some(o=>o[0]===st.pago)) st.pago="salon";
-    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar datos</button>
-      <div class="pago-full"><span>⚡</span><span><b>El pago online es del plan completo.</b> Con el Plan Inicial el pedido llega igual y se paga en el salón.</span></div>`
-      +ops.map(([id,t,s,m,pl])=>`<button type="button" class="opt pago" data-pg="${id}" aria-pressed="${st.pago===id}"><span><b>${t}</b><small>${pl==="i"?'<span class="badge-i">Plan Inicial</span>':'<span class="badge-f">Plan completo</span>'} ${s}</small></span>${m?`<span class="monto-p">${plata(m)}</span>`:""}</button>`).join("")
-      +`<p class="hint">Precios de ejemplo.</p>`;
-    $("[data-back]").onclick=()=>{st.paso=3;app();};
-    const txt=()=>st.pago==="salon"?(pr?"Pedir mi clase de prueba":"Inscribirme para 2027"):"Pagar y confirmar";
-    $$("#a-body [data-pg]").forEach(b=>b.onclick=()=>{st.pago=b.dataset.pg;$$("#a-body [data-pg]").forEach(x=>x.setAttribute("aria-pressed",x===b));cta.textContent=txt();});
+    body.innerHTML=`<button class="back" type="button" data-back>← Cambiar datos</button>`
+      +ops.map(([id,t,s,m,pl])=>`<button type="button" class="opt" data-pg="${id}" aria-pressed="${st.pago===id}"><span><b>${t}</b><small>${pl==="i"?'<span class="badge-i">Plan Inicial</span>':'<span class="badge-f">Plan completo</span>'}${s}</small></span>${m?`<span class="monto-p">${plata(m)}</span>`:""}</button>`).join("");
+    body.querySelector("[data-back]").onclick=()=>{st.paso=3;app();};
+    const txt=()=>st.pago==="salon"?(pr?"Pedir mi clase de prueba":"Inscribirme"):"Pagar y confirmar";
+    body.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{st.pago=b.dataset.pg;body.querySelectorAll("[data-pg]").forEach(x=>x.setAttribute("aria-pressed",x===b));cta.textContent=txt();});
     cta.disabled=false; cta.textContent=txt();
     cta.onclick=()=>{st.paso=5;registrar();app();};
   }
   if(st.paso===5){
-    const c=cur(st.curso), d=st.datos, nom=d.n.split(" ")[0], q=cuota(st.gis.length), g0=c.g[st.gis[0]];
-    const dias=pr?`${DS[g0.d]} ${PROX[g0.d]} a las ${g0.h}`:junta(st.gis.map(i=>glargo(c.g[i])));
-    const pagado=st.pago==="mat"?P.mat.v:st.pago==="mat1"?P.mat.v+q:st.pago==="prueba"?P.prueba.v:0;
+    const c=cur(st.curso), d=st.datos, nom=d.n.split(" ")[0], g0=c.g[st.gis[0]];
+    const dias=pr?fecha(g0):junta(st.gis.map(i=>glargo(c.g[i])));
+    const pagado=st.pago!=="salon";
     tit.textContent="Listo!";
-    body.innerHTML=`<div class="done"><div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>${pr?`${esc(nom)}, te esperamos!`:`${esc(nom)} tiene su lugar`}</h2>
+    body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>${pr?`${esc(nom)}, te esperamos!`:`${esc(nom)} tiene su lugar`}</h3>
       <p>${c.n} · ${esc(dias)}</p>
-      ${pagado?`<div class="recibo"><span><b>Pago aprobado · ${plata(pagado)}</b>${st.pago==="mat"?"Matrícula 2027":st.pago==="mat1"?"Matrícula y primera cuota":"Clase de prueba"}</span><span class="tag full">Plan completo</span></div>`:""}
-      <div class="timbre"><span>🔔</span><span><b>Sta. Fe 949 F, Garín (Puerta Blanca).</b> Tocá timbre: atendemos solo con turno, y el tuyo ya está.</span></div>
-      <div class="wa"><small>Se abre WhatsApp con el pedido para Isabel</small><div class="bubble out">Hola DearK! ${pr?`Quiero una clase de prueba de ${c.n} (${c.e}) para ${esc(d.n)}${d.e?`, ${esc(d.e)} años`:""}, el ${esc(dias)}.`:`Quiero inscribir para 2027 a ${esc(d.n)}${d.e?` (${esc(d.e)} años)`:""} en ${c.n} (${c.e}), ${esc(dias)}.`} ${st.ya==="si"?"Ya baila en DearK.":"Es su primera vez en DearK."}${d.r?` Adulto a cargo: ${esc(d.r)}.`:""} WhatsApp: ${esc(d.t)}. ${pagado?"Ya pagué con el link.":"Pago en el salón."}</div></div>
-      <button class="back" type="button" id="otra" style="margin-top:16px">Anotar a otra persona</button></div>`;
+      <div class="timbre"><span>🔔</span><span><b>Sta. Fe 949 F, Garín.</b> Tocá timbre: atendemos solo con turno, y el tuyo ya está.</span></div>
+      <div class="wa"><small>Le llega a Isabel por WhatsApp</small><div class="bubble out">${pr?"Clase de prueba":"Inscripción 2027"}: ${esc(d.n)}${d.e?`, ${esc(d.e)} años`:""}. ${c.n} (${c.e}), ${esc(dias)}.${d.r?` Adulto: ${esc(d.r)}.`:""} WhatsApp ${esc(d.t)}. ${pagado?"Pagó online.":"Paga en el salón."}</div></div>
+      <button class="ir" type="button" id="ir">Ver cómo le llega a Isabel →</button>
+      <button class="back" type="button" id="otra" style="margin-top:12px">Anotar a otra persona</button></div>`;
+    $("#ir").onclick=()=>{PN.ini.tab="hoy";PN.full.tab="hoy";paneles();ver("ini",true);};
     $("#otra").onclick=()=>{const m=st.modo,ca=st.cat;st=nuevo();st.modo=m;st.cat=ca;app();};
   }
   if(st.paso!==ultPaso){body.scrollTop=0;ultPaso=st.paso;}
@@ -769,143 +406,116 @@ function app(){
 function registrar(){
   const c=cur(st.curso), pr=st.modo==="prueba";
   st.gis.forEach(gi=>{const g=c.g[gi]; if(g.o<g.c) g.o++;});
-  const al={n:st.datos.n,c:st.curso,gis:[...st.gis],ya:st.ya==="si",pago:st.pago==="mat1"?true:null,prueba:pr};
-  ALUMNOS.push(al);
-  INSC.unshift({n:st.datos.n,c:st.curso,gis:[...st.gis],e:"nueva",web:1,pg:st.pago,prueba:pr,al});
-  $("#feed-vacio").hidden=true;
-  const g0=c.g[st.gis[0]];
-  const d=document.createElement("div");d.className="notif nuevo";
-  d.innerHTML=`<small>Recién · desde la web</small><b>${pr?"Clase de prueba":"Inscripción 2027"}: ${c.n}</b>${esc(st.datos.n)}${st.datos.e?`, ${esc(st.datos.e)} años`:""} · ${esc(pr?`${DS[g0.d]} ${PROX[g0.d]} ${g0.h}`:junta(st.gis.map(i=>glargo(c.g[i]))))}${st.pago!=="salon"?" · pagó online":""}`;
-  $("#feed").insertBefore(d,$("#feed").children[1]);
-  semana(); panel();
+  AL.push({n:st.datos.n,c:st.curso,gis:[...st.gis],ya:st.ya==="si",pago:st.pago==="mat1",online:st.pago==="mat1",prueba:pr,nueva:1});
+  INSC.unshift({n:st.datos.n,c:st.curso,gis:[...st.gis],e:"nueva",pg:st.pago,prueba:pr,h:"Recién",web:1});
+  paneles();
 }
 
-// ---------- semana ----------
-let fil="todas";
-$("#filtros").innerHTML=[["todas","Todas"],...CATS].map(([id,t])=>`<button type="button" data-k="${id}" aria-pressed="${id==="todas"}">${t}</button>`).join("");
-function semana(){
-  $("#semana").innerHTML=DIAS.map(([d,largo])=>{
-    const items=[];
-    CL.forEach(c=>c.g.forEach((g,gi)=>{ if(g.d===d) items.push({c,g,gi}); }));
-    items.sort((a,b)=>a.g.h.localeCompare(b.g.h));
-    const vis=items.filter(({c})=>fil==="todas"||fil===c.k).length;
-    return `<div class="dia"><h3>${largo}<small>${d==="Lun"?"solo Zumba":"10 a 20:30 hs"}</small></h3><div class="clases">${items.map(({c,g,gi})=>{const s=est(g);
-      return `<button type="button" class="clase ${s.l===0?"lleno":""} ${fil==="todas"||fil===c.k?"":"off"}" style="background:${COL[c.k]}" data-sc="${c.id}" data-sg="${gi}"><small>${g.h} hs</small><b>${c.n}</b><span>${c.e}</span><em>${g.x?"Cerrada":s.l===0?"Completa":s.l===1?"1 lugar":`${s.l} lugares`}</em></button>`}).join("")}${vis?"":'<div class="sin">Sin clases de este grupo</div>'}</div></div>`;
-  }).join("");
-  $$("#semana .clase").forEach(b=>b.onclick=()=>{
-    const c=cur(b.dataset.sc);
-    if(b.classList.contains("lleno")){toast(c.g[+b.dataset.sg].x?"Esa clase está cerrada por ahora.":"Esa clase está completa. Puede anotarse en otro día o quedar en lista de espera.");return;}
-    st={...nuevo(),paso:2,modo:st.modo,cat:c.k,curso:c.id,gis:[+b.dataset.sg]}; app();
-    {const ph=$(".phone");window.scrollTo({top:ph.getBoundingClientRect().top+scrollY-74,behavior:"smooth"});}
-  });
+// ================= paneles de Isabel =================
+const PN={ini:{tab:"hoy",open:new Set(),sheet:null},full:{tab:"hoy",open:new Set(),sheet:null,filtro:"nopago",av:0,avc:"teens1|0",tog:[1,1,1,1]}};
+const TABS={ini:[["hoy","Hoy","📥"],["clases","Clases","🗓️"],["precios","Precios","💲"]],
+  full:[["hoy","Hoy","📥"],["clases","Clases","🗓️"],["cuotas","Cuotas","💳",1],["avisos","Avisos","🔔",1]]};
+const TIT={hoy:"Pedidos de hoy",clases:"Clases y alumnas",precios:"Precios",cuotas:"Cuotas de marzo",avisos:"Avisos automáticos"};
+const activas=()=>AL.filter(a=>a.ya&&!a.prueba&&!a.nueva);
+function paneles(){panel("ini");panel("full");}
+function panel(m){
+  const root=$("#p-"+m), body=root.querySelector(".body"), s=PN[m], sc=body.scrollTop, full=m==="full";
+  const nuevas=INSC.filter(i=>i.e==="nueva").length, deben=activas().filter(a=>!a.pago).length;
+  root.querySelector(".tabs").innerHTML=TABS[m].map(([id,t,ic,f])=>`<button type="button" class="${f?"f":""}" data-a="tab" data-v="${id}" aria-pressed="${s.tab===id}"><i aria-hidden="true">${ic}</i>${t}${id==="hoy"&&nuevas?`<em class="nb">${nuevas}</em>`:""}${id==="cuotas"&&deben?`<em class="nb r">${deben}</em>`:""}</button>`).join("");
+  root.querySelector(".pt").textContent=TIT[s.tab];
+  let h="";
+  if(s.tab==="hoy"){
+    const libresT=CL.reduce((t,c)=>t+c.g.reduce((u,g)=>u+(g.x?0:g.c-g.o),0),0);
+    const cobrado=INSC.reduce((t,a)=>t+montoOnline(a),0);
+    h=`<div class="kp"><div><b>${nuevas}</b><span>pedidos nuevos</span></div>${full?`<div class="g"><b>${plata(cobrado)}</b><span>cobrado online</span></div>`:`<div><b>${libresT}</b><span>lugares libres</span></div>`}</div>`
+     +INSC.map((a,i)=>{const c=cur(a.c), g0=c.g[a.gis[0]], cuando=a.prueba?fecha(g0):junta(a.gis.map(x=>glargo(c.g[x])));
+       const pago=full&&a.pg!=="salon"?`<span class="tag full">Pagó online ${plata(montoOnline(a))}</span>`:`<span class="tag vence">Paga en el salón</span>`;
+       return `<div class="card ${a.e==="nueva"?"nueva":""}"><div class="row2"><b>${esc(a.n)}</b><small>${a.h}</small></div><small>${c.n} · ${c.e}</small><small>${cap(cuando)}</small>
+       <div class="tags">${a.prueba?'<span class="tag pr">Clase de prueba</span>':'<span class="tag new">Inscripción</span>'}${pago}${a.e==="ok"?'<span class="tag ok">Confirmada ✓</span>':""}</div>
+       ${a.e==="nueva"?`<div class="acts"><button type="button" class="act fill" data-a="conf" data-v="${i}">Confirmar por WhatsApp</button></div>`:""}</div>`}).join("")
+     +`<p class="hint">Alumnas y pedidos <span class="ej">EJEMPLO</span></p>`;
+  }
+  if(s.tab==="clases"){
+    h=`<p class="hint" style="margin:0 2px 8px">Cambiá día, hora y cupo: la inscripción se actualiza sola.</p>`+CL.map(c=>`<div class="cl" style="border-left-color:${COL[c.k]}"><b>${c.n}</b><small>${c.e} · ${c.p}</small>`
+      +c.g.map((g,gi)=>{const s2=est(g), key=c.id+gi, al=AL.filter(a=>a.c===c.id&&a.gis.includes(gi));
+      return `<div class="sl"><div class="linea"><span class="hor"><select data-c="dia" data-v="${c.id}|${gi}" aria-label="Día">${DIAS.map(([d,l])=>`<option value="${d}" ${d===g.d?"selected":""}>${l}</option>`).join("")}</select><input type="time" step="900" value="${g.h}" data-c="hora" data-v="${c.id}|${gi}" aria-label="Hora"></span><span class="lug ${s2.cl}">${g.x?"Cerrada":`${g.o}/${g.c}`}</span></div>
+      <div class="seats">${seats(g.c,g.o)}</div>
+      <div class="cupo">Cupo<button type="button" class="n" data-a="cupo" data-v="${c.id}|${gi}|-1" aria-label="Bajar el cupo">−</button><b>${g.c}</b><button type="button" class="n" data-a="cupo" data-v="${c.id}|${gi}|1" aria-label="Subir el cupo">+</button><button type="button" class="act" data-a="cerrar" data-v="${c.id}|${gi}">${g.x?"Abrir":"Cerrar"}</button></div>
+      <button type="button" class="ver" data-a="ver" data-v="${key}" aria-expanded="${s.open.has(key)}">${s.open.has(key)?"Ocultar alumnas":`Ver las ${al.length} alumnas`}</button>
+      ${s.open.has(key)?`<div class="lista">${al.map(a=>`<div><span>${esc(a.n)} ${a.prueba?'<span class="tag pr">Prueba</span>':a.nueva||!a.ya?'<span class="tag new">Nueva</span>':""}${full&&a.ya&&!a.prueba&&!a.nueva?(a.pago?' <span class="tag ok">Al día</span>':' <span class="tag debe">Debe</span>'):""}</span><button type="button" class="act" data-a="wa" data-v="${esc(a.n)}">WhatsApp</button></div>`).join("")}</div>`:""}</div>`}).join("")+`</div>`).join("");
+  }
+  if(s.tab==="precios"){
+    h=`<p class="hint" style="margin:0 2px 8px">Los cambiás acá y se actualizan en la inscripción.</p>`+Object.entries(P).map(([kk,p])=>`<div class="pp"><label for="pp-${kk}">${p.t}</label><div class="in"><span>$</span><input id="pp-${kk}" data-c="precio" data-v="${kk}" inputmode="numeric" value="${p.v.toLocaleString("es-AR")}"></div><small>${p.s}</small></div>`).join("")
+      +`<p class="hint">Precios <span class="ej">EJEMPLO</span></p>`;
+  }
+  if(s.tab==="cuotas"){
+    const act=activas(), si=act.filter(a=>a.pago), no=act.filter(a=>!a.pago);
+    const lista=s.filtro==="pago"?si:no;
+    h=`<div class="kp"><div class="g"><b>${si.length}</b><span>al día</span></div><div class="a"><b>${no.length}</b><span>deben marzo</span></div><div><b>${plata(si.reduce((t,a)=>t+cuota(a.gis.length),0))}</b><span>cobrado</span></div><div><b>${plata(no.reduce((t,a)=>t+cuota(a.gis.length),0))}</b><span>falta cobrar</span></div></div>
+      <div class="chips"><button type="button" data-a="filtro" data-v="nopago" aria-pressed="${s.filtro==="nopago"}">Deben</button><button type="button" data-a="filtro" data-v="pago" aria-pressed="${s.filtro==="pago"}">Al día</button></div>`
+      +(lista.length?lista.map(a=>{const c=cur(a.c),i=AL.indexOf(a);return `<div class="card"><div class="row2"><b>${esc(a.n)}</b><span class="m">${plata(cuota(a.gis.length))}</span></div><small>${c.n} · ${c.e}</small>
+        <div class="tags">${a.pago?`<span class="tag ok">Al día</span>${a.online?'<span class="tag full">Pagó con link</span>':'<span class="tag vence">Pagó en el salón</span>'}`:'<span class="tag debe">Venció el 10/3</span>'}</div>
+        ${a.pago?"":`<div class="acts"><button type="button" class="act" data-a="rec" data-v="${i}">Recordar</button><button type="button" class="act fill" data-a="pago" data-v="${i}">Pagó</button></div>`}</div>`}).join(""):`<p class="hint">Nadie en esta lista.</p>`)
+      +`<p class="hint">Alumnas y montos <span class="ej">EJEMPLO</span></p>`;
+  }
+  if(s.tab==="avisos"){
+    const [id,gi]=s.avc.split("|"), c=cur(id), g=c.g[+gi], n=AL.filter(a=>a.c===id&&a.gis.includes(+gi)).length;
+    const [hh,mm]=g.h.split(":"), nueva=`${String(+hh+1).padStart(2,"0")}:${mm}`;
+    const T=[`Hola! Hoy ${DS[g.d]} no hay clase de ${c.n} de las ${g.h}. Nos vemos la semana que viene!`,`Hola! Desde la semana que viene, ${c.n} de los ${PL[g.d]} pasa a las ${nueva}.`,`Hola! Este sábado ensayamos la coreo de ${c.n} para el show ⭐ Te pasamos el horario por acá.`];
+    const R=[["Recordatorio de cuota","El 8, con el link de pago"],["Cuota vencida","El 11, solo a las que deben"],["Recordatorio de la prueba","El día antes, con la dirección"],["Al pagar, queda al día sola","Con el link de pago"]];
+    h=`<div class="sec" style="margin-top:0">Salen solos</div><div class="box">${R.map(([t,d],j)=>`<div class="it"><div><b>${t}</b><small>${d}</small></div><button type="button" class="tog" data-a="tog" data-v="${j}" aria-pressed="${!!s.tog[j]}" aria-label="${t}"></button></div>`).join("")}</div>
+      <div class="sec">Avisar a una clase</div><div class="box avf" style="padding-bottom:11px"><select data-c="avc" aria-label="Clase">${CL.map(cc=>cc.g.map((gg,j)=>`<option value="${cc.id}|${j}" ${s.avc===cc.id+"|"+j?"selected":""}>${cc.ic==="T1"?"Teens Inicial":cc.ic==="T2"?"Teens Avanzado":cc.n} · ${glargo(gg)}</option>`).join("")).join("")}</select>
+      <div class="chips">${["No hay clase","Cambio de horario","Ensayo"].map((t,j)=>`<button type="button" data-a="avt" data-v="${j}" aria-pressed="${s.av===j}">${t}</button>`).join("")}</div>
+      <div class="wa"><small>Así le llega a cada alumna</small><div class="bubble">${esc(T[s.av])}</div></div>
+      <div class="row2" style="margin-top:9px"><small style="color:var(--muted);font-size:12px">Le llega a ${n} alumnas</small><button type="button" class="act fill" data-a="enviar">Enviar aviso</button></div></div>`;
+  }
+  body.innerHTML=h;
+  if(s.tab===s.last) body.scrollTop=sc; else body.scrollTop=0; s.last=s.tab;
+  const old=root.querySelector(".sheet"); if(old) old.remove();
+  if(s.sheet){const a=s.sheet.a, c=cur(a.c), nom=a.n.split(" ")[0], g0=c.g[a.gis[0]];
+    const msg=s.sheet.t==="conf"
+      ?(a.prueba?`Hola ${nom}! Te confirmo la clase de prueba de ${c.n} el ${fecha(g0)}. Sta. Fe 949 F, Garín: tocá timbre. Te esperamos!`
+        :`Hola ${nom}! Ya tenés tu lugar para 2027 en ${c.n}, ${junta(a.gis.map(x=>glargo(c.g[x])))}. Te esperamos en Sta. Fe 949 F (tocá timbre)!`)
+      :`Hola ${nom}! Te recordamos que la cuota de marzo de ${c.n} venció el 10/3: ${plata(cuota(a.gis.length))}. Si ya la pagaste, avisanos. Gracias!`;
+    const d=document.createElement("div");d.className="sheet";
+    d.innerHTML=`<div><h4>${s.sheet.t==="conf"?"Confirmar a ":"Recordar a "}${esc(a.n)}</h4><div class="wa"><small>Mensaje listo para mandar</small><div class="bubble out">${esc(msg)}</div></div><div class="bt"><button type="button" data-a="no">Cancelar</button><button type="button" class="fill" data-a="ok">Abrir WhatsApp</button></div></div>`;
+    root.appendChild(d);}
 }
-$$("#filtros button").forEach(b=>b.onclick=()=>{fil=b.dataset.k;$$("#filtros button").forEach(x=>x.setAttribute("aria-pressed",x===b));semana();});
-
-// ---------- precios ----------
-function tarifas(){
-  $("#tarifas").innerHTML=Object.values(P).map(p=>`<div class="tarifa"><span>${p.t}</span><b>${plata(p.v)}</b><small>${p.s} · <span class="ej">EJEMPLO</span></small></div>`).join("");
+function enPanel(m,e){
+  const s=PN[m];
+  if(s.sheet&&e.target.classList.contains("sheet")){s.sheet=null;paneles();return;}
+  const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a, v=b.dataset.v;
+  if(a==="tab"){s.tab=v;s.sheet=null;}
+  if(a==="conf"){s.sheet={t:"conf",a:INSC[+v]};}
+  if(a==="rec"){s.sheet={t:"rec",a:AL[+v]};}
+  if(a==="no"){s.sheet=null;}
+  if(a==="ok"){if(s.sheet.t==="conf")s.sheet.a.e="ok"; s.sheet=null; toast("Se abre WhatsApp con el mensaje escrito. En el ejemplo no se envía.");}
+  if(a==="ver"){s.open.has(v)?s.open.delete(v):s.open.add(v);}
+  if(a==="cupo"){const [id,gi,d]=v.split("|"), g=cur(id).g[+gi], n=g.c+(+d); if(n<g.o){toast("No podés bajar el cupo por debajo de las anotadas.");return;} if(n>30)return; g.c=n; toast(n===g.o?"Clase completa: ya no aparece con lugares.":"Cupo actualizado en la inscripción.");}
+  if(a==="cerrar"){const [id,gi]=v.split("|"), g=cur(id).g[+gi]; g.x=!g.x; if(g.x&&st.curso===id)st.gis=st.gis.filter(x=>x!==+gi); toast(g.x?"Clase cerrada: ya no aparece para anotarse.":"Clase abierta otra vez.");}
+  if(a==="wa"){toast("Se abre el chat con "+v+". En el ejemplo no se abre.");return;}
+  if(a==="filtro"){s.filtro=v;}
+  if(a==="pago"){const al=AL[+v]; al.pago=true; toast(al.n+" quedó al día.");}
+  if(a==="tog"){s.tog[+v]=!s.tog[+v]; toast(s.tog[+v]?"Activado: sale solo.":"Desactivado.");}
+  if(a==="avt"){s.av=+v;}
+  if(a==="enviar"){toast("El aviso sale por WhatsApp a cada alumna. En el ejemplo no se envía.");return;}
+  paneles(); if(st.paso<=2||st.paso===4) app();
 }
-function preciosPanel(){
-  $("#precios-p").innerHTML=Object.entries(P).map(([k,p])=>`<div class="pp"><label for="pp-${k}">${p.t}</label><div class="in"><span>$</span><input id="pp-${k}" data-pp="${k}" inputmode="numeric" value="${p.v.toLocaleString("es-AR")}"></div><small>${p.s}</small></div>`).join("");
-  $$("[data-pp]").forEach(i=>i.onchange=()=>{const v=parseInt(i.value.replace(/\D/g,""),10);if(!v){i.value=P[i.dataset.pp].v.toLocaleString("es-AR");return;}P[i.dataset.pp].v=v;i.value=v.toLocaleString("es-AR");tarifas();panel();if(st.paso===2||st.paso===4)app();toast("Precio guardado. Ya se ve así en la página y en la inscripción.");});
+function cambioPanel(m,e){
+  const el=e.target, c=el.dataset.c, v=el.dataset.v; if(!c) return;
+  if(c==="dia"){const [id,gi]=v.split("|"); cur(id).g[+gi].d=el.value; toast("Día cambiado: la inscripción ya lo muestra.");}
+  if(c==="hora"){if(!el.value)return; const [id,gi]=v.split("|"); cur(id).g[+gi].h=el.value; toast("Horario cambiado: la inscripción ya lo muestra.");}
+  if(c==="precio"){const n=parseInt(el.value.replace(/\D/g,""),10); if(n){P[v].v=n; toast("Precio guardado: ya se ve en la inscripción.");}}
+  if(c==="avc"){PN[m].avc=el.value;}
+  paneles(); if(st.paso<=2||st.paso===4) app();
 }
+["ini","full"].forEach(m=>{const r=$("#p-"+m); r.addEventListener("click",e=>enPanel(m,e)); r.addEventListener("change",e=>cambioPanel(m,e));});
 
-// ---------- panel ----------
-const INSC=[{n:"Martina L.",c:"kids",gis:[1],e:"nueva",pg:"salon",prueba:true},{n:"Abril S.",c:"adu",gis:[0],e:"nueva",pg:"mat"},{n:"Camila R.",c:"teens1",gis:[0,1],e:"ok",pg:"salon"}];
-let filtro="nopago", fclase="todas", pend=null, abiertas=new Set(), avTipo=0;
-const montoAl=a=>cuota(a.gis.length);
-function panel(){
-  const tot=CL.reduce((s,c)=>s+c.g.reduce((t,g)=>t+(g.x?0:g.c),0),0), ocup=CL.reduce((s,c)=>s+c.g.reduce((t,g)=>t+(g.x?0:g.o),0),0);
-  $("#k-alumnos").textContent=ALUMNOS.filter(a=>!a.prueba).length;
-  $("#k-pruebas").textContent=INSC.filter(i=>i.prueba).length;
-  $("#k-llenas").textContent=CL.reduce((s,c)=>s+c.g.filter(g=>g.x||g.o>=g.c).length,0);
-  $("#k-libres").textContent=tot-ocup;
-  $("#cursos-p").innerHTML=CL.map(c=>`<div class="cp" style="border-top-color:${COL[c.k]}"><h3>${c.n}</h3><small>${c.e} · con ${c.p}</small>${c.g.map((g,gi)=>{const s=est(g), key=c.id+gi, al=ALUMNOS.filter(a=>a.c===c.id&&a.gis.includes(gi));
-    return `<div class="g"><div><span class="hor"><select data-dia="${c.id}|${gi}" aria-label="Día">${DIAS.map(([d,l])=>`<option value="${d}" ${d===g.d?"selected":""}>${l}</option>`).join("")}</select><input type="time" step="900" value="${g.h}" data-hora="${c.id}|${gi}" aria-label="Hora"></span><span class="lugares ${s.cl}">${g.x?`Cerrada`:s.l===0?"Completa":`${g.o} de ${g.c}`}</span></div><div class="seats">${seats(g.c,g.o)}</div>
-    <div class="cupo">Cupo <button type="button" data-cupo="${c.id}|${gi}|-1" aria-label="Bajar el cupo">−</button><b>${g.c}</b><button type="button" data-cupo="${c.id}|${gi}|1" aria-label="Subir el cupo">+</button></div><div style="margin-top:8px"><button type="button" class="act" style="padding:4px 10px;font-size:12px" data-x="${c.id}|${gi}">${g.x?"Abrir clase":"Cerrar clase"}</button></div>
-    <button type="button" class="ver" data-ver="${key}" aria-expanded="${abiertas.has(key)}">${abiertas.has(key)?"Ocultar alumnas":`Ver las ${al.length} alumnas`}</button>
-    ${abiertas.has(key)?`<div class="drawer">${al.map(a=>`<div><span>${esc(a.n)} ${a.prueba?'<span class="tag pr">Prueba</span>':a.ya?"":'<span class="tag new">Nueva</span>'}</span><button type="button" class="act" style="padding:3px 9px;font-size:12px" data-wa="${esc(a.n)}">WhatsApp</button></div>`).join("")}</div>`:""}</div>`}).join("")}</div>`).join("");
-  $$("[data-ver]").forEach(b=>b.onclick=()=>{const k=b.dataset.ver;abiertas.has(k)?abiertas.delete(k):abiertas.add(k);panel();});
-  $$("[data-cupo]").forEach(b=>b.onclick=()=>{const [id,gi,d]=b.dataset.cupo.split("|");const g=cur(id).g[+gi];const n=g.c+(+d);if(n<g.o){toast("No podés bajar el cupo por debajo de las alumnas anotadas.");return;}if(n>30)return;g.c=n;panel();semana();if(st.paso===2)app();toast(n===g.o?"La clase quedó completa y ya no aparece con lugares.":"Cupo actualizado. La página ya muestra los lugares nuevos.");});
-  $$("[data-x]").forEach(b=>b.onclick=()=>{const [id,gi]=b.dataset.x.split("|");const g=cur(id).g[+gi];g.x=!g.x;if(g.x&&st.curso===id&&st.paso===2)st.gis=st.gis.filter(x=>x!==+gi);panel();semana();if(st.paso===2)app();toast(g.x?"Clase cerrada: ya no aparece para anotarse.":"Clase abierta: ya aparece en la inscripción.");});
-  $$("[data-dia]").forEach(s=>s.onchange=()=>{const [id,gi]=s.dataset.dia.split("|");cur(id).g[+gi].d=s.value;semana();if(st.paso===1||st.paso===2)app();toast("Día cambiado. La grilla de la página ya lo muestra.");});
-  $$("[data-hora]").forEach(s=>s.onchange=()=>{if(!s.value)return;const [id,gi]=s.dataset.hora.split("|");cur(id).g[+gi].h=s.value;semana();if(st.paso===2)app();toast("Horario cambiado. La grilla de la página ya lo muestra.");});
-  $$("[data-wa]").forEach(b=>b.onclick=()=>toast("Se abre el chat de WhatsApp con "+b.dataset.wa+". En este ejemplo no se abre."));
-
-  // pedidos
-  $("#b-insc").textContent=INSC.filter(i=>i.e==="nueva").length||"";
-  $("#rows-insc").innerHTML=INSC.map((a,i)=>{const c=cur(a.c);const g0=c.g[a.gis[0]];
-    const pagoTag=a.pg==="mat"?'<span class="tag full">Pagó matrícula</span>':a.pg==="mat1"?'<span class="tag full">Pagó matrícula y cuota</span>':a.pg==="prueba"?'<span class="tag full">Pagó la prueba</span>':'<span class="tag vence">Paga en el salón</span>';
-    const cuando=a.prueba?`${DS[g0.d]} ${PROX[g0.d]} ${g0.h}`:junta(a.gis.map(x=>gname(c.g[x])));
-    return `<div class="row ${a.e==="nueva"?"nueva":""}"><div><b>${esc(a.n)}</b><small>${c.n} · ${cuando}${a.web?" · recién, desde la web":""}</small></div>${a.prueba?'<span class="tag pr">Clase de prueba</span>':a.e==="nueva"?'<span class="tag new">Inscripción</span>':'<span class="tag ok">Confirmada</span>'}${pagoTag}${a.e==="nueva"?`<button class="act fill" type="button" data-conf="${i}">Confirmar</button>`:"<span></span>"}</div>`}).join("")
-    +`<div class="vacia">"Pagó" es del plan completo: con el Plan Inicial el pago se arregla en el salón, con Izzy.</div>`;
-  $$("[data-conf]").forEach(b=>b.onclick=()=>abrir("conf",INSC[+b.dataset.conf]));
-
-  // cuotas (plan completo)
-  const act=ALUMNOS.filter(a=>a.ya&&a.pago!==null&&!a.prueba), si=act.filter(a=>a.pago), no=act.filter(a=>!a.pago);
-  $("#k-pago").textContent=si.length; $("#k-nopago").textContent=no.length;
-  $("#k-cobrado").textContent=plata(si.reduce((s,a)=>s+montoAl(a),0));
-  $("#k-falta").textContent=plata(no.reduce((s,a)=>s+montoAl(a),0));
-  $("#b-cuotas").textContent=no.length||"";
-  const sel=$("#f-clase");
-  if(!sel.options.length){sel.innerHTML=`<option value="todas">Todas las clases</option>`+CL.map(c=>`<option value="${c.id}">${c.n} · ${c.e}</option>`).join("");}
-  const lista=act.filter(a=>(filtro==="pago"?a.pago:!a.pago)&&(fclase==="todas"||a.c===fclase));
-  $("#rows").innerHTML=lista.length?lista.map(a=>{const c=cur(a.c),i=ALUMNOS.indexOf(a);return `<div class="row"><div><b>${esc(a.n)}</b><small>${c.n} · ${junta(a.gis.map(x=>gname(c.g[x])))}</small></div><span class="monto">${plata(montoAl(a))}</span>${a.pago?'<span class="tag ok">Al día</span>':'<span class="tag debe">Debe marzo</span>'}${a.pago?`<span class="acts2"><button class="act" type="button" data-des="${i}">Deshacer</button></span>`:`<span class="acts2"><button class="act" type="button" data-rec="${i}">Recordar</button><button class="act fill" type="button" data-pay="${i}">Pagó</button></span>`}</div>`}).join(""):`<div class="vacia">Nadie en esta lista.</div>`;
-  $$("[data-rec]").forEach(b=>b.onclick=()=>abrir("rec",ALUMNOS[+b.dataset.rec]));
-  $$("[data-pay]").forEach(b=>b.onclick=()=>{const a=ALUMNOS[+b.dataset.pay];a.pago=true;panel();toast(`${a.n} quedó al día.`);});
-  $$("[data-des]").forEach(b=>b.onclick=()=>{ALUMNOS[+b.dataset.des].pago=false;panel();});
-
-  // avisos (plan completo)
-  $("#rows-log").innerHTML=no.slice(0,6).map((a,j)=>{const c=cur(a.c);return `<div class="row"><div><b>${esc(a.n)}</b><small>${c.n} · salió el 11/3, 10:00</small></div>${j%3===1?'<span class="tag vence">Enviado</span>':'<span class="tag ok">Leído</span>'}</div>`}).join("")+(no.length>6?`<div class="vacia">y ${no.length-6} alumnas más</div>`:"")+(no.length?"":`<div class="vacia">Todas las alumnas están al día.</div>`);
-  const avs=$("#av-clase"), prev=avs.value;
-  avs.innerHTML=CL.map(c=>c.g.map((g,gi)=>`<option value="${c.id}|${gi}">${c.n} (${c.e}) · ${glargo(g)}</option>`).join("")).join("");
-  avs.value=prev||"teens1|0";
-  aviso();
-}
-function aviso(){
-  const [id,gi]=$("#av-clase").value.split("|"), c=cur(id), g=c.g[+gi];
-  const n=ALUMNOS.filter(a=>a.c===id&&a.gis.includes(+gi)).length;
-  const [hh,mm]=g.h.split(":"), nueva=`${String(+hh+1).padStart(2,"0")}:${mm}`;
-  const T=[`Hola! Hoy ${DS[g.d]} no hay clase de ${c.n} de las ${g.h}. Nos vemos la semana que viene!`,
-    `Hola! Desde la semana que viene, ${c.n} de los ${PL[g.d]} pasa a las ${nueva}. Cualquier duda escribinos por acá.`,
-    `Hola! Este sábado ensayamos la coreo de ${c.n} para el show. Te pasamos el horario por acá ⭐`];
-  $("#av-prev").textContent=T[avTipo];
-  $("#av-cuantos").textContent=`Le llega a las ${n} alumnas de esta clase.`;
-}
-$("#av-clase").onchange=aviso;
-$$("#av-tipos button").forEach(b=>b.onclick=()=>{avTipo=+b.dataset.t;$$("#av-tipos button").forEach(x=>x.setAttribute("aria-pressed",x===b));aviso();});
-$("#av-enviar").onclick=()=>toast("El aviso sale por WhatsApp a cada alumna de la clase. En este ejemplo no se envía.");
-$$("#chips button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));panel();});
-$("#f-clase").onchange=e=>{fclase=e.target.value;panel();};
-$$("[data-tog]").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);toast(on?"Aviso activado. Sale solo en la fecha indicada.":"Aviso desactivado.");});
-
-function abrir(tipo,a){
-  pend={tipo,a}; const nom=esc(a.n.split(" ")[0]); const c=cur(a.c), g0=c.g[a.gis[0]];
-  const dias=a.prueba?`el ${DS[g0.d]} ${PROX[g0.d]} a las ${g0.h}`:junta(a.gis.map(x=>glargo(c.g[x])));
-  $("#m-t").textContent=tipo==="conf"?(a.prueba?"Confirmar la clase de prueba":"Confirmar inscripción"):"Recordar la cuota";
-  $("#m-para").textContent=`Para ${a.n}`;
-  $("#m-msg").innerHTML=tipo==="conf"
-   ?(a.prueba?`Hola ${nom}! Te confirmo la clase de prueba de ${c.n} ${esc(dias)}. Es en Sta. Fe 949 F, Garín (Puerta Blanca): tocá timbre. Te esperamos!`
-     :`Hola ${nom}! Confirmamos tu lugar para 2027 en ${c.n} (${c.e}), ${esc(dias)}. Te esperamos en Sta. Fe 949 F, tocá timbre!`)
-   :`Hola ${nom}! Te recordamos que la cuota de marzo de ${c.n} venció el 10/3: ${plata(montoAl(a))}. Cuando la pagues avisanos por acá. Gracias!`;
-  $("#modal").classList.add("on"); $("#m-ok").focus();
-}
-const cerrar=()=>$("#modal").classList.remove("on");
-$("#m-no").onclick=cerrar; $("#modal").onclick=e=>{if(e.target.id==="modal")cerrar()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
-$("#m-ok").onclick=()=>{cerrar();
-  if(pend&&pend.tipo==="conf"){pend.a.e="ok"; if(!pend.a.web){const c=cur(pend.a.c); pend.a.gis.forEach(gi=>{const g=c.g[gi]; if(g.o<g.c)g.o++;}); ALUMNOS.push({n:pend.a.n,c:pend.a.c,gis:pend.a.gis,ya:false,pago:null,prueba:!!pend.a.prueba}); semana();}}
-  toast("Se abre WhatsApp con el mensaje escrito y lo mandás con un toque. En este ejemplo no se envía."); panel();};
-
-function vista(v){$$(".switch button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("#v-alumnos").hidden=v!=="alumnos";$("#v-panel").hidden=v!=="panel";window.scrollTo({top:0});}
-$$(".switch button").forEach(b=>b.onclick=()=>vista(b.dataset.v));
-$("[data-ir-panel]").onclick=()=>vista("panel");
-function seccion(p){$$(".side button").forEach(x=>x.setAttribute("aria-current",x.dataset.p===p));["clases","insc","precios","cuotas","avisos"].forEach(q=>$("#p-"+q).hidden=q!==p);}
-$$(".side button").forEach(b=>b.onclick=()=>seccion(b.dataset.p));
-$("[data-ir-avisos]").onclick=()=>{seccion("avisos");window.scrollTo({top:0,behavior:"smooth"});};
-
-let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3400);}
-tarifas();preciosPanel();app();semana();panel();
+function ver(v,scroll){$$(".vistas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver===v));$$(".vista").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  if(scroll&&getComputedStyle($(".vistas")).display!=="none") window.scrollTo({top:$(".tres").offsetTop-70,behavior:"smooth"});}
+$$(".vistas button").forEach(b=>b.onclick=()=>ver(b.dataset.ver,false));
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3000);}
+app();paneles();
 </script>
 </body>
 </html>
