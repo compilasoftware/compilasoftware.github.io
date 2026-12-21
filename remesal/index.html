@@ -84,6 +84,19 @@ h1,h2,.apphead h3{font-family:var(--d);font-weight:700;letter-spacing:-.01em}
 .hint{font-size:11.5px;color:var(--soft);margin:6px 2px 0}
 .dias{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;margin:0 -13px 4px;padding-left:13px;padding-right:13px;scrollbar-width:none}
 .dias::-webkit-scrollbar{display:none}
+/* tira de días: queda fija arriba, se arrastra y tiene flechas en la PC */
+.tira{position:relative;margin:0 -13px 4px}
+.tira .dias{margin:0}
+.tira.fija{position:sticky;top:-12px;z-index:4;margin-top:-12px;background:var(--paper);box-shadow:0 8px 10px -10px rgba(11,85,99,.35)}
+.back + .tira.fija{margin-top:-8px}
+.primero + .tira.fija{margin-top:-10px}
+.tira.fija .dias{padding-top:12px}
+.tira .dia[disabled]{pointer-events:none}
+.tira.arr>.dias{cursor:grabbing;user-select:none}
+.fl{display:none;position:absolute;top:0;bottom:0;width:38px;border:0;padding:0;color:var(--pet);font:700 20px/1 var(--d);cursor:pointer;align-items:center;justify-content:center}
+.fl.iz{left:0;background:linear-gradient(90deg,var(--paper) 62%,rgba(255,255,255,0))}
+.fl.de{right:0;background:linear-gradient(270deg,var(--paper) 62%,rgba(255,255,255,0))}
+@media (hover:hover) and (pointer:fine){.fl.on{display:flex}}
 .dia{flex:0 0 auto;width:58px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:6px 0 5px;text-align:center;line-height:1.1}
 .dia small{display:block;font-size:10.5px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.03em}
 .dia b{display:block;font:700 19px/1.15 var(--d);color:var(--ink)}
@@ -359,7 +372,34 @@ const proximo=n=>{const ks=Object.keys(T).filter(x=>T[x].n===n&&!T[x].cont).sort
 // ================= app del paciente =================
 const nuevo=()=>({paso:1,tipo:null,k:null,h:null,datos:null});
 let st=nuevo(), ultPaso=0;
+// ---- tira de días: recuerda dónde estaba. REV[key]=1 pide mostrar el día elegido (solo si se eligió desde otro lado) ----
+const SL={}, SC={}, REV={}, claveDe=b=>b.id||b.parentElement.closest("[id]").id;
+function muestra(t){const a=t.querySelector('[aria-pressed="true"]'); if(!a) return;
+  const x=a.offsetLeft-t.offsetLeft, m=44, s=t.scrollLeft;
+  if(x<s) t.scrollLeft=x-m; else if(x+a.offsetWidth>s+t.clientWidth) t.scrollLeft=x+a.offsetWidth+m-t.clientWidth;}
+function ubica(t){const key=t.dataset.key; if(!t.offsetParent) return;
+  const rev=SL[key]==null||REV[key]; t.scrollLeft=SL[key]||0; if(rev){muestra(t);delete REV[key];} t.parentElement._pinta();}
+function tira(body,sel,key,fija){
+  const t=body.querySelector(sel); if(!t) return;
+  const w=document.createElement("div"); w.className="tira"+(fija?" fija":""); t.replaceWith(w); w.appendChild(t); t.dataset.key=key;
+  const fl=[-1,1].map(d=>{const b=document.createElement("button");b.type="button";b.className="fl "+(d<0?"iz":"de");b.textContent=d<0?"‹":"›";b.setAttribute("aria-label",d<0?"Ver días anteriores":"Ver más días");
+    b.onclick=e=>{e.stopPropagation();t.scrollBy({left:d*180,behavior:"smooth"});};w.appendChild(b);return b;});
+  const pinta=()=>{if(!t.offsetParent)return;SL[key]=t.scrollLeft;fl[0].classList.toggle("on",t.scrollLeft>4);fl[1].classList.toggle("on",t.scrollLeft<t.scrollWidth-t.clientWidth-4);};
+  t.addEventListener("scroll",pinta,{passive:true}); w._pinta=pinta;
+  // arrastrar con el mouse, sin que cuente como toque
+  t.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;const x0=e.clientX,s0=t.scrollLeft;let mov=false;
+    const mv=ev=>{if(!mov&&Math.abs(ev.clientX-x0)<6)return;mov=true;w.classList.add("arr");t.scrollLeft=s0-(ev.clientX-x0);};
+    const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);w.classList.remove("arr");
+      if(mov){const no=ev=>{ev.stopPropagation();ev.preventDefault();};t.addEventListener("click",no,{capture:true,once:true});setTimeout(()=>t.removeEventListener("click",no,true),60);}};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);});
+  ubica(t);
+}
+function guarda(){$$(".body").forEach(b=>{if(b.offsetParent)SC[claveDe(b)]=b.scrollTop;});
+  $$(".tira").forEach(w=>{const t=w.firstChild;if(t.offsetParent)SL[t.dataset.key]=t.scrollLeft;});}
+function repone(){$$(".body").forEach(b=>{if(b.offsetParent)b.scrollTop=SC[claveDe(b)]||0;});
+  $$(".tira").forEach(w=>ubica(w.firstChild));}
 function app(){
+  guarda();
   const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit");
   $$("#a-prog i").forEach((i,j)=>i.classList.toggle("on",j<st.paso));
   $("#a-foot").hidden=st.paso===4;
@@ -369,7 +409,7 @@ function app(){
       +`<p class="hint">Consultas y duración <span class="ej">EJEMPLO</span></p>`;
     body.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{st.tipo=b.dataset.t;st.h=null;app();});
     cta.disabled=!st.tipo; cta.textContent=st.tipo?"Ver horarios libres":"Elegí la consulta";
-    cta.onclick=()=>{st.paso=2;if(!st.k||!libresDe(st.k,tipo(st.tipo).m).length)st.k=DIAS.find(x=>libresDe(x.k,tipo(st.tipo).m).length)?.k;app();};
+    cta.onclick=()=>{st.paso=2;REV.dia=1;if(!st.k||!libresDe(st.k,tipo(st.tipo).m).length)st.k=DIAS.find(x=>libresDe(x.k,tipo(st.tipo).m).length)?.k;app();};
   }
   if(st.paso===2){
     const t=tipo(st.tipo);
@@ -383,10 +423,10 @@ function app(){
       +(st.k?`<div class="franja"><span>${cap(diaTxt(st.k,1))}</span><span>${franja(st.k)}</span></div><div class="horas">${slots(st.k).map(h=>{const ok=libre(st.k,h,t.m);return `<button type="button" class="hora" data-h="${h}" aria-pressed="${st.h===h}" ${ok?"":"disabled"} aria-label="${hh(h)}${ok?"":" ocupado"}">${hh(h)}</button>`}).join("")}</div>`:"")
       +`<p class="hint">Solo lunes y viernes de 9 a 12, martes y jueves de 15 a 19.</p>`;
     body.querySelector("[data-back]").onclick=()=>{st.paso=1;app();};
-    const pb=body.querySelector("[data-pri]"); if(pb) pb.onclick=()=>{st.k=pri[0];st.h=pri[1];app();};
+    const pb=body.querySelector("[data-pri]"); if(pb) pb.onclick=()=>{REV.dia=1;st.k=pri[0];st.h=pri[1];app();};
     body.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{st.k=b.dataset.k;st.h=null;app();});
     body.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{st.h=b.dataset.h;app();});
-    const dsel=body.querySelector('.dia[aria-pressed="true"]'); if(dsel&&!app.keep) dsel.scrollIntoView({block:"nearest",inline:"nearest"});
+    tira(body,".dias","dia",true);
     cta.disabled=!st.h; cta.textContent=st.h?`Reservar ${hh(st.h)} h`:"Elegí un horario";
     cta.onclick=()=>{st.paso=3;app();};
   }
@@ -417,10 +457,11 @@ function app(){
       <button class="back" type="button" id="otra" style="margin-top:12px">Sacar otro turno</button></div>`;
     body.querySelector('[data-x="cal"]').onclick=()=>toast("Se agrega al calendario del celu. En el ejemplo no se agrega.");
     body.querySelector('[data-x="cambiar"]').onclick=()=>toast("Abre WhatsApp con Mariana para cambiarlo. En el ejemplo no se abre.");
-    $("#ir").onclick=()=>{PN.ini.tab="agenda";PN.ini.k=st.k;PN.full.tab="agenda";PN.full.k=st.k;PN.ini.foco=PN.full.foco=st.k+"|"+st.h;paneles();ver("ini",true);foco("ini");};
+    $("#ir").onclick=()=>{PN.ini.tab="agenda";PN.ini.k=st.k;PN.full.tab="agenda";PN.full.k=st.k;PN.ini.foco=PN.full.foco=st.k+"|"+st.h;REV["dia-ini"]=REV["dia-full"]=1;paneles();ver("ini",true);foco("ini");};
     $("#otra").onclick=()=>{st=nuevo();app();};
   }
-  if(st.paso!==ultPaso){body.scrollTop=0;ultPaso=st.paso;}
+  if(st.paso!==ultPaso){SC["a-body"]=0;ultPaso=st.paso;}
+  body.scrollTop=SC["a-body"]||0;
 }
 const cap=s=>s.replace(/^./,m=>m.toUpperCase());
 function registrar(){
@@ -461,7 +502,8 @@ function agendaHTML(m){
   return h+`<p class="hint">Pacientes y turnos <span class="ej">EJEMPLO</span></p>`;
 }
 function panel(m){
-  const root=$("#p-"+m), body=root.querySelector(".body"), s=PN[m], sc=body.scrollTop, full=m==="full";
+  guarda();
+  const root=$("#p-"+m), body=root.querySelector(".body"), s=PN[m], full=m==="full";
   const nn=nuevos(), aus=AUS.filter(a=>!a.resp).length;
   root.querySelector(".tabs").innerHTML=TABS[m].map(([id,t,ic,f])=>`<button type="button" class="${f?"f":""}" data-a="tab" data-v="${id}" aria-pressed="${s.tab===id}"><i aria-hidden="true">${ic}</i>${t}${id==="agenda"&&nn?`<em class="nb">${nn}</em>`:""}${id==="aus"&&aus?`<em class="nb r">${aus}</em>`:""}</button>`).join("");
   root.querySelector(".pt").textContent=TIT[s.tab];
@@ -511,8 +553,9 @@ function panel(m){
       <p class="hint">Pacientes <span class="ej">EJEMPLO</span></p>`;
   }
   body.innerHTML=h;
-  if(s.tab===s.last) body.scrollTop=sc; else body.scrollTop=0; s.last=s.tab;
-  const dsel=body.querySelector('.dias .dia[aria-pressed="true"]'); if(dsel){const d=dsel.parentElement; d.scrollLeft=Math.max(0,dsel.offsetLeft-d.offsetLeft-60);}
+  if(s.tab!==s.last) SC[claveDe(body)]=0; s.last=s.tab;
+  tira(body,".dias","dia-"+m,true);
+  body.scrollTop=SC[claveDe(body)]||0;
   const old=root.querySelector(".sheet"); if(old) old.remove();
   if(s.sheet){const d=document.createElement("div");d.className="sheet";d.innerHTML=`<div>${hoja(m)}</div>`;root.appendChild(d);
     const ni=d.querySelector("input"); if(ni&&s.sheet.t==="slot") setTimeout(()=>ni.focus({preventScroll:true}),30);}
@@ -535,7 +578,7 @@ function enPanel(m,e){
   if(s.sheet&&e.target.classList.contains("sheet")){s.sheet=null;paneles();return;}
   const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a, v=b.dataset.v;
   if(a==="tab"){s.tab=v;s.sheet=null;s.foco=null;}
-  if(a==="dia"){s.k=v;s.foco=null;if(b.dataset.ir)s.tab="agenda";}
+  if(a==="dia"){s.k=v;s.foco=null;if(b.dataset.ir){s.tab="agenda";REV["dia-"+m]=1;}}
   if(a==="slot"){s.sheet={t:"slot",v};}
   if(a==="cerrar"){s.sheet=null;}
   if(a==="bl1"){const [k,x]=s.sheet.v.split("|");BLQ.push({k,de:x,a:masMedia(x)});s.sheet=null;toast("Bloqueado: ya no le aparece al paciente.");}
@@ -556,7 +599,7 @@ function enPanel(m,e){
     AUS.unshift({n:o.n,k:HOY,h:v.split("|")[1],t:o.t,resp:null});toast("Le sale solo un WhatsApp ofreciéndole otro turno.");}
   if(a==="reprog"){AUS[+v].resp="Turno nuevo";toast("Se abre la agenda para darle otro turno. En el ejemplo queda marcado.");}
   if(a==="tog"){s.tog[+v]=!s.tog[+v];toast(s.tog[+v]?"Activado: sale solo.":"Desactivado.");}
-  paneles(); if(st.paso===2){app.keep=1;const bs=$("#a-body").scrollTop;app();$("#a-body").scrollTop=bs;app.keep=0;}
+  paneles(); if(st.paso===2) app();
 }
 function cambioPanel(m,e){
   const el=e.target, c=el.dataset.c, s=PN[m]; if(!c) return;
@@ -568,10 +611,10 @@ function cambioPanel(m,e){
 }
 ["ini","full"].forEach(m=>{const r=$("#p-"+m); r.addEventListener("click",e=>enPanel(m,e)); r.addEventListener("change",e=>cambioPanel(m,e));
   r.addEventListener("input",e=>{if(e.target.dataset.c==="q"){PN[m].q=e.target.value;const pos=e.target.selectionStart;panel(m);const i=r.querySelector(".buscar");i.focus({preventScroll:true});i.setSelectionRange(pos,pos);}});});
-function foco(m){const el=document.getElementById("foco-"+m); if(el){const b=el.closest(".body"); b.scrollTop=el.offsetTop-b.offsetTop-80;}}
-function ver(v,scroll){$$(".vistas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver===v));$$(".vista").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+function foco(m){const el=document.getElementById("foco-"+m); if(el&&el.offsetParent&&PN[m].foco){const b=el.closest(".body"); b.scrollTop=el.offsetTop-b.offsetTop-96; PN[m].foco=null;}}
+function ver(v,scroll){guarda();$$(".vistas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver===v));$$(".vista").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   if(scroll&&getComputedStyle($(".vistas")).display!=="none") window.scrollTo({top:$(".tres").offsetTop-70,behavior:"smooth"});
-  requestAnimationFrame(()=>{foco("ini");foco("full");});}
+  repone(); requestAnimationFrame(()=>{foco("ini");foco("full");});}
 $$(".vistas button").forEach(b=>b.onclick=()=>ver(b.dataset.ver,false));
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3000);}
 app();paneles();
