@@ -63,6 +63,7 @@ button{cursor:pointer}
 .hero{padding:14px 0 60px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
 .kick{display:inline-flex;align-items:center;gap:8px;background:var(--mos-s);color:#7a5410;font-weight:600;font-size:13.5px;border-radius:99px;padding:5px 12px 5px 8px}
+.promos{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.promos .ph{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--vio)}.pcard{background:#fff;border:1.5px solid var(--lila);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}.pcard b{font-size:15.5px;line-height:1.25;color:var(--ink)}.pcard small{font-size:13px;color:#6b5872;line-height:1.35;flex:1}.pcard .pp{font-family:"Geist Mono",monospace;font-weight:600;font-size:17px;color:var(--ink);margin:6px 0 8px}.pcard .add{align-self:flex-start}.pcard .add.ok{background:var(--oli);color:#fff;border-color:var(--oli)}
 .kick i{width:8px;height:8px;border-radius:50%;background:var(--mos);display:block}
 .hero h1{font-weight:800;font-size:clamp(38px,10.4vw,72px);line-height:.96;letter-spacing:-.055em;margin:14px 0 18px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--vio)}
@@ -312,14 +313,19 @@ footer a{color:var(--vio)}
   <section class="hero">
     <div class="wrap">
       <div class="intro">
-        <span class="kick"><i></i>Tablas navideñas con cupos limitados</span>
+        <span class="kick"><i></i>Promos de fiestas con cupos limitados</span>
         <h1>Tu picada, <em>encargada</em> y con la fecha asegurada.</h1>
         <p class="lead">Elegí qué querés, el día y si la retirás o te la llevamos. Con la seña del 50 % tu encargo queda agendado.</p>
         <ol class="steps3">
-          <li><span class="n">1</span><span><b>Armá tu pedido</b>Picadas, tablas, bondiola desmechada, focaccia y pan casero.</span></li>
+          <li><span class="n">1</span><span><b>Armá tu pedido</b>Promos de fiestas, picadas, bondiola desmechada, focaccia y pan casero.</span></li>
           <li><span class="n">2</span><span><b>Elegí el día</b>Ves cuántos cupos quedan. Los días completos no se pueden elegir.</span></li>
           <li><span class="n">3</span><span><b>Congelá la fecha con la seña</b>El resto lo pagás cuando lo recibís.</span></li>
         </ol>
+        <div class="promos" aria-label="Promos de fiestas">
+          <span class="ph">Promos de fiestas</span>
+          <div class="pcard"><b>Pernil para 10 personas</b><small>Con 30 figacitas y 2 salsas</small><span class="pp">$100.000</span><button class="add" type="button" data-promo="pern">Agregar</button></div>
+          <div class="pcard"><b>Tabla navideña</b><small>Quesos, fiambres, pinchos y pan casero</small><span class="pp">$50.000</span><button class="add" type="button" data-promo="navi">Agregar</button></div>
+        </div>
       </div>
 
       <div class="shop" id="pedir" aria-label="Hacer un encargo">
@@ -464,7 +470,7 @@ footer a{color:var(--vio)}
   <footer>
     <div class="wrap">
       <div><b style="color:var(--ink)">Un menú</b>, catering de finger food en Ricardo Rojas, Pacheco<br>Instagram <a href="https://www.instagram.com/unmenu.17/" rel="noopener" target="_blank">@unmenu.17</a></div>
-      <div class="credit">Boceto hecho por <a href="https://compilasoftware.com" rel="noopener" target="_blank">Compila Software</a> con lo que Un menú publica en Instagram. El precio de la mini picada es el que publicaron en junio y puede haber cambiado; los demás precios, el alias, los cupos, los envíos y los encargos del panel son de ejemplo. No se cobra ni se envía nada a nadie.</div>
+      <div class="credit">Boceto hecho por <a href="https://compilasoftware.com" rel="noopener" target="_blank">Compila Software</a> con lo que Un menú publica en Instagram. Las promos de fiestas (pernil y tabla navideña) tienen los precios que nos pasó Un menú. El precio de la mini picada es el que publicaron en junio y puede haber cambiado; los demás precios, el alias, los cupos, los envíos y los encargos del panel son de ejemplo. No se cobra ni se envía nada a nadie.</div>
     </div>
   </footer>
 </main>
@@ -519,9 +525,10 @@ var IC={
 };
 
 /* real: precio publicado por ellos; si no, precio de ejemplo */
-var CATS=[{id:"pic",n:"Picadas"},{id:"cal",n:"Para calentar"},{id:"pan",n:"Panes y focaccia"},{id:"dul",n:"Dulce"}];
+var CATS=[{id:"pro",n:"Promos de fiestas"},{id:"pic",n:"Picadas"},{id:"cal",n:"Para calentar"},{id:"pan",n:"Panes y focaccia"},{id:"dul",n:"Dulce"}];
 var P=[
-  {id:"navi",c:"pic",ic:"arbol",n:"Tabla navideña",d:"Quesos, fiambres, pinchos y pan casero, en forma de arbolito",v:38000,badge:"Fiestas"},
+  {id:"pern",c:"pro",ic:"olla",n:"Pernil para 10 personas",d:"Con 30 figacitas y 2 salsas",v:100000,badge:"Promo",real:"precio de su promo"},
+  {id:"navi",c:"pro",ic:"arbol",n:"Tabla navideña",d:"Quesos, fiambres, pinchos y pan casero, en forma de arbolito",v:50000,badge:"Promo",real:"precio de su promo"},
   {id:"pg",c:"pic",ic:"tabla",n:"Picada grande",d:"Tabla de fiambres y quesos, dips, aceitunas, pan casero y focaccia",v:45000},
   {id:"pc",c:"pic",ic:"tabla",n:"Picada chica",d:"Lo mismo, en tamaño para pocos",v:28000},
   {id:"mini",c:"pic",ic:"tabla",n:"Mini picada",d:"Tabla de fiambres con pan casero artesanal",v:20000,real:"precio publicado en junio"},
@@ -539,7 +546,7 @@ var ZONAS=[{n:"Ricardo Rojas",v:0},{n:"General Pacheco",v:3000},{n:"El Talar",v:
 var SLOTS=["10 a 13","13 a 16","16 a 19","19 a 21"];
 
 /* ---------- estado ---------- */
-var S={cart:{},cat:"pic",day:null,slot:null,how:"ret",zona:0,comp:false,step:1};
+var S={cart:{},cat:"pro",day:null,slot:null,how:"ret",zona:0,comp:false,step:1};
 var today=new Date();today.setHours(0,0,0,0);
 function addDays(d,k){var x=new Date(d);x.setDate(x.getDate()+k);return x}
 function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
@@ -556,7 +563,7 @@ var orders=[];
     var n=sp==="Nochebuena"||sp==="Fin de año"?CUPO:sp?4:(dw===5||dw===6?3:(dw===0?1:Math.floor(rnd()*3)));
     if(k>14&&!sp)n=Math.floor(n*rnd());
     for(var i=0;i<n;i++){
-      var it={},main=sp?["navi","navi","pg","pers"][Math.floor(rnd()*4)]:["pg","pg","pc","mini","pers","bond","navi"][Math.floor(rnd()*7)];
+      var it={},main=sp?["navi","navi","pern","pern","pg"][Math.floor(rnd()*5)]:["pg","pg","pc","mini","pers","bond","navi","pern"][Math.floor(rnd()*8)];
       it[main]=1;
       if(rnd()<.5)it["foc"]=1;
       if(rnd()<.3)it["chip"]=1+Math.floor(rnd()*2);
@@ -592,6 +599,8 @@ function drawItems(){
     el.appendChild(d);
   });
 }
+
+[].forEach.call(document.querySelectorAll("[data-promo]"),function(b){b.addEventListener("click",function(){var id=b.dataset.promo;S.cart[id]=Math.min((S.cart[id]||0)+1,20);S.cat="pro";$("err1").hidden=true;drawItems();render();b.textContent="Agregada ("+S.cart[id]+")";b.classList.add("ok")})});
 
 /* ---------- paso 2: día, retiro/envío, horario ---------- */
 var daysEl=$("days");
