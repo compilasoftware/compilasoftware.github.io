@@ -254,31 +254,106 @@ h1,h2,.apphead h3{font-family:var(--d);font-weight:800;letter-spacing:-.015em}
 }
 
 /* propio de MAC Driver */
-.prog2{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}.prog2 i{display:block;height:100%;background:var(--dur);border-radius:99px}
-.hero{border-radius:16px;background:var(--pet);color:#fff;padding:13px 14px;margin-bottom:10px}
-.hero small{font-size:11px;opacity:.75;font-weight:600}.hero b{display:block;font:800 22px/1.1 var(--d)}
+@media (min-width:800px){
+  .tres{grid-template-columns:repeat(2,var(--pw));column-gap:90px}
+  .vista:not(.on){display:flex}
+  .vistas{display:none}
+}
+.vistas div{grid-template-columns:repeat(2,1fr)!important}
+.guia{max-width:900px;margin:6px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.guia span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 6px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.guia b{width:22px;height:22px;border-radius:50%;background:var(--dur);color:var(--pet-2);display:grid;place-items:center;font:800 12px var(--d)}
+.prog2{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}.prog2 i{display:block;height:100%;background:var(--dur);border-radius:99px;transition:width .4s}
+.hero{border-radius:16px;background:var(--pet);color:#fff;padding:13px 14px;margin-bottom:12px}
+.hero small{font-size:11px;opacity:.8;font-weight:600}.hero b{display:block;font:800 22px/1.1 var(--d);margin-top:2px}
 .hero .prog2{background:rgba(255,255,255,.2)}
-.mod{width:100%;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 11px;margin-bottom:7px}
-.mod .nm{flex:0 0 34px;height:34px;border-radius:8px;display:grid;place-items:center;font:800 15px var(--d);background:var(--dur);color:var(--pet-2);transform:rotate(45deg)}
+.hero .hs{display:block;font-size:12px;opacity:.88;margin-top:4px;line-height:1.35}
+.hbtn{width:100%;margin-top:10px;border:0;border-radius:11px;background:var(--dur);color:var(--pet-2);font-weight:800;font-size:13.5px;padding:10px 12px}
+.mod{width:100%;text-align:left;display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 11px;margin-bottom:7px;color:var(--ink)}
+.mod .nm{flex:0 0 30px;height:30px;border-radius:7px;display:grid;place-items:center;font:800 14px var(--d);background:var(--dur);color:var(--pet-2);transform:rotate(45deg);margin:0 3px}
 .mod .nm span{transform:rotate(-45deg)}
-.mod.ok .nm{background:var(--ok);color:#fff}.mod.lock{opacity:.5}
-.mod b{display:block;font-size:14px;line-height:1.2}.mod small{color:var(--muted);font-size:11.5px}
-.mod .st{margin-left:auto;font-size:11px;font-weight:700;color:var(--soft);white-space:nowrap}.mod.ok .st{color:var(--ok)}
-.video{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#14336b,#1f4fa3);display:grid;place-items:center;color:#fff;position:relative;margin-bottom:10px;overflow:hidden}
+.mod.ok .nm{background:var(--ok);color:#fff}.mod.lock{opacity:.55}.mod.lock .nm{background:var(--line);color:var(--soft)}
+.mod.ex .nm{background:var(--pet);color:#fff}
+.mod b{display:block;font-size:13.5px;line-height:1.2}.mod small{color:var(--muted);font-size:11.5px;display:block;margin-top:1px}
+.mod .st{margin-left:auto;font-size:11px;font-weight:700;color:var(--pet);white-space:nowrap;padding-left:4px}.mod.ok .st{color:var(--ok)}.mod.lock .st{color:var(--soft)}
+.sec{font:800 13.5px var(--d);color:var(--pet-2);margin:16px 2px 7px;display:flex;align-items:center;gap:6px}
+.sec:first-child{margin-top:2px}
+.les{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;color:var(--ink)}
+.les .ic{flex:0 0 32px;height:32px;border-radius:9px;background:var(--menta-bg);display:grid;place-items:center;font-size:14px}
+.les.ok .ic{background:var(--ok-bg)}
+.les b{display:block;font-size:13.5px;line-height:1.25}.les small{font-size:11.5px;color:var(--muted)}
+.les .ck{margin-left:auto;color:var(--ok);font-weight:800;padding-left:6px}.les .ck.go{color:var(--soft)}
+.video{width:100%;border:0;aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#14336b,#1f4fa3);display:grid;place-items:center;color:#fff;position:relative;margin-bottom:10px;overflow:hidden;padding:0}
 .video:before{content:"";position:absolute;left:0;right:0;bottom:28%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 32px);opacity:.5}
-.video span{width:46px;height:46px;border-radius:50%;background:var(--dur);display:grid;place-items:center;color:var(--pet-2);font-size:18px;position:relative}
-.video em{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:11px;opacity:.85}
-.mat{display:flex;gap:8px;align-items:center;border:1px dashed var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px;margin-bottom:8px;background:#fff}
-.pq{font-weight:700;font-size:14.5px;line-height:1.3;margin:4px 0 8px}
-.op{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13px}
-.op.bien{border-color:var(--ok);background:var(--ok-bg);font-weight:700}.op.mal{border-color:var(--bad);background:var(--bad-bg)}
-.expl{font-size:12px;color:var(--muted);background:var(--menta-bg);border-radius:10px;padding:8px 10px;margin:4px 0 8px}
-.nota2{text-align:center;padding:14px 0}.nota2 b{display:block;font:800 46px/1 var(--d);color:var(--pet-2)}.nota2 span{font-size:12.5px;color:var(--muted)}
-.al{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
-.al .av{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--menta-bg);color:var(--pet);font-weight:800;font-size:13px}
-.al .tx{flex:1;min-width:0}.al b{display:block;font-size:13.5px}.al small{color:var(--muted);font-size:11px}
-.al .prog2{margin:4px 0 0;height:6px}
-.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0}.bar span{flex:1}.bar i{display:block;height:8px;border-radius:99px;background:var(--bad)}
+.video span{width:50px;height:50px;border-radius:50%;background:var(--dur);display:grid;place-items:center;color:var(--pet-2);font-size:19px;position:relative}
+.video em{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:11px;opacity:.9}
+.mat{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:1px dashed #b9c6dc;border-radius:12px;padding:11px 12px;font-size:12.5px;margin-bottom:10px;background:#fff;color:var(--ink)}
+.mat .pi{font-size:22px}.mat b{display:block;font-size:13.5px}.mat small{color:var(--muted)}.mat .ab{margin-left:auto;color:var(--pet);font-weight:800}
+.imp{border-radius:13px;background:var(--menta-bg);padding:10px 12px;margin-bottom:10px}
+.imp small{display:block;font-weight:800;color:var(--pet);font-size:11.5px;margin-bottom:3px}
+.imp p{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.lect p{font-size:13.5px;line-height:1.55;margin:0 0 9px}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.qtop .back{margin:0}
+.qn{font-size:12px;font-weight:700;color:var(--muted)}
+.timer{font-weight:800;font-size:12.5px;color:var(--pet);background:var(--menta-bg);padding:3px 9px;border-radius:8px;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 10px}
+.dots button{width:27px;height:27px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:700;color:var(--muted);padding:0}
+.dots button.r{background:var(--menta-bg);color:var(--pet);border-color:transparent}
+.dots button[aria-current="true"]{border-color:var(--pet);box-shadow:0 0 0 1px var(--pet);color:var(--pet)}
+.pq{font-weight:700;font-size:15px;line-height:1.35;margin:8px 0 10px}
+.op{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:7px;font-size:13.5px;color:var(--ink);display:flex;gap:9px;align-items:center}
+.op .le{flex:0 0 22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted)}
+.op.sel{border-color:var(--pet);background:var(--menta-bg);font-weight:700}.op.sel .le{background:var(--pet);color:#fff;border-color:var(--pet)}
+.op.bien{border-color:var(--ok);background:var(--ok-bg);font-weight:700}.op.bien .le{background:var(--ok);color:#fff;border-color:var(--ok)}
+.op.mal{border-color:var(--bad);background:var(--bad-bg)}.op.mal .le{background:var(--bad);color:#fff;border-color:var(--bad)}
+.op[disabled]{cursor:default;opacity:1}
+.expl{font-size:12.5px;color:var(--ink);background:var(--menta-bg);border-radius:10px;padding:9px 11px;margin:4px 0 8px;line-height:1.45}
+.foot2{display:flex;gap:8px}.foot2 .cta{flex:1}
+.cta.alt{background:#fff;color:var(--pet);border:1px solid var(--line)}.cta.alt[disabled]{color:#b8bfcc;background:#fff}
+.nota2{text-align:center;padding:12px 0 4px}.nota2 b{display:block;font:800 48px/1 var(--d);color:var(--pet-2)}.nota2 span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+.rev{border-left:3px solid var(--ok);padding:7px 10px;margin-bottom:6px;font-size:12px;background:#fff;border-radius:0 10px 10px 0;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.rev.mal{border-left-color:var(--bad)}.rev b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.cert{border:2px solid var(--dur);border-radius:14px;padding:13px 12px;text-align:center;background:var(--dur-bg);margin:10px 0}
+.cert small{display:block;font-size:11px;color:var(--dur-2);font-weight:800}
+.cert b{display:block;font:800 18px/1.15 var(--d);color:var(--pet-2);margin:5px 0 3px}
+.cert span{display:block;font-size:11.5px;color:var(--muted)}
+.cert .act{margin-top:9px}
+.clase{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;margin-bottom:8px}
+.clase .tx{flex:1;min-width:0}.clase b{display:block;font-size:13.5px;line-height:1.25}.clase small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.fecha{flex:0 0 46px;border-radius:11px;background:var(--pet);color:#fff;text-align:center;padding:6px 0 5px;line-height:1.05}
+.fecha small{display:block;font-size:10px;opacity:.85;font-weight:700}.fecha b{font:800 19px var(--d)}
+.fecha.y{background:var(--dur);color:var(--pet-2)}
+.msg{background:#fff8e1;border-radius:13px;padding:9px 11px;font-size:12.5px;color:#5a3e00;margin-bottom:10px;line-height:1.45}
+.msg small{display:block;font-weight:800;font-size:11px;margin-bottom:2px}
+.perf{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.perf b{display:block;font:800 18px/1.15 var(--d);color:var(--pet-2)}.perf small{display:block;font-size:11.5px;color:var(--muted)}
+.av{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--menta-bg);color:var(--pet);font-weight:800;font-size:13px}
+.av.xl{flex-basis:54px;height:54px;font-size:19px;background:var(--pet);color:#fff}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.kv:last-child{border-bottom:0}.kv b{color:var(--ink);text-align:right;font-weight:700}
+.err{color:var(--bad);font-size:12px;margin:-4px 2px 8px;font-weight:600}
+.field select,.field textarea{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:#fff;font:inherit;font-weight:400;font-size:14.5px;min-height:40px;width:100%}
+.field textarea{min-height:78px;resize:none;line-height:1.4}
+.alr{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:9px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink)}
+.alr .tx{flex:1;min-width:0}.alr b{display:block;font-size:13.5px}.alr small{display:block;color:var(--muted);font-size:11px}
+.alr .prog2{margin:4px 0 0;height:5px}
+.slot{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.slot .h{font:800 14px var(--d);color:var(--pet-2);flex:0 0 44px}.slot .tx{flex:1;min-width:0}
+.slot b{display:block;font-size:13px}.slot small{display:block;font-size:11px;color:var(--muted)}
+.alerta{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.alerta .ai{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--warn-bg);font-size:13px}
+.alerta .tx{flex:1;min-width:0;line-height:1.35}.alerta small{display:block;font-size:11px;color:var(--muted)}
+.dias{display:flex;gap:6px;overflow-x:auto;padding:0 0 6px;margin:0 -2px 8px;scrollbar-width:none}
+.dd{flex:0 0 auto;width:52px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 0 5px;text-align:center;line-height:1.1;color:var(--ink)}
+.dd small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}.dd b{font:800 17px var(--d)}
+.dd[aria-pressed="true"]{background:var(--pet);border-color:var(--pet);color:#fff}.dd[aria-pressed="true"] small{color:var(--dur)}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.mrow span:first-child{flex:1;min-width:0}
+.qa{font-size:12px;padding:7px 0;border-bottom:1px solid var(--line)}.qa b{display:block;font-size:12.5px}.qa small{color:var(--ok);font-weight:700}
+.nnota{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;margin-bottom:6px}
+.chips .chip{color:var(--ink)}
+.sec{text-transform:none!important;letter-spacing:0!important}
+.kp b{font-weight:800}
 
 </style>
 </head>
@@ -291,211 +366,479 @@ h1,h2,.apphead h3{font-family:var(--d);font-weight:800;letter-spacing:-.015em}
     <p>Escuela de manejo de Martín · Bto. De Miguel 161, Junín · <b>4.9 ★</b> en Google</p>
   </div>
 </header>
+<p class="guia"><span><b>1</b>Entrá como Lucía (auto) o Bruno (moto)</span><span><b>2</b>Hacé una lección y su práctica</span><span><b>3</b>Mirá cómo le aparece a Martín</span></p>
 
 <nav class="vistas" aria-label="Elegir vista"><div>
-  <button type="button" data-ver="cli" aria-pressed="true">Alumno<small>así estudia</small></button>
-  <button type="button" data-ver="ini" aria-pressed="false">Martín<small>Plan Inicial</small></button>
-  <button type="button" data-ver="full" aria-pressed="false">Martín<small>Plan completo</small></button>
+  <button type="button" data-ver="alu" aria-pressed="true">Alumno<small>así estudia</small></button>
+  <button type="button" data-ver="mar" aria-pressed="false">Martín<small>su panel</small></button>
 </div></nav>
 
 <main class="tres">
-  <section class="vista on" id="v-cli" aria-label="Cómo lo ve el alumno">
-    <div class="cap"><span class="pl">Lo que ve el alumno</span><h2>Hace sus cursos de auto o moto a su ritmo</h2></div>
-    <div class="phone"><div class="screen">
+  <section class="vista on" id="v-alu" aria-label="Cómo lo ve el alumno">
+    <div class="cap"><span class="pl">Lo que ve el alumno</span><h2>Entra con su código y hace su curso a su ritmo</h2></div>
+    <div class="phone"><div class="screen" id="s-app">
       <div class="sbar"><span>16:30</span><i></i><span>5G</span></div>
       <div class="apphead">
-        <div class="ah"><span class="mini"><svg aria-hidden="true"><use href="#senal"/></svg></span>MAC Driver · Mis cursos</div>
-        <h3 id="a-tit">Entrá a tu curso</h3>
+        <div class="ah"><span class="mini"><svg aria-hidden="true"><use href="#senal"/></svg></span>MAC Driver · Mi curso</div>
+        <h3 id="a-tit"></h3>
       </div>
       <div class="body" id="a-body"></div>
-      <div class="foot" id="a-foot"><button class="cta" id="a-cta" type="button">Entrar</button></div>
+      <div class="foot" id="a-foot"></div>
+      <div class="tabs" id="a-tabs"></div>
     </div></div>
   </section>
 
-  <section class="vista" id="v-ini" aria-label="Cómo lo ve Martín, Plan Inicial">
-    <div class="cap"><span class="pl ini">Martín · Plan Inicial</span><h2>Sus alumnos, su avance y su material</h2></div>
-    <div class="phone"><div class="screen" id="p-ini">
+  <section class="vista" id="v-mar" aria-label="Cómo lo ve Martín">
+    <div class="cap"><span class="pl ini">Lo que ve Martín</span><h2>Sus alumnos, sus prácticas y sus cursos</h2></div>
+    <div class="phone"><div class="screen" id="m-app">
       <div class="sbar"><span>16:30</span><i></i><span>5G</span></div>
-      <div class="apphead"><div class="ah"><span class="mini"><svg aria-hidden="true"><use href="#senal"/></svg></span>MAC Driver · Panel<span class="pl">Plan Inicial</span></div><h3 class="pt"></h3></div>
-      <div class="body"></div>
-      <div class="tabs"></div>
-    </div></div>
-  </section>
-
-  <section class="vista full" id="v-full" aria-label="Cómo lo ve Martín, Plan completo">
-    <div class="cap"><span class="pl full">Martín · Plan completo</span><h2>Examen final, certificado, cobro y avisos</h2></div>
-    <div class="phone"><div class="screen" id="p-full">
-      <div class="sbar"><span>16:30</span><i></i><span>5G</span></div>
-      <div class="apphead"><div class="ah"><span class="mini"><svg aria-hidden="true"><use href="#senal"/></svg></span>MAC Driver · Panel<span class="pl full">Plan completo</span></div><h3 class="pt"></h3></div>
-      <div class="body"></div>
-      <div class="tabs"></div>
+      <div class="apphead"><div class="ah"><span class="mini"><svg aria-hidden="true"><use href="#senal"/></svg></span>MAC Driver · Panel de Martín</div><h3 id="m-tit"></h3></div>
+      <div class="body" id="m-body"></div>
+      <div class="tabs" id="m-tabs"></div>
     </div></div>
   </section>
 </main>
 
-<p class="pie">Ejemplo de Compila Software para MAC Driver, Bto. De Miguel 161, Junín. Módulos, preguntas, alumnos, códigos y precios son de ejemplo; las preguntas no reemplazan el material oficial. No se envía nada real.</p>
+<p class="pie">Ejemplo de Compila Software para MAC Driver, Bto. De Miguel 161, Junín. Alumnos, códigos, lecciones, preguntas, fechas y pagos son inventados para el ejemplo; el contenido real lo carga Martín con sus cursos registrados. No se envía nada real.</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Real: Bto. De Miguel 161, Junín. 4.9 (88). Instructor Martín. Opiniones: paciencia (31 menciones), "apoyo con material teórico y audiovisual".
-// Martín (audio 23/12): las clases prácticas las programa él; quiere una plataforma donde cada alumno entre y haga el curso teórico.
-// EJEMPLO: módulos, preguntas, alumnos, códigos, precio. "Hoy" = miércoles 23/12/2026.
+// Real: MAC Driver, Bto. De Miguel 161, Junín. 4.9 (88). Instructor Martín.
+// Martín (23/12): tiene cursos de moto y de auto registrados en la Agencia Nacional y los quiere en una plataforma donde los alumnos entren.
+// TODO inventado: alumnos, códigos, lecciones, preguntas, fechas, pagos. "Hoy" = miércoles 23/12/2026, 16:30.
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const AUTO=[
- {n:"Señales de tránsito",d:"Reglamentarias, de prevención e informativas",min:12,mat:"Lámina de señales (PDF)",P:[["Una señal con forma de rombo amarillo es...",["De prevención: avisa un peligro","Reglamentaria: es una orden","Informativa: indica un destino"],0,"Las de prevención son amarillas y con forma de rombo: avisan lo que viene."]]},
- {n:"Prioridad de paso",d:"Encrucijadas, rotondas y peatones",min:15,mat:"Esquemas de cruces (PDF)",P:[["En una esquina sin semáforo ni señales, quién pasa primero?",["El que viene por la derecha","El que va más rápido","El que viene por la avenida"],0,"Sin señales, tiene prioridad el que viene por tu derecha."],["En una rotonda, quién tiene prioridad?",["El que ya circula por la rotonda","El que quiere entrar","El vehículo más grande"],0,"Tiene prioridad el que ya está circulando dentro de la rotonda."]]},
- {n:"Velocidades máximas",d:"Calles, avenidas y rutas",min:10,mat:"Tabla de velocidades (PDF)",P:[["Cuál es la velocidad máxima en una calle de la ciudad?",["40 km/h","60 km/h","80 km/h"],0,"En calles urbanas son 40 km/h; en avenidas, 60 km/h."]]},
- {n:"Alcohol y documentación",d:"Alcohol cero, qué llevar en el auto",min:8,mat:"Checklist de documentos (PDF)",P:[["Cuánto alcohol en sangre se permite para manejar en la provincia?",["0 g/l: alcohol cero","0,5 g/l","1 g/l"],0,"En la provincia de Buenos Aires rige alcohol cero."]]},
- {n:"Estacionar y maniobrar",d:"Distancias, rampas y señalización",min:11,mat:"Paso a paso del estacionamiento (PDF)",P:[["Cerca de una esquina, desde dónde se puede estacionar?",["A más de 5 m de la línea de edificación","Pegado a la senda peatonal","Donde haya lugar"],0,"No se estaciona dentro de los 5 m de la esquina."]]},
- {n:"Luces y ruta",d:"Luces bajas, adelantamiento y distancia",min:13,mat:"Guía para la primera ruta (PDF)",P:[["En ruta, las luces bajas van...",["Siempre encendidas, de día y de noche","Solo de noche","Solo con lluvia"],0,"En ruta las luces bajas van encendidas siempre."]]}];
-const MOTO=[
- {n:"Casco y equipo",d:"Qué usar y cómo ajustarlo",min:9,mat:"Guía de equipamiento (PDF)",P:[["El casco tiene que ir...",["Abrochado y ajustado, siempre","Puesto, sin abrochar en trayectos cortos","Solo en ruta"],0,"Sin abrochar el casco no protege: va siempre ajustado."]]},
- {n:"Posición y control",d:"Postura, embrague y mirada",min:12,mat:"Ejercicios de control (PDF)",P:[["Al doblar, la mirada va...",["Hacia la salida de la curva","A la rueda delantera","Al tablero"],0,"La moto va hacia donde mirás: la vista en la salida de la curva."]]},
- {n:"Frenado seguro",d:"Freno delantero, trasero y distancia",min:11,mat:"Distancias de frenado (PDF)",P:[["Para frenar en recta, lo más seguro es...",["Usar los dos frenos de forma progresiva","Solo el trasero","Solo el delantero de golpe"],0,"Los dos frenos, progresivos: el delantero hace la mayor parte."]]},
- {n:"Circular en la ciudad",d:"Ángulos muertos y carril",min:13,mat:"Ángulos muertos (PDF)",P:[["Está permitido pasar entre dos filas de autos detenidos?",["No, la moto circula por el carril como un auto","Sí, siempre","Sí, si hay lugar"],0,"La moto ocupa su carril: no se zigzaguea entre filas."]]},
- {n:"Lluvia y noche",d:"Adherencia, luces y visibilidad",min:10,mat:"Checklist de lluvia (PDF)",P:[["Con lluvia, la pintura de la senda peatonal...",["Resbala más: hay que evitar frenar encima","Agarra mejor que el asfalto","No cambia nada"],0,"La pintura mojada resbala: no frenes ni inclines sobre ella."]]},
- {n:"Mecánica básica",d:"Cubiertas, cadena y luces",min:8,mat:"Revisión antes de salir (PDF)",P:[["Antes de salir conviene revisar...",["Presión de cubiertas, frenos y luces","Solo la nafta","Nada si la moto es nueva"],0,"Cubiertas, frenos y luces: un minuto antes de cada salida."]]}];
-const CURSOS={auto:{n:"Curso de auto",ic:"🚗",mods:AUTO},moto:{n:"Curso de moto",ic:"🏍️",mods:MOTO}};
-let MODS=AUTO, cur="auto";
-const ALUM=[
- {n:"Lucía Ferreyra",c:"LUCIA-24",cu:"auto",hc:{auto:2,moto:1},h:2,sim:null,ul:"Hoy",pago:1},
- {n:"Bruno Medina",c:"BRUNO-07",cu:"moto",h:6,sim:9,ul:"Ayer",pago:1},
- {n:"Sofía Acosta",c:"SOFI-31",cu:"auto",h:4,sim:7,ul:"Hace 2 días",pago:1},
- {n:"Tomás Ruiz",c:"TOMI-12",cu:"moto",h:1,sim:null,ul:"Hace 9 días",pago:0}];
-const FALLAS=[["Prioridad en rotondas",62],["Distancia para estacionar",48],["Velocidad en avenidas",35],["Señales informativas",21]];
-let NUM_ALUM=5;
-const simDe=()=>MODS.flatMap(m=>m.P).slice(0,6);
+const TI={v:"🎬",l:"📖",p:"📄"}, TN={v:"Video",l:"Lectura",p:"PDF"};
+const CUR={
+ auto:{k:"auto",n:"Curso de auto",lic:"Licencia de auto (B1)",ic:"🚗",mods:[
+  {n:"La licencia y vos",d:"Qué habilita la B1 y qué llevás siempre encima",L:[["v","Qué habilita la licencia B1",6,"Autos y camionetas livianas, hasta 3.500 kg. Martín te cuenta qué podés manejar y qué no."],["l","Documentación que llevás siempre",4,"Licencia vigente, cédula del auto, comprobante del seguro y DNI. Tenelos siempre a mano: te los pueden pedir en cualquier control."],["p","Checklist de documentos",0,"Una hoja para dejar en la guantera y revisar antes de salir."]],
+   P:[["Qué documentos tenés que llevar al manejar?",["Licencia, cédula, seguro y DNI","Solo la licencia","La licencia y la patente"],0,"Licencia, cédula del auto, comprobante del seguro y DNI."],["La licencia B1 habilita a manejar...",["Autos y camionetas livianas","Camiones","Motos de cualquier cilindrada"],0,"La B1 es para autos y camionetas de hasta 3.500 kg."],["La licencia tiene que estar...",["Vigente","Vencida hace menos de un año","No importa si está vencida"],0,"Siempre vigente: si se vence, la renovás antes de volver a manejar."]]},
+  {n:"Señales de tránsito",d:"Reglamentarias, de prevención e informativas",L:[["v","Señales reglamentarias",8,"Son órdenes: PARE, contramano, prohibido estacionar. Se reconocen por el borde rojo."],["v","Prevención e informativas",7,"Las de prevención son rombos amarillos y avisan un peligro. Las informativas son azules o verdes e indican destinos y servicios."],["p","Lámina de señales",0,"Todas las señales en una sola hoja para repasar antes del examen."]],
+   P:[["Una señal con forma de rombo amarillo es...",["De prevención: avisa un peligro","Reglamentaria: es una orden","Informativa: indica un destino"],0,"Las de prevención son amarillas y con forma de rombo: avisan lo que viene."],["La señal PARE te obliga a...",["Detenerte del todo antes de cruzar","Bajar la velocidad","Tocar bocina"],0,"Con PARE se frena por completo, aunque no venga nadie."],["Las señales informativas son...",["Azules o verdes","Rojas","Amarillas"],0,"Azules o verdes: indican destinos, distancias y servicios."]]},
+  {n:"Prioridad de paso",d:"Esquinas, rotondas y peatones",L:[["v","Esquinas sin semáforo",6,"Sin señales ni semáforo, pasa primero el que viene por tu derecha."],["v","Rotondas",5,"Tiene prioridad el que ya está circulando dentro de la rotonda."],["l","Peatones y ciclistas",4,"El peatón que cruza por la senda siempre tiene prioridad, aunque el semáforo te habilite a doblar. Con ciclistas, dejá al menos un metro y medio al pasarlos."]],
+   P:[["En una esquina sin semáforo ni señales, quién pasa primero?",["El que viene por la derecha","El que va más rápido","El que viene por la avenida"],0,"Sin señales, tiene prioridad el que viene por tu derecha."],["En una rotonda, quién tiene prioridad?",["El que ya circula por la rotonda","El que quiere entrar","El vehículo más grande"],0,"Tiene prioridad el que ya está circulando dentro de la rotonda."],["Doblás con el semáforo en verde y un peatón cruza por la senda:",["Lo dejás pasar","Pasás vos porque tenés verde","Tocás bocina para que se apure"],0,"El peatón en la senda siempre tiene prioridad."]]},
+  {n:"Velocidades y distancias",d:"Calle, avenida, ruta y distancia de frenado",L:[["v","Máximas en calle, avenida y ruta",6,"Calle 40 km/h y avenida 60 km/h. En ruta, lo que indique la señalización."],["l","Distancia de frenado",5,"A más velocidad, más metros para frenar. Dejá al menos dos segundos con el auto de adelante: contás desde que pasa un poste hasta que lo pasás vos."],["p","Tabla de velocidades",0,"Todas las máximas de un vistazo."]],
+   P:[["Cuál es la velocidad máxima en una calle de la ciudad?",["40 km/h","60 km/h","80 km/h"],0,"En calles urbanas son 40 km/h."],["Qué distancia dejás con el auto de adelante?",["Al menos dos segundos","Medio auto","Lo más cerca posible"],0,"La regla de los dos segundos: contás desde que el de adelante pasa un punto fijo."],["En una avenida, la máxima es...",["60 km/h","40 km/h","80 km/h"],0,"En avenidas, 60 km/h salvo que una señal indique otra cosa."]]},
+  {n:"Maniobras y estacionamiento",d:"Estacionar en paralelo, marcha atrás y giros",L:[["v","Estacionar en paralelo",9,"Te ponés a la par del auto de adelante, marcha atrás girando y enderezás. Martín lo muestra paso a paso."],["v","Marcha atrás y giro en U",6,"Dónde se puede y dónde no, y cómo hacerlo sin riesgo."],["p","Paso a paso del estacionamiento",0,"Con un dibujo de cada movimiento."]],
+   P:[["Cerca de una esquina, desde dónde se puede estacionar?",["A más de 5 m de la esquina","Pegado a la senda peatonal","Donde haya lugar"],0,"No se estaciona dentro de los 5 m de la esquina."],["Al estacionar en paralelo, empezás...",["A la par del auto de adelante","Pegado al cordón","En diagonal"],0,"Te ponés a la par del auto de adelante, a medio metro, y ahí arrancás marcha atrás."],["Para hacer marcha atrás...",["Mirás por la luneta y los espejos","Solo con los espejos","Abriendo la puerta"],0,"Girás el cuerpo, mirás por la luneta y te apoyás en los espejos."]]},
+  {n:"Ruta y seguridad",d:"Luces, adelantamiento, alcohol cero y qué hacer ante un choque",L:[["v","Luces y adelantamiento",8,"En ruta, luces bajas siempre. Se adelanta por la izquierda y solo donde la línea es punteada."],["l","Alcohol cero",4,"En la provincia de Buenos Aires rige alcohol cero para manejar: ni una cerveza."],["v","Qué hacer ante un choque",7,"Balizas, señalizar, no mover a los heridos y llamar al 911 o al 107."]],
+   P:[["En ruta, las luces bajas van...",["Siempre encendidas, de día y de noche","Solo de noche","Solo con lluvia"],0,"En ruta las luces bajas van encendidas siempre."],["Cuánto alcohol en sangre se permite para manejar en la provincia?",["0 g/l: alcohol cero","0,5 g/l","1 g/l"],0,"En la provincia de Buenos Aires rige alcohol cero."],["Para adelantar en ruta...",["Por la izquierda y con línea punteada","Por la derecha si hay lugar","Con doble línea si no viene nadie"],0,"Solo por la izquierda y donde la línea es punteada."]]}]},
+ moto:{k:"moto",n:"Curso de moto",lic:"Licencia de moto (A)",ic:"🏍️",mods:[
+  {n:"Casco y equipo",d:"Qué usar y cómo ajustarlo",L:[["v","Cómo elegir y ajustar el casco",7,"Casco homologado, de tu talle y siempre abrochado. Si se mueve al sacudir la cabeza, no te queda bien."],["l","Ropa y guantes",4,"Campera, guantes y calzado cerrado. Es lo que te protege si te caés."],["p","Guía de equipamiento",0,"Qué revisar al comprar casco, guantes y campera."]],
+   P:[["El casco tiene que ir...",["Abrochado y ajustado, siempre","Puesto, sin abrochar en trayectos cortos","Solo en ruta"],0,"Sin abrochar el casco no protege: va siempre ajustado."],["El acompañante tiene que usar casco?",["Sí, siempre","Solo en ruta","No es obligatorio"],0,"Conductor y acompañante, los dos con casco."],["El casco tiene que ser...",["Homologado y de tu talle","Cualquiera que tengas","Uno grande para que entre cómodo"],0,"Homologado y de tu talle: si te baila, no protege."]]},
+  {n:"Posición y control",d:"Postura, embrague y mirada",L:[["v","Postura sobre la moto",6,"Espalda relajada, rodillas contra el tanque y brazos sin trabar."],["v","Embrague y acelerador",8,"Arrancar y cambiar sin tirones, también en subida."],["v","La mirada",5,"La moto va hacia donde mirás: en las curvas, la vista en la salida."]],
+   P:[["Al doblar, la mirada va...",["Hacia la salida de la curva","A la rueda delantera","Al tablero"],0,"La moto va hacia donde mirás: la vista en la salida de la curva."],["Al manejar, las rodillas van...",["Apretando el tanque","Abiertas","Como te quede cómodo"],0,"Apretando el tanque tenés más control."],["Para arrancar en subida...",["Soltás el embrague de a poco mientras acelerás","Soltás el embrague de golpe","Arrancás en segunda"],0,"Embrague progresivo y acelerador a la vez, sin tirones."]]},
+  {n:"Frenado seguro",d:"Freno delantero, trasero y distancia",L:[["v","Freno delantero y trasero",7,"El delantero hace la mayor parte; el trasero estabiliza. Siempre los dos, de forma progresiva."],["l","Frenar en curva y en mojado",5,"Frená antes de la curva, con la moto derecha. Con agua, empezá a frenar antes."],["p","Distancias de frenado",0,"Cuántos metros necesitás según la velocidad."]],
+   P:[["Para frenar en recta, lo más seguro es...",["Usar los dos frenos de forma progresiva","Solo el trasero","Solo el delantero, de golpe"],0,"Los dos frenos, progresivos: el delantero hace la mayor parte."],["Si viene una curva, dónde frenás?",["Antes de entrar, con la moto derecha","En el medio de la curva","A la salida"],0,"Frenás en recta, antes de la curva."],["Con piso mojado, la distancia de frenado...",["Es mayor","Es la misma","Es menor"],0,"Con agua la cubierta agarra menos: necesitás más metros."]]},
+  {n:"Circular en la ciudad",d:"Ángulos muertos y tu lugar en el carril",L:[["v","Ángulos muertos",6,"Si no ves los espejos del auto de adelante, el conductor tampoco te ve a vos."],["v","Tu lugar en el carril",5,"La moto ocupa su carril como un auto: no se zigzaguea entre filas."],["l","Colectivos y camiones",4,"Al doblar barren hacia adentro: nunca te pongas a su lado en una esquina."]],
+   P:[["Está permitido pasar entre dos filas de autos detenidos?",["No, la moto circula por su carril","Sí, siempre","Sí, si hay lugar"],0,"La moto ocupa su carril: no se zigzaguea entre filas."],["Si no ves los espejos del auto de adelante...",["El conductor tampoco te ve","Te ve perfecto","Tenés prioridad"],0,"Estás en su ángulo muerto: cambiá de posición."],["Al lado de un colectivo que va a doblar...",["Te quedás atrás, no a su lado","Lo pasás por la derecha","Te ponés adelante"],0,"Los vehículos largos barren al doblar: esperá atrás."]]},
+  {n:"Lluvia y noche",d:"Adherencia, luces y que te vean",L:[["v","Manejar con lluvia",7,"Más distancia, frenadas suaves y cuidado con la pintura y las tapas de metal."],["l","Ver y que te vean",4,"Luz baja encendida siempre y, de noche, ropa clara o con reflectivos."],["p","Checklist de lluvia",0,"Qué revisar antes de salir con lluvia."]],
+   P:[["Con lluvia, la pintura de la senda peatonal...",["Resbala más: evitás frenar encima","Agarra mejor que el asfalto","No cambia nada"],0,"La pintura mojada resbala: no frenes ni inclines sobre ella."],["La luz de la moto va encendida...",["Siempre, de día y de noche","Solo de noche","Solo con lluvia"],0,"Luz baja encendida siempre."],["De noche conviene usar...",["Ropa clara o con reflectivos","Ropa oscura","Da lo mismo"],0,"Así los autos te ven desde más lejos."]]},
+  {n:"Mecánica básica",d:"Cubiertas, cadena, frenos y luces",L:[["v","Revisión antes de salir",5,"Un minuto: cubiertas, frenos, luces y espejos."],["v","Cadena y cubiertas",6,"Cómo ver la tensión de la cadena y la presión de las cubiertas."],["p","Revisión de un minuto",0,"La lista para pegar en el garaje."]],
+   P:[["Antes de salir conviene revisar...",["Cubiertas, frenos y luces","Solo la nafta","Nada si la moto es nueva"],0,"Cubiertas, frenos y luces: un minuto antes de cada salida."],["La cadena conviene...",["Limpiarla y lubricarla seguido","No tocarla nunca","Cambiarla todos los meses"],0,"Limpia y lubricada dura más y no se corta."],["Con las cubiertas bajas de presión...",["La moto frena y dobla peor","Agarra mejor","No cambia nada"],0,"Con poca presión la moto se pone pesada y frena peor."]]}]}};
+
+// ---------- alumnos (todos inventados) ----------
+function mk(id,n,c,cu,nota,o){const u={id,n,c,cu,nota,vis:nota.map((x,i)=>x!==null&&x>=need(cu,i)?CUR[cu].mods[i].L.map((_,j)=>j):[]),exam:null,intentos:0,ult:"Hoy",ins:"",prac:{h:0,t:8,hist:[]},pago:{t:3,p:1},notas:[],trabas:{},msg:"",aviso:null};return Object.assign(u,o);}
+function need(cu,i){return Math.ceil(CUR[cu].mods[i].P.length*2/3);}
+const U={};
+[mk("lucia","Lucía Ferreyra","LUCIA-24","auto",[3,2,3,null,null,null],{ins:"02/12/2026",prac:{h:3,t:8,hist:[["Sáb 19/12","Muy bien con el arranque y los cambios. La próxima arrancamos con estacionamiento."],["Mar 15/12","Primera vez en avenida. Mirá más los espejos antes de cambiar de carril."],["Jue 10/12","Primera clase: posición, espejos y arranque en el lugar."]]},pago:{t:3,p:2},notas:["Prefiere las prácticas a la mañana."],msg:"Lucía, el lunes arrancamos con estacionamiento. Si podés, antes mirá el módulo 5."}),
+ mk("bruno","Bruno Medina","BRUNO-07","moto",[3,3,2,3,3,3],{ult:"Ayer",ins:"18/11/2026",prac:{h:6,t:8,hist:[["Lun 21/12","Frenado de emergencia impecable. Ya podés hacer el examen teórico."],["Vie 18/12","Circuito en la ciudad, buen uso de la mirada en las curvas."],["Mié 16/12","Slalom entre conos. Afinar el embrague en baja."]]},pago:{t:3,p:3},msg:"Bruno, terminaste todos los módulos. Hacé el examen final cuando quieras y coordinamos la última práctica."}),
+ mk("sofia","Sofía Acosta","SOFI-31","auto",[3,2,3,3,1,null],{ult:"Hace 2 días",ins:"25/11/2026",prac:{h:5,t:8,hist:[["Mié 23/12","Estacionamiento en paralelo: mejoró mucho."]]},pago:{t:3,p:3},trabas:{4:2}}),
+ mk("tomas","Tomás Ruiz","TOMI-12","moto",[2,null,null,null,null,null],{ult:"Hace 9 días",ins:"30/11/2026",prac:{h:1,t:8,hist:[]},pago:{t:3,p:0}}),
+ mk("valentina","Valentina Sosa","VALE-19","auto",[3,3,3,2,3,3],{ult:"Hace 2 días",ins:"04/11/2026",exam:{nota:9,ok:1,f:"21/12/2026"},intentos:1,prac:{h:8,t:8,hist:[]},pago:{t:3,p:3}}),
+ mk("nicolas","Nicolás Paz","NICO-33","moto",[3,2,null,null,null,null],{ult:"Ayer",ins:"09/12/2026",prac:{h:2,t:8,hist:[]},pago:{t:3,p:1}}),
+ mk("camila","Camila Ortiz","CAMI-40","auto",[null,null,null,null,null,null],{ult:"Todavía no entró",ins:"22/12/2026",prac:{h:0,t:8,hist:[]},pago:{t:3,p:1}})].forEach(u=>U[u.id]=u);
+U.lucia.vis[3]=[0];
+const ORDEN=Object.keys(U);
+const DIAS=[["23","Mié"],["24","Jue"],["26","Sáb"],["28","Lun"],["29","Mar"],["30","Mié"]];
+const DN=d=>{const x=DIAS.find(z=>z[0]===d);return (x?x[1]+" ":"")+d+"/12";};
+const AG=[{d:"23",h:"10:00",a:"sofia",hecha:1},{d:"23",h:"15:00",a:"bruno"},{d:"23",h:"17:30",a:"camila"},{d:"24",h:"09:00",a:"nicolas"},{d:"26",h:"10:00",a:"tomas"},{d:"28",h:"10:00",a:"lucia"},{d:"29",h:"16:00",a:"sofia"},{d:"30",h:"11:00",a:"bruno"}];
+const VIVO=[{d:"29",h:"19:00",cu:"auto",t:"Repaso en vivo: prioridad y rotondas"},{d:"30",h:"19:00",cu:"moto",t:"Repaso en vivo: frenado y curvas"}];
+const ordAG=()=>AG.sort((a,b)=>DIAS.findIndex(z=>z[0]===a.d)-DIAS.findIndex(z=>z[0]===b.d)||a.h.localeCompare(b.h));
+const aprob=(u,i)=>u.nota[i]!==null&&u.nota[i]>=need(u.cu,i);
+const nAp=u=>u.nota.filter((_,i)=>aprob(u,i)).length;
+const abierto=(u,i)=>i===0||aprob(u,i-1);
+const todo=u=>nAp(u)===6;
+const lecTot=cu=>CUR[cu].mods.reduce((s,m)=>s+m.L.length,0);
+const lecVis=u=>u.vis.reduce((s,v)=>s+v.length,0);
+const ini=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2);
+const prox=u=>ordAG().find(x=>x.a===u.id&&!x.hecha);
+const exDe=cu=>{const f=CUR[cu].mods.flatMap(m=>m.P);return [0,3,6,9,12,15,1,4,7,10].map(i=>f[i]);};
+const ord=q=>{const r=q[0].length%3;return [0,1,2].map(i=>(i+r)%3);};
+function sigue(u){const ms=CUR[u.cu].mods;for(let i=0;i<6;i++){if(!aprob(u,i)){return {m:i,l:ms[i].L.findIndex((_,j)=>!u.vis[i].includes(j))};}}return null;}
+function estado(u){
+  if(u.exam&&u.exam.ok) return ["ok","Aprobó el examen"];
+  if(todo(u)) return ["new","Listo para el examen"];
+  const t=Object.keys(u.trabas).find(k=>u.trabas[k]>=2&&!aprob(u,+k)); if(t!==undefined) return ["bad","Trabado en el módulo "+(+t+1)];
+  if(/9 días|no entró/.test(u.ult)) return ["warn",u.ult==="Todavía no entró"?"No entró todavía":"Hace 9 días que no entra"];
+  return ["gr","Va bien"];
+}
+const SC={};
+function guarda(){$$(".body").forEach(b=>{if(b.offsetParent)SC[b.id]=b.scrollTop;});}
+function pone(b,k){if(b.dataset.k!==k){SC[b.id]=0;b.dataset.k=k;}b.scrollTop=SC[b.id]||0;}
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3200);}
 
 // ================= app del alumno =================
-const SC={}, claveDe=b=>b.id||b.parentElement.closest("[id]").id;
-function guarda(){$$(".body").forEach(b=>{if(b.offsetParent)SC[claveDe(b)]=b.scrollTop;});}
-function repone(){$$(".body").forEach(b=>{if(b.offsetParent)b.scrollTop=SC[claveDe(b)]||0;});}
-const yo=ALUM[0];
-let st={v:"login",m:null,i:0,r:[],ult:""};
-const pct=a=>Math.round(a.h/6*100);
+let A={scr:"login",tab:"ini",u:null,m:0,l:0,code:"",err:""}, Q=null;
+const me=()=>U[A.u];
+function tiempo(){const s=Math.max(0,20*60-Math.floor((Date.now()-Q.t0)/1000));return "⏱ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function opsHTML(q,r,modo){return ord(q).map((j,k)=>{let c="";if(modo==="ex"){c=r===j?"sel":"";}else if(r!==undefined){c=j===q[2]?"bien":j===r?"mal":"";}return `<button type="button" class="op ${c}" data-a="op" data-v="${j}" ${modo!=="ex"&&r!==undefined?"disabled":""}><span class="le">${"ABC"[k]}</span><span>${q[1][j]}</span></button>`;}).join("");}
+function revHTML(L,r){return L.map((q,i)=>{const ok=r[i]===q[2];return `<div class="rev ${ok?"":"mal"}"><b>${i+1}. ${q[0]}</b>${ok?"Bien: ":r[i]===undefined?"Sin responder. Correcta: ":"Respondiste: "+q[1][r[i]]+". Correcta: "}${ok?q[1][q[2]]:q[1][q[2]]}</div>`;}).join("");}
 function app(){
   guarda();
-  const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit"), foot=$("#a-foot");
-  foot.hidden=false; cta.disabled=false;
-  if(st.v==="login"){
-    tit.textContent="Entrá a tu curso";
-    body.innerHTML=`<div class="hero"><small>Cursos de MAC Driver</small><b>Tus cursos de auto y de moto, a tu ritmo</b><span style="font-size:12px;opacity:.85">Entrás cuando querés, con tus videos, el material y el examen teórico al final.</span></div>
-      <label class="field">Tu código de alumno<input id="f-c" value="LUCIA-24" autocomplete="off"></label>
-      <p class="hint">Martín te pasa el código cuando te anotás. Código <span class="ej">EJEMPLO</span></p>`;
-    cta.textContent="Entrar"; cta.onclick=()=>{st.v="home";app();};
+  const body=$("#a-body"), foot=$("#a-foot"), tabs=$("#a-tabs"); let t="", h="", f="", conTabs=true;
+  const u=me(), c=u?CUR[u.cu]:null;
+  if(A.scr==="login"){
+    conTabs=false; t="Entrá a tu curso";
+    h=`<div class="hero"><small>MAC Driver · Junín</small><b>Tu curso teórico, cuando quieras y desde el celu</b><span class="hs">Los videos de Martín, el material para repasar, las prácticas y el examen final.</span></div>
+      <label class="field">Tu código de alumno<input id="f-c" value="${esc(A.code)}" placeholder="Ej: LUCIA-24" autocomplete="off" autocapitalize="characters"></label>
+      ${A.err?`<p class="err">${A.err}</p>`:""}
+      <p class="hint">Martín te pasa tu código por WhatsApp cuando te inscribís.</p>
+      <p class="sec">Probá el ejemplo como</p>
+      <div class="chips"><button type="button" class="chip" data-a="demo" data-v="lucia">🚗 Lucía · curso de auto</button><button type="button" class="chip" data-a="demo" data-v="bruno">🏍️ Bruno · curso de moto</button></div>`;
+    f=`<button class="cta" type="button" data-a="entrar">Entrar</button>`;
   }
-  if(st.v==="home"){
-    tit.textContent=`Hola, ${yo.n.split(" ")[0]}!`;
-    body.innerHTML=`<div class="chips2" style="display:flex;gap:6px;margin-bottom:10px">${Object.entries(CURSOS).map(([k,c])=>`<button type="button" class="chip" data-cur="${k}" aria-pressed="${cur===k}" style="${cur===k?"background:var(--pet);border-color:var(--pet);color:#fff":""}">${c.ic} ${c.n}</button>`).join("")}</div><div class="hero"><small>${CURSOS[cur].n} · tu avance</small><b>${yo.h} de ${MODS.length} módulos</b><div class="prog2"><i style="width:${pct(yo)}%"></i></div><span style="font-size:12px;opacity:.85">${yo.h<MODS.length?"Seguís con: "+MODS[yo.h].n:"Terminaste los módulos. Te queda el examen final."}</span></div>`
-      +MODS.map((m,i)=>{const ok=i<yo.h, lock=i>yo.h;return `<button type="button" class="mod ${ok?"ok":lock?"lock":""}" data-m="${i}" ${lock?"disabled":""}><span class="nm"><span>${ok?"✓":i+1}</span></span><span><b>${m.n}</b><small>${m.d} · ${m.min} min</small></span><span class="st">${ok?"Hecho":lock?"🔒":"Seguir"}</span></button>`}).join("")
-      +`<button type="button" class="mod" data-sim="1"><span class="nm" style="background:var(--pet);color:#fff"><span>✎</span></span><span><b>Examen teórico final</b><small>Al aprobarlo te llega el certificado del curso <span class="badge-f">Plan completo</span></small></span><span class="st">Hacer</span></button>
-      <p class="hint">Se abre un módulo cuando terminás el anterior. Acá van los módulos de tus cursos registrados. Módulos <span class="ej">EJEMPLO</span></p>`;
-    body.querySelectorAll("[data-cur]").forEach(b=>b.onclick=()=>{yo.hc[cur]=yo.h;cur=b.dataset.cur;MODS=CURSOS[cur].mods;yo.h=yo.hc[cur];app();});
-    body.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{st.v="mod";st.m=+b.dataset.m;app();});
-    body.querySelector("[data-sim]").onclick=()=>{st.v="quiz";st.set="sim";st.i=0;st.r=[];app();};
-    foot.hidden=true;
+  else if(A.scr==="tab"&&A.tab==="ini"){
+    const s=sigue(u), n=nAp(u), px=prox(u), vv=VIVO.find(x=>x.cu===u.cu), fin=u.exam&&u.exam.ok;
+    t=`Hola, ${u.n.split(" ")[0]}!`;
+    h=`<div class="hero"><small>${c.ic} ${c.n} · ${c.lic}</small><b>${n} de 6 módulos</b><div class="prog2"><i style="width:${n/6*100}%"></i></div>
+        <span class="hs">${s?(s.l<0?"Te falta la práctica del módulo "+(s.m+1)+": "+c.mods[s.m].n:"Seguís con: "+c.mods[s.m].L[s.l][1]):fin?"Aprobaste el curso teórico. Tu certificado está en tu perfil.":"Terminaste los 6 módulos. Te queda el examen final."}</span>
+        <button type="button" class="hbtn" data-a="${fin?"tab":"seguir"}" data-v="per">${s?"Seguir donde dejé":fin?"Ver mi certificado":"Ir al examen final"}</button></div>`
+      +(u.msg?`<div class="msg"><small>Mensaje de Martín</small>${esc(u.msg)}</div>`:"")
+      +`<p class="sec">Tu próxima práctica</p>`
+      +(px?`<button type="button" class="clase" data-a="tab" data-v="cla" style="width:100%;text-align:left"><span class="fecha"><small>${DN(px.d).split(" ")[0]}</small><b>${px.d}</b></span><span class="tx"><b>Práctica de manejo con Martín</b><small>${px.h} hs · Salida desde Bto. De Miguel 161</small>${u.aviso===px?'<small style="color:var(--bad);font-weight:700">Le avisaste a Martín que no podés</small>':""}</span></button>`
+         :`<div class="clase"><span class="tx"><b>Todavía no tenés práctica agendada</b><small>Martín te la agenda y te llega el aviso por WhatsApp.</small></span></div>`)
+      +(vv?`<p class="sec">Clase en vivo</p><div class="clase"><span class="fecha y"><small>${DN(vv.d).split(" ")[0]}</small><b>${vv.d}</b></span><span class="tx"><b>${vv.t}</b><small>${vv.h} hs · por videollamada con Martín</small></span></div>`:"")
+      +`<p class="sec">Examen final</p><button type="button" class="mod ex" data-a="exi"><span class="nm"><span>✎</span></span><span><b>Examen teórico final</b><small>${fin?"Aprobado con "+u.exam.nota+"/10":todo(u)?"Ya lo podés hacer":"Se habilita al aprobar los 6 módulos"}</small></span><span class="st">${fin?"✓":todo(u)?"Hacer":"🔒"}</span></button>`;
   }
-  if(st.v==="mod"){
-    const m=MODS[st.m];
-    tit.textContent=m.n;
-    body.innerHTML=`<button class="back" type="button" data-back>← Mis módulos</button>
-      <button type="button" class="video" data-play aria-label="Reproducir video"><span>▶</span><em>Video de Martín · ${m.min} min</em></button>
-      <div class="mat"><span aria-hidden="true">📄</span><span>${m.mat}</span><b style="margin-left:auto;color:var(--pet)">Ver</b></div>
-      <p class="hint">${m.d}. Mirá el video, repasá el material y después respondé ${m.P.length===1?"la pregunta":"las "+m.P.length+" preguntas"} para pasar al siguiente módulo.</p>`;
-    body.querySelector("[data-back]").onclick=()=>{st.v="home";app();};
-    body.querySelector("[data-play]").onclick=()=>toast("Acá va el video que grabe Martín. En el ejemplo no se reproduce.");
-    body.querySelector(".mat").onclick=()=>toast("Se abre el PDF del material. En el ejemplo no se abre.");
-    cta.textContent="Practicar el módulo"; cta.onclick=()=>{st.v="quiz";st.set="mod";st.i=0;st.r=[];app();};
+  else if(A.scr==="tab"&&A.tab==="cur"){
+    t=c.n;
+    h=`<div class="card"><b>${c.ic} ${c.n}</b><small>${c.lic} · curso registrado en la Agencia Nacional</small><div class="prog2"><i style="width:${nAp(u)/6*100}%"></i></div><small>${nAp(u)} de 6 módulos aprobados · ${lecVis(u)} de ${lecTot(u.cu)} lecciones vistas</small></div>
+      <p class="sec">Módulos</p>`
+      +c.mods.map((m,i)=>{const ok=aprob(u,i), op=abierto(u,i);return `<button type="button" class="mod ${ok?"ok":op?"":"lock"}" data-a="${op?"mod":"lock"}" data-v="${i}"><span class="nm"><span>${ok?"✓":i+1}</span></span><span><b>${m.n}</b><small>${m.L.length} lecciones · práctica de ${m.P.length} preguntas</small></span><span class="st">${ok?"Aprobado":op?(u.vis[i].length?"En curso":"Empezar"):"🔒"}</span></button>`;}).join("")
+      +`<button type="button" class="mod ex ${todo(u)?"":"lock"}" data-a="exi"><span class="nm"><span>✎</span></span><span><b>Examen teórico final</b><small>10 preguntas · 20 minutos</small></span><span class="st">${u.exam&&u.exam.ok?"Aprobado":todo(u)?"Hacer":"🔒"}</span></button>
+      <p class="hint">Cada módulo se abre cuando aprobás el anterior. Podés volver a ver cualquier lección cuando quieras.</p>`;
   }
-  if(st.v==="quiz"){
-    const L=st.set==="sim"?simDe():MODS[st.m].P, q=L[st.i], resp=st.r[st.i];
-    tit.textContent=st.set==="sim"?"Examen final · "+CURSOS[cur].n.replace("Curso de ",""):"Práctica · "+MODS[st.m].n;
-    body.innerHTML=`<p class="lab">Pregunta ${st.i+1} de ${L.length}</p><div class="prog2"><i style="width:${(st.i+(resp!==undefined?1:0))/L.length*100}%"></i></div>
-      <p class="pq">${q[0]}</p>${q[1].map((o,j)=>`<button type="button" class="op ${resp!==undefined?(j===q[2]?"bien":j===resp?"mal":""):""}" data-o="${j}" ${resp!==undefined?"disabled":""}>${o}</button>`).join("")}
-      ${resp!==undefined?`<div class="expl">${resp===q[2]?"Bien! ":"Casi. "}${q[3]}</div>`:""}
-      <p class="hint">Preguntas <span class="ej">EJEMPLO</span></p>`;
-    body.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{st.r[st.i]=+b.dataset.o;app();});
-    cta.disabled=resp===undefined; cta.textContent=resp===undefined?"Elegí una respuesta":st.i<L.length-1?"Siguiente pregunta":"Ver resultado";
-    cta.onclick=()=>{if(st.i<L.length-1){st.i++;app();}else{st.v="res";app();}};
+  else if(A.scr==="tab"&&A.tab==="cla"){
+    const px=prox(u), vv=VIVO.filter(x=>x.cu===u.cu);
+    t="Mis clases";
+    h=`<div class="hero"><small>Prácticas de manejo con Martín</small><b>${u.prac.h} de ${u.prac.t} clases</b><div class="prog2"><i style="width:${u.prac.h/u.prac.t*100}%"></i></div><span class="hs">Las agenda Martín y te llega el aviso por WhatsApp.</span></div>
+      <p class="sec">Próxima práctica</p>`
+      +(px?`<div class="clase"><span class="fecha"><small>${DN(px.d).split(" ")[0]}</small><b>${px.d}</b></span><span class="tx"><b>Práctica ${u.prac.h+1} de ${u.prac.t}</b><small>${px.h} hs · ${u.cu==="moto"?"Moto de la escuela":"Auto de la escuela"} · salida desde Bto. De Miguel 161</small>
+          <div class="acts">${u.aviso===px?'<span class="tag bad">Le avisaste que no podés</span>':`<button type="button" class="act" data-a="cal">Agendar en mi celu</button><button type="button" class="act" data-a="nopuedo">No puedo ir</button>`}</div></span></div>`
+         :`<div class="clase"><span class="tx"><b>Sin práctica agendada</b><small>Martín te la agenda y te avisa.</small></span></div>`)
+      +`<p class="sec">Clases en vivo por videollamada</p>`
+      +vv.map(x=>`<div class="clase"><span class="fecha y"><small>${DN(x.d).split(" ")[0]}</small><b>${x.d}</b></span><span class="tx"><b>${x.t}</b><small>${x.h} hs · con Martín, para hacerle preguntas</small><div class="acts"><button type="button" class="act" data-a="vivo">Entrar a la clase</button></div></span></div>`).join("")
+      +`<p class="sec">Lo que te dijo Martín en cada práctica</p>`
+      +(u.prac.hist.length?u.prac.hist.map(([d,x])=>`<div class="card"><b>${d}</b><small>${esc(x)}</small></div>`).join(""):`<p class="hint">Acá van a aparecer las devoluciones de Martín después de cada práctica.</p>`);
   }
-  if(st.v==="res"){
-    const L=st.set==="sim"?simDe():MODS[st.m].P, ok=st.r.filter((r,i)=>r===L[i][2]).length, aprobo=ok/L.length>=.75;
-    tit.textContent="Resultado";
-    if(st.set==="mod"&&aprobo&&st.m===yo.h){yo.h++;yo.ul="Hoy";paneles();}
-    if(st.set==="sim"){yo.sim=Math.round(ok/L.length*10);paneles();}
-    body.innerHTML=`<div class="nota2"><b>${ok}/${L.length}</b><span>${aprobo?(st.set==="sim"?"Aprobaste el curso. Te llega el certificado y Martín ya lo sabe.":"Módulo aprobado, se abrió el siguiente."):(st.set==="sim"?"Repasá los módulos que te costaron y volvé a intentarlo.":"Repasá el video y probá de nuevo.")}</span></div>
-      ${st.set==="sim"?`<div class="nota"><span aria-hidden="true">🔔</span><span>Te llega el certificado del curso y Martín ve tu resultado para coordinar la práctica. <span class="badge-f">Plan completo</span></span></div>`:""}
-      <button class="ir" type="button" id="ir">Ver cómo lo ve Martín →</button>`;
-    $("#ir").onclick=()=>{PN.ini.tab="alu";paneles();ver("ini",true);};
-    cta.textContent=aprobo?"Volver a mis módulos":"Probar de nuevo";
-    cta.onclick=()=>{if(aprobo){st.v="home";}else{st.v="quiz";st.i=0;st.r=[];}app();};
+  else if(A.scr==="tab"&&A.tab==="per"){
+    const fin=u.exam&&u.exam.ok;
+    t="Mi perfil";
+    h=`<div class="perf"><span class="av xl">${ini(u.n)}</span><div><b>${esc(u.n)}</b><small>Código ${u.c} · desde el ${u.ins||"23/12/2026"}</small></div></div>
+      <p class="sec">Mi curso</p><div class="box">
+        <div class="kv"><span>Curso</span><b>${c.ic} ${c.n}</b></div><div class="kv"><span>Licencia</span><b>${c.lic}</b></div>
+        <div class="kv"><span>Módulos aprobados</span><b>${nAp(u)} de 6</b></div><div class="kv"><span>Prácticas</span><b>${u.prac.h} de ${u.prac.t}</b></div>
+        <div class="kv"><span>Examen final</span><b>${fin?"Aprobado "+u.exam.nota+"/10":u.intentos?"Desaprobado, quedan "+(3-u.intentos)+" intentos":"Pendiente"}</b></div></div>
+      <p class="sec">Certificado</p>`
+      +(fin?`<div class="cert"><small>Certificado de curso teórico</small><b>${esc(u.n)}</b><span>${c.n} · ${c.lic}</span><span>MAC Driver · Junín · ${u.exam.f}</span><button type="button" class="act fill" data-a="cert">Descargar en PDF</button></div>`
+          :`<div class="box"><div class="kv"><span>Se genera solo cuando aprobás el examen final.</span><b>🔒</b></div></div>`)
+      +`<p class="sec">Pagos del curso</p><div class="box">`
+      +Array.from({length:u.pago.t},(_,i)=>`<div class="kv"><span>Cuota ${i+1} de ${u.pago.t}</span>${i<u.pago.p?'<b style="color:var(--ok)">Pagada ✓</b>':`<button type="button" class="act fill" data-a="pagar">Pagar</button>`}</div>`).join("")
+      +`</div>
+      <p class="sec">Mis datos</p><div class="box"><div class="kv"><span>DNI</span><b>Cargado ✓</b></div><div class="kv"><span>WhatsApp</span><b>Cargado ✓</b></div><div class="kv"><span>Turno preferido</span><b>${u.id==="lucia"?"Mañana":"Tarde"}</b></div></div>
+      <button type="button" class="ir" data-a="wsp">Escribirle a Martín por WhatsApp</button>
+      <button type="button" class="ir" data-a="logout" style="color:var(--muted)">Salir de mi cuenta</button>`;
   }
-  const k=st.v+st.m+st.i; if(k!==st.ult){SC["a-body"]=0;st.ult=k;}
-  body.scrollTop=SC["a-body"]||0;
+  else if(A.scr==="mod"){
+    const m=c.mods[A.m], v=u.vis[A.m], ok=aprob(u,A.m), nt=u.nota[A.m];
+    t=m.n;
+    h=`<button type="button" class="back" data-a="tab" data-v="cur">← ${c.n}</button>
+      <p class="lab">Módulo ${A.m+1} de 6</p><p class="hint" style="margin:0 2px 8px">${m.d}</p>
+      <div class="prog2"><i style="width:${v.length/m.L.length*100}%"></i></div><p class="hint" style="margin-top:3px">${v.length} de ${m.L.length} lecciones vistas</p>
+      <p class="sec">Lecciones</p>`
+      +m.L.map((x,j)=>`<button type="button" class="les ${v.includes(j)?"ok":""}" data-a="lec" data-v="${j}"><span class="ic">${TI[x[0]]}</span><span><b>${x[1]}</b><small>${TN[x[0]]}${x[2]?" · "+x[2]+" min":""}</small></span><span class="ck ${v.includes(j)?"":"go"}">${v.includes(j)?"✓":"›"}</span></button>`).join("")
+      +`<p class="sec">Práctica del módulo</p>
+      <button type="button" class="les ${ok?"ok":""}" data-a="quiz" data-v="${A.m}"><span class="ic">✎</span><span><b>${m.P.length} preguntas tipo examen</b><small>${nt!==null?"Tu mejor nota: "+nt+"/"+m.P.length+(ok?" · aprobado":" · aprobás con "+need(u.cu,A.m)):"Aprobás con "+need(u.cu,A.m)+" de "+m.P.length+" y se abre el módulo siguiente"}</small></span><span class="ck ${ok?"":"go"}">${ok?"✓":"›"}</span></button>`
+      +(ok&&A.m<5?`<button type="button" class="ir" data-a="mod" data-v="${A.m+1}">Ir al módulo ${A.m+2} →</button>`:"")
+      +(ok&&A.m===5?`<button type="button" class="ir" data-a="exi">Ir al examen final →</button>`:"");
+  }
+  else if(A.scr==="lec"){
+    conTabs=false;
+    const m=c.mods[A.m], x=m.L[A.l], last=A.l===m.L.length-1, visto=u.vis[A.m].includes(A.l);
+    t=x[1];
+    h=`<button type="button" class="back" data-a="mod" data-v="${A.m}">← Módulo ${A.m+1} · ${m.n}</button>
+      <p class="lab">Lección ${A.l+1} de ${m.L.length} · ${TN[x[0]]}${x[2]?" · "+x[2]+" min":""}</p>`
+      +(x[0]==="v"?`<button type="button" class="video" data-a="play" aria-label="Reproducir video"><span>▶</span><em>Martín · ${x[2]} min</em></button><div class="imp"><small>Lo importante</small><p>${x[3]}</p></div>`
+       :x[0]==="p"?`<button type="button" class="mat" data-a="pdf"><span class="pi">📄</span><span><b>${x[1]}</b><small>PDF para leer o descargar</small></span><span class="ab">Abrir</span></button><div class="imp"><small>De qué se trata</small><p>${x[3]}</p></div>`
+       :`<div class="lect"><p>${x[3]}</p><p>Si te queda alguna duda, anotala y se la preguntás a Martín en la próxima práctica o en la clase en vivo.</p></div>`)
+      +(visto?`<p class="hint">✓ Ya viste esta lección.</p>`:"");
+    f=`<div class="foot2"><button class="cta alt" type="button" data-a="lecPrev" ${A.l===0?"disabled":""}>Anterior</button><button class="cta" type="button" data-a="visto">${last?"Listo, a practicar":"Listo, siguiente"}</button></div>`;
+  }
+  else if(A.scr==="quiz"){
+    conTabs=false;
+    const ex=Q.tipo==="ex", q=Q.L[Q.i], r=Q.r[Q.i], last=Q.i===Q.L.length-1;
+    t=ex?"Examen final":"Práctica · módulo "+(Q.m+1);
+    h=`<div class="qtop"><button type="button" class="back" data-a="salir">← Salir</button>${ex?`<span class="timer" id="timer">${tiempo()}</span>`:`<span class="qn">Pregunta ${Q.i+1} de ${Q.L.length}</span>`}</div>`
+      +(ex?`<div class="dots">${Q.L.map((_,i)=>`<button type="button" data-a="dot" data-v="${i}" class="${Q.r[i]!==undefined?"r":""}" aria-current="${i===Q.i}" aria-label="Pregunta ${i+1}">${i+1}</button>`).join("")}</div>`
+          :`<div class="prog2"><i style="width:${(Q.i+(r!==undefined?1:0))/Q.L.length*100}%"></i></div>`)
+      +`<p class="pq">${q[0]}</p>${opsHTML(q,r,Q.tipo)}`
+      +(!ex&&r!==undefined?`<div class="expl"><b>${r===q[2]?"Bien!":"No es esa."}</b> ${q[3]}</div>`:"")
+      +(ex?`<p class="hint">Podés ir y volver entre preguntas y cambiar tus respuestas hasta que entregues.</p>`:"");
+    const sig=ex?(last?"Entregar examen":"Siguiente"):(r===undefined?"Elegí una respuesta":last?"Ver resultado":"Siguiente");
+    f=`<div class="foot2"><button class="cta alt" type="button" data-a="qprev" ${Q.i===0?"disabled":""}>Anterior</button><button class="cta" type="button" data-a="${ex&&last?"entregar":"qnext"}" ${!ex&&r===undefined?"disabled":""}>${sig}</button></div>`;
+  }
+  else if(A.scr==="qres"){
+    conTabs=false;
+    const ok=Q.r.filter((r,i)=>r===Q.L[i][2]).length, ap=ok>=need(u.cu,Q.m);
+    t="Resultado de la práctica";
+    h=`<div class="nota2"><b>${ok}/${Q.L.length}</b><span>${ap?(Q.m<5?"Aprobaste el módulo "+(Q.m+1)+". Ya se abrió el módulo "+(Q.m+2)+".":"Aprobaste el último módulo. Ya podés hacer el examen final."):"Te faltó poco. Repasá las lecciones y volvé a intentarlo cuando quieras."}</span></div>
+      <p class="sec">Tus respuestas</p>${revHTML(Q.L,Q.r)}
+      <button type="button" class="ir" data-a="verM">Ver cómo le aparece a Martín →</button>`;
+    f=`<div class="foot2"><button class="cta alt" type="button" data-a="quiz" data-v="${Q.m}">Repetir</button><button class="cta" type="button" data-a="${ap?(Q.m<5?"mod":"exi"):"mod"}" data-v="${ap&&Q.m<5?Q.m+1:Q.m}">${ap?(Q.m<5?"Módulo "+(Q.m+2):"Examen final"):"Volver al módulo"}</button></div>`;
+  }
+  else if(A.scr==="exi"){
+    const fin=u.exam&&u.exam.ok, falta=c.mods.map((_,i)=>i).filter(i=>!aprob(u,i)), sin=u.intentos>=3&&!fin;
+    t="Examen teórico final";
+    h=`<button type="button" class="back" data-a="tab" data-v="cur">← ${c.n}</button>
+      <div class="box"><div class="kv"><span>Preguntas</span><b>10, de todos los módulos</b></div><div class="kv"><span>Tiempo</span><b>20 minutos</b></div><div class="kv"><span>Para aprobar</span><b>7 de 10</b></div><div class="kv"><span>Intentos</span><b>${fin?"—":(3-u.intentos)+" de 3 disponibles"}</b></div></div>
+      <p class="hint">Podés ir y volver entre preguntas y cambiar respuestas antes de entregar. Si salís sin entregar, no cuenta como intento.</p>`
+      +(fin?`<div class="cert"><small>Ya aprobaste el curso</small><b>${u.exam.nota}/10</b><span>Tu certificado está en tu perfil.</span></div>`
+        :falta.length?`<div class="msg" style="margin-top:10px"><small>Todavía no se habilita</small>Te falta aprobar ${falta.length===1?"el módulo ":"los módulos "}${falta.map(i=>i+1).join(", ").replace(/, (\d)$/," y $1")}.</div>`
+        :sin?`<div class="msg" style="margin-top:10px"><small>Usaste los 3 intentos</small>Hablá con Martín para habilitarte uno más.</div>`:"")
+      +`<button class="cta" type="button" data-a="exstart" style="margin-top:12px" ${fin||falta.length||sin?"disabled":""}>${fin?"Examen aprobado":falta.length?"Se habilita al terminar los módulos":"Empezar el examen"}</button>`;
+  }
+  else if(A.scr==="exr"){
+    conTabs=false;
+    const ok=Q.r.filter((r,i)=>r===Q.L[i][2]).length, ap=ok>=7;
+    t="Resultado del examen";
+    h=`<div class="nota2"><b>${ok}/10</b><span>${ap?"Aprobaste el curso teórico. Martín ya recibió tu resultado.":"Esta vez no alcanzó: necesitás 7. Te quedan "+(3-u.intentos)+" intentos."}</span></div>`
+      +(ap?`<div class="cert"><small>Certificado de curso teórico</small><b>${esc(u.n)}</b><span>${c.n} · ${c.lic}</span><span>MAC Driver · Junín · 23/12/2026</span><button type="button" class="act fill" data-a="cert">Descargar en PDF</button></div>`:"")
+      +`<p class="sec">Tus respuestas</p>${revHTML(Q.L,Q.r)}
+      <button type="button" class="ir" data-a="verM">Ver cómo le aparece a Martín →</button>`;
+    f=`<button class="cta" type="button" data-a="tab" data-v="ini">Volver al inicio</button>`;
+  }
+  $("#a-tit").textContent=t; body.innerHTML=h; foot.innerHTML=f; foot.hidden=!f; tabs.hidden=!conTabs;
+  tabs.innerHTML=[["ini","Inicio","🏠"],["cur","Mi curso","📚"],["cla","Clases","🚗"],["per","Perfil","👤"]].map(([id,x,ic])=>`<button type="button" data-a="tab" data-v="${id}" aria-pressed="${A.tab===id}"><i aria-hidden="true">${ic}</i>${x}</button>`).join("");
+  pone(body,[A.scr,A.tab,A.m,A.l,Q&&Q.i,A.u].join("|"));
 }
+function startQuiz(m){const u=me();A.m=m;Q={tipo:"mod",m,L:CUR[u.cu].mods[m].P,r:[],i:0};A.scr="quiz";}
+function enAlumno(a,v){
+  const u=me();
+  if(a==="demo"){A.code=U[v].c;A.err="";}
+  if(a==="entrar"){const k=($("#f-c")?$("#f-c").value:A.code).trim().toUpperCase();const x=Object.values(U).find(z=>z.c===k);
+    if(!x){A.err=k?"No encontramos ese código. Revisalo o pedíselo a Martín.":"Escribí tu código de alumno.";}else{A.u=x.id;A.scr="tab";A.tab="ini";A.err="";x.ult="Hoy";paneles();}}
+  if(a==="tab"){A.scr="tab";A.tab=v;}
+  if(a==="seguir"){const s=sigue(u);if(!s){A.scr="exi";}else if(s.l<0){startQuiz(s.m);}else{A.m=s.m;A.l=s.l;A.scr="lec";}}
+  if(a==="mod"){A.m=+v;A.scr="mod";A.tab="cur";}
+  if(a==="lock"){toast(`Se abre cuando apruebes el módulo ${+v}.`);return;}
+  if(a==="lec"){A.l=+v;A.scr="lec";}
+  if(a==="lecPrev"){A.l--;}
+  if(a==="visto"){const vv=u.vis[A.m];if(!vv.includes(A.l))vv.push(A.l);paneles();
+    if(A.l<CUR[u.cu].mods[A.m].L.length-1){A.l++;}else{startQuiz(A.m);}}
+  if(a==="play"){toast("Acá va el video que grabó Martín. En el ejemplo no se reproduce.");return;}
+  if(a==="pdf"){toast("Se abre el PDF para leer o descargar. En el ejemplo no se abre.");return;}
+  if(a==="quiz"){startQuiz(+v);}
+  if(a==="op"){if(Q.tipo==="mod"&&Q.r[Q.i]!==undefined)return;Q.r[Q.i]=+v;Q.warn=0;}
+  if(a==="qprev"){Q.i--;}
+  if(a==="dot"){Q.i=+v;}
+  if(a==="qnext"){if(Q.i<Q.L.length-1){Q.i++;}else{const ok=Q.r.filter((r,i)=>r===Q.L[i][2]).length;const prev=u.nota[Q.m];u.nota[Q.m]=prev===null?ok:Math.max(prev,ok);if(ok<need(u.cu,Q.m))u.trabas[Q.m]=(u.trabas[Q.m]||0)+1;u.ult="Hoy";A.scr="qres";paneles();}}
+  if(a==="entregar"){const fal=Q.r.filter(x=>x!==undefined).length;if(fal<Q.L.length&&!Q.warn){Q.warn=1;toast(`Te faltan ${Q.L.length-fal} preguntas. Tocá Entregar de nuevo para entregar igual.`);return;}
+    const ok=Q.r.filter((r,i)=>r===Q.L[i][2]).length;u.intentos++;u.exam={nota:ok,ok:ok>=7?1:0,f:"23/12/2026"};u.ult="Hoy";A.scr="exr";paneles();}
+  if(a==="salir"){toast(Q.tipo==="ex"?"Saliste sin entregar: no cuenta como intento.":"Saliste de la práctica. Las lecciones vistas quedan guardadas.");A.scr=Q.tipo==="ex"?"exi":"mod";Q=null;}
+  if(a==="exi"){A.scr="exi";A.tab="cur";}
+  if(a==="exstart"){Q={tipo:"ex",L:exDe(u.cu),r:[],i:0,t0:Date.now()};A.scr="quiz";}
+  if(a==="cal"){toast("Se agrega al calendario de tu celu con aviso una hora antes.");return;}
+  if(a==="nopuedo"){u.aviso=prox(u);toast("Listo, le avisamos a Martín. Te escribe para pasarla a otro día.");paneles();}
+  if(a==="vivo"){toast("El botón se habilita a la hora de la clase y entrás directo a la videollamada.");return;}
+  if(a==="cert"){toast("Se descarga el certificado en PDF, listo para imprimir.");return;}
+  if(a==="pagar"){u.pago.p++;toast("Pagás online y a Martín le llega el aviso. En el ejemplo ya figura pagada.");paneles();}
+  if(a==="wsp"){toast("Se abre el chat de WhatsApp con Martín.");return;}
+  if(a==="logout"){A={scr:"login",tab:"ini",u:null,m:0,l:0,code:"",err:""};Q=null;}
+  if(a==="verM"){P.tab="alu";P.scr="ficha";P.al=u.id;paneles();ver("mar",true);return;}
+  app();
+}
+$("#s-app").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;enAlumno(b.dataset.a,b.dataset.v);});
+$("#s-app").addEventListener("input",e=>{if(e.target.id==="f-c")A.code=e.target.value;});
+$("#s-app").addEventListener("keydown",e=>{if(e.target.id==="f-c"&&e.key==="Enter")enAlumno("entrar");});
+setInterval(()=>{const el=document.getElementById("timer");if(el&&Q&&Q.tipo==="ex")el.textContent=tiempo();},1000);
 
-// ================= paneles =================
-const PN={ini:{tab:"alu"},full:{tab:"sim",tog:[1,1,1]}};
-const TABS={ini:[["alu","Alumnos","👥"],["cont","Contenido","🎬"]],full:[["sim","Exámenes","✎",1],["cobro","Cobro","💳",1],["avisos","Avisos","🔔",1]]};
-const TIT={alu:"Alumnos del teórico",cont:"Módulos y material",sim:"Cómo vienen para el examen",cobro:"Cobro del curso",avisos:"Avisos automáticos"};
-const ini=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2);
-function paneles(){panel("ini");panel("full");}
-function panel(m){
+// ================= panel de Martín =================
+let P={tab:"hoy",scr:null,al:null,cu:"auto",m:0,dia:"23",fil:"todos",pre:{}};
+const PT=[["hoy","Hoy","📋"],["alu","Alumnos","👥"],["age","Agenda","📅"],["cur","Cursos","🎬"],["mas","Más","✦",1]];
+const HORAS=["08:00","09:00","10:00","11:00","15:00","16:00","17:30","18:30"];
+function alertas(){
+  const r=[];
+  Object.values(U).forEach(u=>{
+    if(u.aviso)r.push(["📵",`${u.n.split(" ")[0]} avisó que no puede ir el ${DN(u.aviso.d)}`,"Pasala a otro día","fage",u.id]);
+    const t=Object.keys(u.trabas).find(k=>u.trabas[k]>=2&&!aprob(u,+k));
+    if(t!==undefined)r.push(["⚠️",`${u.n.split(" ")[0]} desaprobó ${u.trabas[t]} veces el módulo ${+t+1}`,"Ver ficha","ficha",u.id]);
+    if(u.ult==="Hace 9 días")r.push(["💤",`${u.n.split(" ")[0]} no entra hace 9 días`,"Escribirle","wsp",u.id]);
+    if(todo(u)&&!u.exam)r.push(["✎",`${u.n.split(" ")[0]} terminó los módulos: listo para el examen`,"Ver ficha","ficha",u.id]);
+    if(u.exam&&u.exam.f==="23/12/2026")r.push([u.exam.ok?"🎓":"✖",`${u.n.split(" ")[0]} ${u.exam.ok?"aprobó":"desaprobó"} el examen final: ${u.exam.nota}/10`,"Ver ficha","ficha",u.id]);
+  });
+  return r;
+}
+function panel(){
   guarda();
-  const root=$("#p-"+m), body=root.querySelector(".body"), s=PN[m];
-  root.querySelector(".tabs").innerHTML=TABS[m].map(([id,t,ic,fl])=>`<button type="button" class="${fl?"f":""}" data-a="tab" data-v="${id}" aria-pressed="${s.tab===id}"><i aria-hidden="true">${ic}</i>${t}</button>`).join("");
-  root.querySelector(".pt").textContent=TIT[s.tab];
-  let h="";
-  if(s.tab==="alu"){
-    h=`<div class="kp"><div><b>${ALUM.length}</b><span>alumnos activos</span></div><div><b>${ALUM.filter(a=>a.h===6).length}</b><span>terminaron</span></div></div>`
-      +ALUM.map(a=>`<div class="al"><span class="av">${ini(a.n)}</span><div class="tx"><b>${esc(a.n)}</b><small>${CURSOS[a.cu].ic} ${CURSOS[a.cu].n.replace("Curso de ","")} · ${a.h}/6 módulos · entró ${a.ul.toLowerCase()} · código ${a.c}</small><div class="prog2"><i style="width:${pct(a)}%"></i></div></div></div>`).join("")
-      +`<div class="acts" style="margin-top:10px"><button type="button" class="act fill" data-a="alta">Dar de alta un alumno</button></div>
-      <p class="hint">Ve quién avanza y quién se trabó, antes de la clase práctica. <span class="ej">EJEMPLO</span></p>`;
+  const body=$("#m-body"); let t="", h="";
+  if(P.scr==="ficha"){
+    const u=U[P.al], c=CUR[u.cu], px=prox(u), es=estado(u);
+    t="Ficha del alumno";
+    h=`<button type="button" class="back" data-a="ptab" data-v="${P.tab}">← ${P.tab==="hoy"?"Hoy":"Alumnos"}</button>
+      <div class="perf"><span class="av xl">${ini(u.n)}</span><div><b>${esc(u.n)}</b><small>${c.ic} ${c.n} · código ${u.c}</small><small>Desde el ${u.ins||"23/12/2026"} · ${/^Todav/.test(u.ult)?u.ult.toLowerCase():"entró "+u.ult.toLowerCase()}</small></div></div>
+      <div class="acts"><span class="tag ${es[0]}">${es[1]}</span></div>
+      <div class="acts" style="margin-top:8px"><button type="button" class="act fill" data-a="wsp" data-v="${u.id}">Escribirle por WhatsApp</button><button type="button" class="act" data-a="fage" data-v="${u.id}">Agendar práctica</button></div>
+      <p class="sec">Avance del teórico · ${nAp(u)}/6</p><div class="box">`
+      +c.mods.map((m,i)=>{const ok=aprob(u,i), tr=u.trabas[i]||0, vis=u.vis[i].length;let tg;
+        if(ok)tg=`<span class="tag ok">Aprobado ${u.nota[i]}/${m.P.length}</span>`;else if(tr>=2)tg=`<span class="tag bad">Desaprobó ${tr} veces</span>`;else if(vis||u.nota[i]!==null)tg=`<span class="tag new">${vis}/${m.L.length} lecciones</span>`;else tg=`<span class="tag gr">Sin empezar</span>`;
+        return `<div class="mrow"><span>${i+1}. ${m.n}</span>${tg}</div>`;}).join("")
+      +`</div><p class="sec">Examen final</p><div class="box"><div class="kv"><span>Estado</span><b>${u.exam?(u.exam.ok?"Aprobado "+u.exam.nota+"/10 · "+u.exam.f:"Desaprobado "+u.exam.nota+"/10"):todo(u)?"Habilitado, todavía no lo hizo":"Se habilita con los 6 módulos"}</b></div><div class="kv"><span>Intentos usados</span><b>${u.intentos} de 3</b></div>${u.exam&&u.exam.ok?`<div class="kv"><span>Certificado</span><button type="button" class="act" data-a="cert">Descargar</button></div>`:""}</div>
+      <p class="sec">Prácticas · ${u.prac.h} de ${u.prac.t}</p><div class="box"><div class="kv"><span>Próxima</span><b>${px?DN(px.d)+" · "+px.h+" hs":"Sin agendar"}</b></div>${u.prac.hist.slice(0,2).map(([d,x])=>`<div class="kv" style="display:block"><b style="display:block;text-align:left">${d}</b>${esc(x)}</div>`).join("")}</div>
+      <p class="sec">Pagos <span class="badge-f">Plan completo</span></p><div class="box"><div class="kv"><span>Cuotas</span><b>${u.pago.p} de ${u.pago.t} pagadas</b></div></div>
+      <p class="sec">Tus notas sobre ${u.n.split(" ")[0]}</p>${u.notas.map(x=>`<div class="nnota">${esc(x)}</div>`).join("")}
+      <label class="field"><textarea id="m-nota" placeholder="Ej: le cuesta la marcha atrás"></textarea></label><button type="button" class="act fill" data-a="nota" data-v="${u.id}">Guardar nota</button>
+      <p class="hint">Las notas las ves solo vos.</p>`;
   }
-  if(s.tab==="cont"){
-    h=Object.values(CURSOS).map(c=>`<p class="dgrp" style="font:800 15px var(--d);color:var(--pet-2);margin:10px 2px 6px">${c.ic} ${c.n}</p>`+c.mods.map((x,i)=>`<div class="card"><div class="row2"><b>${i+1}. ${x.n}</b><small>${x.min} min</small></div><small>🎬 Video · 📄 ${x.mat} · ${x.P.length} pregunta${x.P.length>1?"s":""}</small>
-      <div class="acts"><button type="button" class="act" data-a="sub" data-v="${x.n}">Cambiar video</button><button type="button" class="act" data-a="preg" data-v="${x.n}">Sumar pregunta</button></div></div>`).join("")).join("")
-      +`<p class="hint">Carga sus cursos registrados una sola vez, con sus videos y su material, y cada alumno los hace a su ritmo. <span class="ej">EJEMPLO</span></p>`;
+  else if(P.scr==="hecha"){
+    const x=AG[P.pre.i], u=U[x.a];
+    t="Cómo le fue a "+u.n.split(" ")[0];
+    h=`<button type="button" class="back" data-a="ptab" data-v="hoy">← Hoy</button>
+      <div class="clase"><span class="fecha"><small>${DN(x.d).split(" ")[0]}</small><b>${x.d}</b></span><span class="tx"><b>Práctica ${u.prac.h+1} de ${u.prac.t} · ${esc(u.n)}</b><small>${x.h} hs · ${CUR[u.cu].n}</small></span></div>
+      <label class="field">Qué le decís de esta clase<textarea id="m-dev">${u.cu==="moto"?"Muy bien el circuito de hoy. La próxima hacemos ruta corta.":"Muy bien hoy. La próxima practicamos estacionamiento."}</textarea></label>
+      <button class="cta" type="button" data-a="guardaHecha">Marcar hecha y mandarle la devolución</button>
+      <p class="hint">${u.n.split(" ")[0]} la ve en su app, en "Clases".</p>`;
   }
-  if(s.tab==="sim"){
-    h=`<div class="kp"><div><b>${ALUM.filter(a=>a.sim!==null&&a.sim>=8).length}</b><span>listos para rendir</span></div><div><b>${ALUM.filter(a=>a.sim!==null).length}</b><span>hicieron simulacro</span></div></div>`
-      +ALUM.filter(a=>a.sim!==null).map(a=>`<div class="card"><div class="row2"><b>${esc(a.n)}</b><span class="tag ${a.sim>=8?"ok":"warn"}">${a.sim}/10</span></div><small>${a.sim>=8?"Puede sacar turno para el examen":"Le conviene repasar antes de rendir"}</small></div>`).join("")
-      +`<p class="lab" style="margin-top:12px">Lo que más se equivocan</p>`+FALLAS.map(([t,p])=>`<div class="bar"><span>${t}</span><i style="width:${p*0.9}px"></i><b>${p}%</b></div>`).join("")
-      +`<p class="hint">Sabe qué reforzar en la clase práctica. <span class="ej">EJEMPLO</span></p>`;
+  else if(P.scr==="fage"){
+    t="Agendar práctica";
+    h=`<button type="button" class="back" data-a="ptab" data-v="${P.tab}">← Volver</button>
+      <label class="field">Alumno<select id="fa-al">${ORDEN.map(id=>`<option value="${id}" ${P.pre.al===id?"selected":""}>${U[id].n} · ${CUR[U[id].cu].ic} ${U[id].cu}</option>`).join("")}</select></label>
+      <label class="field">Día<select id="fa-d">${DIAS.map(([d,n])=>`<option value="${d}" ${P.pre.d===d?"selected":""}>${n} ${d}/12</option>`).join("")}</select></label>
+      <label class="field">Hora<select id="fa-h">${HORAS.map(x=>`<option>${x}</option>`).join("")}</select></label>
+      <button class="cta" type="button" data-a="agendar">Agendar y avisarle</button>
+      <p class="hint">Al alumno le llega el aviso por WhatsApp y la ve en su app.</p>`;
   }
-  if(s.tab==="cobro"){
-    h=`<div class="kp"><div><b>${ALUM.filter(a=>a.pago).length}</b><span>pagaron el curso</span></div><div><b>${ALUM.filter(a=>!a.pago).length}</b><span>pendiente</span></div></div>`
-      +ALUM.map((a,i)=>`<div class="al"><span class="av">${ini(a.n)}</span><div class="tx"><b>${esc(a.n)}</b><small>Curso teórico</small></div>${a.pago?'<span class="tag ok">Pagó ✓</span>':`<button type="button" class="act fill" data-a="link" data-v="${i}">Mandar link de pago</button>`}</div>`).join("")
-      +`<p class="hint">El alumno paga online y le llega el código solo. Montos <span class="ej">EJEMPLO</span></p>`;
+  else if(P.scr==="falta"){
+    t="Inscribir alumno";
+    h=`<button type="button" class="back" data-a="ptab" data-v="alu">← Alumnos</button>
+      <label class="field">Nombre y apellido<input id="fn-n" placeholder="Ej: Martina Gómez"></label>
+      <label class="field">WhatsApp<input id="fn-t" inputmode="tel" placeholder="Ej: 236 412-3456"></label>
+      <label class="field">Curso<select id="fn-c"><option value="auto">🚗 Curso de auto · B1</option><option value="moto">🏍️ Curso de moto · A</option></select></label>
+      <button class="cta" type="button" data-a="alta">Inscribir y mandarle su código</button>
+      <p class="hint">Le llega por WhatsApp el código y el link para entrar.</p>`;
   }
-  if(s.tab==="avisos"){
-    h=`<div class="box">${[["Código de acceso al pagar","Le llega por WhatsApp apenas paga"],["Recordatorio si no avanza","A los 7 días sin entrar"],["Listo para rendir","Cuando saca 8 o más en el simulacro"]].map(([t,d],j)=>`<div class="it"><div><b>${t}</b><small>${d}</small></div><button type="button" class="tog" data-a="tog" data-v="${j}" aria-pressed="${!!s.tog[j]}" aria-label="${t}"></button></div>`).join("")}</div>
-      <div class="wa"><small>7 días sin entrar</small><div class="bubble">Hola Tomás! Hace unos días que no entrás al teórico. Te quedan 5 módulos cortitos, seguí desde acá: <u>mi curso</u></div></div>
-      <div class="wa" style="margin-top:8px"><small>Simulacro aprobado</small><div class="bubble">Bruno sacó 9/10 en el simulacro 🙌 Ya puede sacar el turno para el examen teórico.</div></div>
-      <p class="hint">Mensajes <span class="ej">EJEMPLO</span></p>`;
+  else if(P.scr==="pcur"){
+    const c=CUR[P.cu];
+    t=c.n;
+    h=`<button type="button" class="back" data-a="ptab" data-v="cur">← Tus cursos</button>
+      <p class="hint" style="margin:0 2px 8px">${c.lic} · ${lecTot(P.cu)} lecciones · ${c.mods.reduce((s,m)=>s+m.P.length,0)} preguntas</p>`
+      +c.mods.map((m,i)=>`<button type="button" class="mod" data-a="pmod" data-v="${i}"><span class="nm"><span>${i+1}</span></span><span><b>${m.n}</b><small>${m.L.length} lecciones · ${m.P.length} preguntas</small></span><span class="st">Editar</span></button>`).join("")
+      +`<button type="button" class="act fill" data-a="addmod" style="margin-top:4px">Agregar módulo</button>
+      <p class="hint">Lo que cambies acá lo ven los alumnos al instante.</p>`;
   }
-  body.innerHTML=h;
-  if(s.tab!==s.last) SC[claveDe(body)]=0; s.last=s.tab;
-  body.scrollTop=SC[claveDe(body)]||0;
+  else if(P.scr==="pmod"){
+    const m=CUR[P.cu].mods[P.m];
+    t=`${P.m+1}. ${m.n}`;
+    h=`<button type="button" class="back" data-a="pcur" data-v="${P.cu}">← ${CUR[P.cu].n}</button>
+      <p class="sec">Lecciones</p>`
+      +m.L.map((x,j)=>`<div class="les" style="cursor:default"><span class="ic">${TI[x[0]]}</span><span><b>${esc(x[1])}</b><small>${TN[x[0]]}${x[2]?" · "+x[2]+" min":""}</small></span><button type="button" class="act" data-a="camb" style="margin-left:auto">Cambiar</button></div>`).join("")
+      +`<p class="sec">Sumar una lección</p>
+      <div class="chips">${["v","l","p"].map(k=>`<button type="button" class="chip" data-a="ptipo" data-v="${k}" aria-pressed="${(P.pre.tipo||"v")===k}">${TI[k]} ${TN[k]}</button>`).join("")}</div>
+      <label class="field">Título<input id="fl-t" placeholder="Ej: Cómo cruzar una avenida"></label>
+      <button type="button" class="act fill" data-a="addlec">${(P.pre.tipo||"v")==="l"?"Agregar lectura":"Subir "+TN[P.pre.tipo||"v"].toLowerCase()+" y agregar"}</button>
+      <p class="sec">Preguntas de la práctica</p>`
+      +m.P.map((q,i)=>`<div class="qa"><b>${i+1}. ${q[0]}</b><small>✓ ${q[1][q[2]]}</small></div>`).join("")
+      +`<button type="button" class="act" data-a="addq" style="margin-top:8px">Agregar pregunta</button>`;
+  }
+  else if(P.tab==="hoy"){
+    const hoy=ordAG().filter(x=>x.d==="23"), al=alertas();
+    t="Hoy, miércoles 23/12";
+    h=`<div class="kp"><div><b>${ORDEN.length}</b><span>alumnos activos</span></div><div><b>${hoy.length}</b><span>prácticas hoy</span></div><div><b>${Object.values(U).filter(u=>u.exam&&u.exam.ok).length}</b><span>aprobaron el examen</span></div><div><b>${al.length}</b><span>para mirar</span></div></div>
+      <p class="sec">Prácticas de hoy</p>`
+      +hoy.map(x=>{const u=U[x.a];return `<div class="slot"><span class="h">${x.h}</span><span class="tx"><b>${esc(u.n)}</b><small>${CUR[u.cu].ic} Práctica ${x.hecha?u.prac.h:u.prac.h+1} de ${u.prac.t}</small></span>${x.hecha?'<span class="tag ok">Hecha ✓</span>':`<button type="button" class="act fill" data-a="hecha" data-v="${AG.indexOf(x)}">Marcar hecha</button>`}</div>`;}).join("")
+      +`<p class="sec">Para mirar</p>`
+      +(al.length?al.map(([ic,x,b,a,v])=>`<div class="alerta"><span class="ai">${ic}</span><span class="tx">${x}</span><button type="button" class="act" data-a="${a}" data-v="${v}">${b}</button></div>`).join(""):`<p class="hint">Todo en orden.</p>`);
+  }
+  else if(P.tab==="alu"){
+    t="Alumnos";
+    const L=ORDEN.map(id=>U[id]).filter(u=>P.fil==="todos"||u.cu===P.fil);
+    h=`<label class="field"><input id="m-busca" placeholder="Buscar por nombre" autocomplete="off"></label>
+      <div class="chips">${[["todos","Todos"],["auto","🚗 Auto"],["moto","🏍️ Moto"]].map(([k,x])=>`<button type="button" class="chip" data-a="fil" data-v="${k}" aria-pressed="${P.fil===k}">${x}</button>`).join("")}</div>`
+      +L.map(u=>{const es=estado(u);return `<button type="button" class="alr" data-a="ficha" data-v="${u.id}" data-n="${esc(u.n.toLowerCase())}"><span class="av">${ini(u.n)}</span><span class="tx"><b>${esc(u.n)}</b><small>${CUR[u.cu].ic} ${nAp(u)}/6 módulos · prácticas ${u.prac.h}/${u.prac.t} · ${/^Todav/.test(u.ult)?"no entró":"entró "+u.ult.toLowerCase()}</small><span class="prog2"><i style="width:${nAp(u)/6*100}%"></i></span></span><span class="tag ${es[0]}">${es[1]}</span></button>`;}).join("")
+      +`<button class="cta" type="button" data-a="falta" style="margin-top:12px">Inscribir alumno</button>`;
+  }
+  else if(P.tab==="age"){
+    t="Agenda de prácticas";
+    const del=ordAG().filter(x=>x.d===P.dia), vv=VIVO.filter(x=>x.d===P.dia);
+    h=`<div class="dias">${DIAS.map(([d,n])=>`<button type="button" class="dd" data-a="dia" data-v="${d}" aria-pressed="${P.dia===d}"><small>${d==="23"?"Hoy":n}</small><b>${d}</b></button>`).join("")}</div>`
+      +(del.length?del.map(x=>{const u=U[x.a];return `<div class="slot"><span class="h">${x.h}</span><span class="tx"><b>${esc(u.n)}</b><small>${CUR[u.cu].ic} Práctica ${CUR[u.cu].n.replace("Curso de ","de ")}${u.aviso===x?" · avisó que no puede":""}</small></span>${x.hecha?'<span class="tag ok">Hecha</span>':u.aviso===x?'<span class="tag bad">No viene</span>':'<span class="tag gr">Agendada</span>'}</div>`;}).join(""):`<p class="hint">No hay prácticas este día.</p>`)
+      +vv.map(x=>`<div class="slot"><span class="h">${x.h}</span><span class="tx"><b>${x.t}</b><small>Clase en vivo por videollamada · alumnos de ${x.cu}</small></span><span class="tag new">En vivo</span></div>`).join("")
+      +`<button class="cta" type="button" data-a="fage" data-v="" style="margin-top:12px">Agendar práctica</button>
+      <p class="hint">El 25 es feriado y el domingo no hay prácticas.</p>`;
+  }
+  else if(P.tab==="cur"){
+    t="Tus cursos";
+    h=Object.values(CUR).map(c=>`<button type="button" class="card" data-a="pcur" data-v="${c.k}" style="width:100%;text-align:left"><div class="row2"><b>${c.ic} ${c.n}</b><span class="tag gr">${ORDEN.filter(id=>U[id].cu===c.k).length} alumnos</span></div><small>${c.lic} · 6 módulos · ${lecTot(c.k)} lecciones · ${c.mods.reduce((s,m)=>s+m.P.length,0)} preguntas</small><small style="color:var(--pet);font-weight:700;margin-top:4px">Ver y editar el contenido ›</small></button>`).join("")
+      +`<p class="sec">Examen final</p><div class="box"><div class="kv"><span>Preguntas</span><b>10 al azar</b></div><div class="kv"><span>Tiempo</span><b>20 minutos</b></div><div class="kv"><span>Aprueba con</span><b>7 de 10</b></div><div class="kv"><span>Intentos</span><b>3</b></div><div class="kv"><span>Al aprobar</span><b>Certificado automático</b></div></div>
+      <button type="button" class="act" data-a="exconf" style="margin-top:6px">Cambiar reglas del examen</button>
+      <p class="hint">Cargás tus cursos registrados una sola vez: videos, PDF y preguntas.</p>`;
+  }
+  else if(P.tab==="mas"){
+    t="Cobros y avisos";
+    const pend=ORDEN.map(id=>U[id]).filter(u=>u.pago.p<u.pago.t);
+    h=`<p class="sec">Cuotas pendientes <span class="badge-f">Plan completo</span></p>`
+      +pend.map(u=>`<div class="alr" style="cursor:default"><span class="av">${ini(u.n)}</span><span class="tx"><b>${esc(u.n)}</b><small>${u.pago.p} de ${u.pago.t} cuotas pagadas</small></span><button type="button" class="act fill" data-a="cobrar" data-v="${u.id}">Mandar link</button></div>`).join("")
+      +`<p class="sec">Avisos automáticos por WhatsApp</p><div class="box">`
+      +[["Código al inscribirse","Le llega el código y el link para entrar"],["Recordatorio de práctica","El día anterior a las 19"],["Si no entra hace 7 días","Un mensaje para que retome"],["Certificado al aprobar","Le llega el PDF y te avisa a vos"]].map(([x,d],j)=>`<div class="it"><div><b>${x}</b><small>${d}</small></div><button type="button" class="tog" data-a="tog" data-v="${j}" aria-pressed="${!!P.tog[j]}" aria-label="${x}"></button></div>`).join("")
+      +`</div><div class="wa"><small>Recordatorio de práctica</small><div class="bubble">Hola Lucía! Te recuerdo la práctica de mañana lunes 28 a las 10 hs. Salimos desde Bto. De Miguel 161. Si no podés, avisame desde la app 🚗</div></div>
+      <p class="sec">Certificados emitidos</p>`
+      +(Object.values(U).filter(u=>u.exam&&u.exam.ok).map(u=>`<div class="kv"><span>${esc(u.n)} · ${u.exam.nota}/10 · ${u.exam.f}</span><button type="button" class="act" data-a="cert">PDF</button></div>`).join("")||`<p class="hint">Todavía ninguno.</p>`);
+  }
+  $("#m-tit").textContent=t; body.innerHTML=h;
+  $("#m-tabs").innerHTML=PT.map(([id,x,ic,fl])=>`<button type="button" class="${fl?"f":""}" data-a="ptab" data-v="${id}" aria-pressed="${P.tab===id}"><i aria-hidden="true">${ic}</i>${x}</button>`).join("");
+  pone(body,[P.tab,P.scr,P.al,P.cu,P.m].join("|"));
 }
-function enPanel(m,e){
-  const s=PN[m]; const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a, v=b.dataset.v;
-  if(a==="tab"){s.tab=v;}
-  if(a==="alta"){const cu=NUM_ALUM%2?"moto":"auto";const n=["Valentina Sosa","Nicolás Paz","Camila Ortiz"][(NUM_ALUM-5)%3];const c=n.split(" ")[0].toUpperCase().slice(0,4)+"-"+(40+NUM_ALUM++);ALUM.push({n,c,cu,h:0,sim:null,ul:"Todavía no",pago:0});toast(`${n} dada de alta. Su código: ${c}.`);}
-  if(a==="sub"){toast(`${v}: elegís el video nuevo y reemplaza al anterior.`);return;}
-  if(a==="preg"){toast(`${v}: escribís la pregunta, las opciones y cuál es la correcta.`);return;}
-  if(a==="link"){const x=ALUM[+v];x.pago=1;toast(`A ${x.n.split(" ")[0]} le llegó el link de pago. En el ejemplo ya figura pagado.`);}
-  if(a==="tog"){s.tog[+v]=!s.tog[+v];toast(s.tog[+v]?"Activado: sale solo.":"Desactivado.");}
-  paneles();
+P.tog=[1,1,1,1];
+const paneles=()=>panel();
+function enPanel(a,v){
+  if(a==="ptab"){P.tab=v;P.scr=null;}
+  if(a==="ficha"){if(P.tab!=="hoy")P.tab="alu";P.scr="ficha";P.al=v;}
+  if(a==="fil"){P.fil=v;}
+  if(a==="falta"){P.scr="falta";}
+  if(a==="fage"){P.pre={al:v||ORDEN[0],d:P.tab==="age"?P.dia:"28"};if(v&&U[v].aviso)P.pre.d="29";P.scr="fage";}
+  if(a==="agendar"){const al=$("#fa-al").value,d=$("#fa-d").value,h=$("#fa-h").value,u=U[al];
+    if(u.aviso){AG.splice(AG.indexOf(u.aviso),1);u.aviso=null;}
+    AG.push({d,h,a:al});P.scr=null;P.tab="age";P.dia=d;toast(`Agendada. A ${u.n.split(" ")[0]} le llega el aviso por WhatsApp.`);app();}
+  if(a==="hecha"){P.pre={i:+v};P.scr="hecha";}
+  if(a==="guardaHecha"){const x=AG[P.pre.i],u=U[x.a],tx=$("#m-dev").value.trim()||"Clase hecha.";x.hecha=1;u.prac.h++;u.prac.hist.unshift([DN(x.d),tx]);P.scr=null;P.tab="hoy";toast(`Listo. ${u.n.split(" ")[0]} ya ve tu devolución en su app.`);app();}
+  if(a==="alta"){const n=$("#fn-n").value.trim(),cu=$("#fn-c").value;if(!n){toast("Escribí el nombre del alumno.");return;}
+    const id="n"+Date.now(),c=n.split(" ")[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().slice(0,5)+"-"+(50+ORDEN.length);
+    U[id]=mk(id,n,c,cu,[null,null,null,null,null,null],{ult:"Todavía no entró",ins:"23/12/2026"});ORDEN.push(id);P.scr="ficha";P.al=id;P.tab="alu";
+    toast(`${n} inscripto. Su código es ${c}: probalo en el celu del alumno.`);}
+  if(a==="nota"){const tx=$("#m-nota").value.trim();if(!tx){toast("Escribí la nota primero.");return;}U[v].notas.push(tx);toast("Nota guardada.");}
+  if(a==="wsp"){toast(`Se abre WhatsApp con ${U[v]?U[v].n.split(" ")[0]:"el alumno"}.`);return;}
+  if(a==="cert"){toast("Se descarga el certificado en PDF.");return;}
+  if(a==="dia"){P.dia=v;}
+  if(a==="pcur"){P.cu=v;P.scr="pcur";P.tab="cur";}
+  if(a==="pmod"){P.m=+v;P.scr="pmod";P.pre={};}
+  if(a==="ptipo"){P.pre.tipo=v;}
+  if(a==="addlec"){const tx=$("#fl-t").value.trim();if(!tx){toast("Poné el título de la lección.");return;}const k=P.pre.tipo||"v";CUR[P.cu].mods[P.m].L.push([k,tx,k==="p"?0:6,"Contenido que subió Martín."]);toast("Agregada. Los alumnos ya la ven en el módulo.");app();}
+  if(a==="camb"){toast("Elegís el video o PDF nuevo y reemplaza al anterior.");return;}
+  if(a==="addq"){toast("Escribís la pregunta, tres opciones y marcás la correcta.");return;}
+  if(a==="addmod"){toast("Ponés el nombre del módulo y le cargás lecciones y preguntas.");return;}
+  if(a==="exconf"){toast("Cambiás la cantidad de preguntas, el tiempo, la nota y los intentos.");return;}
+  if(a==="cobrar"){const u=U[v];u.pago.p++;toast(`A ${u.n.split(" ")[0]} le llegó el link de pago. En el ejemplo ya figura pagado.`);app();}
+  if(a==="tog"){P.tog[+v]=P.tog[+v]?0:1;toast(P.tog[+v]?"Activado: sale solo.":"Desactivado.");}
+  panel();
 }
-["ini","full"].forEach(m=>$("#p-"+m).addEventListener("click",e=>enPanel(m,e)));
+$("#m-app").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;enPanel(b.dataset.a,b.dataset.v);});
+$("#m-app").addEventListener("input",e=>{if(e.target.id!=="m-busca")return;const q=e.target.value.trim().toLowerCase();$$("#m-body .alr").forEach(x=>x.hidden=!!q&&!x.dataset.n.includes(q));});
+
 function ver(v,scroll){guarda();$$(".vistas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver===v));$$(".vista").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
-  if(scroll&&getComputedStyle($(".vistas")).display!=="none") window.scrollTo({top:$(".tres").offsetTop-70,behavior:"smooth"});
-  repone(); paneles(); app();}
+  if(scroll&&getComputedStyle($(".vistas")).display!=="none")window.scrollTo({top:$(".tres").offsetTop-70,behavior:"smooth"});
+  app();panel();}
 $$(".vistas button").forEach(b=>b.onclick=()=>ver(b.dataset.ver,false));
-let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3000);}
-app();paneles();
+app();panel();
 </script>
 </body>
 </html>
