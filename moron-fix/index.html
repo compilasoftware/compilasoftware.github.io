@@ -373,7 +373,7 @@ const CON=[
  {id:1417,c:"Paula Ríos",tel:"11 5512-0934",m:"iPhone",mo:"iPhone 12",a:"bat",q:0,k:"man",h:"14:20"},
  {id:1416,c:"Martín Acosta",tel:"11 6620-4417",m:"Motorola",mo:"Moto G54",a:"pin",q:1,k:"hoy",h:"12:05"}];
 const ORD=[
- {id:1412,c:"Gustavo V.",mo:"Galaxy S21",a:"pan",q:0,e:2,f:"Hoy 13:10"},
+ {id:1412,c:"Diego R.",mo:"Galaxy S21",a:"pan",q:0,e:2,f:"Hoy 13:10"},
  {id:1410,c:"Carla M.",mo:"iPhone 13",a:"bat",q:0,e:1,f:"Hoy 11:40"},
  {id:1407,c:"Ezequiel P.",mo:"Redmi Note 13",a:"pin",q:1,e:0,f:"Ayer 18:30"},
  {id:1401,c:"Sonia L.",mo:"Galaxy A25",a:"pan",q:2,e:3,f:"Lun 21"}];
@@ -494,7 +494,7 @@ function panel(m){
   if(s.tab==="avisos"){
     h=`<div class="box">${[["Orden abierta con link de seguimiento","Al recibir el equipo"],["Listo para retirar","Al marcarlo listo"],["Recordatorio de garantía","Una semana antes de que venza"]].map(([t,d],j)=>`<div class="it"><div><b>${t}</b><small>${d}</small></div><button type="button" class="tog" data-a="tog" data-v="${j}" aria-pressed="${!!s.tog[j]}" aria-label="${t}"></button></div>`).join("")}</div>
       <div class="wa"><small>Al recibir el equipo</small><div class="bubble">Hola Carla! Recibimos tu iPhone 13, orden #1410. Cambio de batería original, garantía 90 días. Seguí el estado acá: <u>ver mi equipo</u></div></div>
-      <div class="wa" style="margin-top:8px"><small>Listo para retirar</small><div class="bubble">Hola Gustavo! Tu Galaxy S21 ya está listo 🙌 Lo retirás en Los Indios 1925, Castelar, hasta las 20 hs.</div></div>
+      <div class="wa" style="margin-top:8px"><small>Listo para retirar</small><div class="bubble">Hola Diego! Tu Galaxy S21 ya está listo 🙌 Lo retirás en Los Indios 1925, Castelar, hasta las 20 hs.</div></div>
       <p class="hint">Mensajes <span class="ej">EJEMPLO</span></p>`;
   }
   body.innerHTML=h;
