@@ -765,7 +765,7 @@ function panel(){
     h=`<label class="field"><input id="m-busca" placeholder="Buscar por nombre" autocomplete="off"></label>
       <div class="chips">${[["todos","Todos"],["auto","🚗 Auto"],["moto","🏍️ Moto"]].map(([k,x])=>`<button type="button" class="chip" data-a="fil" data-v="${k}" aria-pressed="${P.fil===k}">${x}</button>`).join("")}</div>`
       +L.map(u=>{const es=estado(u);return `<button type="button" class="alr" data-a="ficha" data-v="${u.id}" data-n="${esc(u.n.toLowerCase())}"><span class="av">${ini(u.n)}</span><span class="tx"><b>${esc(u.n)}</b><small>${CUR[u.cu].ic} ${nAp(u)}/6 módulos · prácticas ${u.prac.h}/${u.prac.t} · ${/^Todav/.test(u.ult)?"no entró":"entró "+u.ult.toLowerCase()}</small><span class="prog2"><i style="width:${nAp(u)/6*100}%"></i></span></span><span class="tag ${es[0]}">${es[1]}</span></button>`;}).join("")
-      +`<button class="cta" type="button" data-a="falta" style="margin-top:12px">Inscribir alumno</button>`;
+      +`<button class="cta" type="button" data-a="falta" style="margin-top:12px">Inscribir alumno</button><p class="sec">Tus datos son tuyos</p><div class="box"><div class="kv"><span>Alumnos, avance por módulo, exámenes, prácticas y pagos</span><button type="button" class="act fill" data-a="exportar">Descargar Excel</button></div><div class="kv"><span>Tus videos y PDF de los cursos</span><button type="button" class="act" data-a="expmat">Descargar</button></div></div><p class="hint">Lo bajás cuando quieras, sin pedirle nada a nadie.</p>`;
   }
   else if(P.tab==="age"){
     t="Agenda de prácticas";
@@ -781,7 +781,7 @@ function panel(){
     h=Object.values(CUR).map(c=>`<button type="button" class="card" data-a="pcur" data-v="${c.k}" style="width:100%;text-align:left"><div class="row2"><b>${c.ic} ${c.n}</b><span class="tag gr">${ORDEN.filter(id=>U[id].cu===c.k).length} alumnos</span></div><small>${c.lic} · 6 módulos · ${lecTot(c.k)} lecciones · ${c.mods.reduce((s,m)=>s+m.P.length,0)} preguntas</small><small style="color:var(--pet);font-weight:700;margin-top:4px">Ver y editar el contenido ›</small></button>`).join("")
       +`<p class="sec">Examen final</p><div class="box"><div class="kv"><span>Preguntas</span><b>10 al azar</b></div><div class="kv"><span>Tiempo</span><b>20 minutos</b></div><div class="kv"><span>Aprueba con</span><b>7 de 10</b></div><div class="kv"><span>Intentos</span><b>3</b></div><div class="kv"><span>Al aprobar</span><b>Certificado automático</b></div></div>
       <button type="button" class="act" data-a="exconf" style="margin-top:6px">Cambiar reglas del examen</button>
-      <p class="hint">Cargás tus cursos registrados una sola vez: videos, PDF y preguntas.</p>`;
+      <p class="hint">Cargás tus cursos registrados una sola vez: videos, PDF y preguntas.</p><p class="sec">Tus datos son tuyos</p><div class="box"><div class="kv"><span>Alumnos, avance por módulo, exámenes, prácticas y pagos</span><button type="button" class="act fill" data-a="exportar">Descargar Excel</button></div><div class="kv"><span>Tus videos y PDF de los cursos</span><button type="button" class="act" data-a="expmat">Descargar</button></div></div><p class="hint">Lo bajás cuando quieras, sin pedirle nada a nadie.</p>`;
   }
   else if(P.tab==="mas"){
     t="Cobros y avisos";
@@ -828,6 +828,8 @@ function enPanel(a,v){
   if(a==="addmod"){toast("Ponés el nombre del módulo y le cargás lecciones y preguntas.");return;}
   if(a==="exconf"){toast("Cambiás la cantidad de preguntas, el tiempo, la nota y los intentos.");return;}
   if(a==="cobrar"){const u=U[v];u.pago.p++;toast(`A ${u.n.split(" ")[0]} le llegó el link de pago. En el ejemplo ya figura pagado.`);app();}
+  if(a==="exportar"){const q=x=>`"${String(x).replace(/"/g,'""')}"`;const filas=[["Alumno","Código","Curso","Inscripción","Última entrada",...[1,2,3,4,5,6].map(i=>"Módulo "+i),"Examen final","Intentos","Prácticas","Cuotas pagadas","Notas"]];ORDEN.forEach(id=>{const u=U[id];filas.push([u.n,u.c,CUR[u.cu].n,u.ins,u.ult,...u.nota.map((x,i)=>x===null?"-":x+" de "+CUR[u.cu].mods[i].P.length),u.exam?u.exam.nota+" de 10"+(u.exam.ok?" aprobado":" desaprobado"):"-",u.intentos,u.prac.h+" de "+u.prac.t,u.pago.p+" de "+u.pago.t,u.notas.join(" | ")]);});const csv="\ufeff"+filas.map(f=>f.map(q).join(";")).join("\r\n");const el=document.createElement("a");el.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));el.download="MAC-Driver-alumnos.csv";document.body.appendChild(el);el.click();el.remove();toast("Listo: se descargó el Excel con todos tus alumnos.");return;}
+  if(a==="expmat"){toast("Se descarga un .zip con todos tus videos y PDF, ordenados por curso y módulo.");return;}
   if(a==="tog"){P.tog[+v]=P.tog[+v]?0:1;toast(P.tog[+v]?"Activado: sale solo.":"Desactivado.");}
   panel();
 }
