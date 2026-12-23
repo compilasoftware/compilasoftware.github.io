@@ -258,6 +258,10 @@ h1,h2,.apphead h3{font-family:var(--d);font-weight:800;letter-spacing:-.01em}
   .apphead h3{font-size:19px}
   .dia{width:52px}
   .camino{padding:10px}
+  .esc{flex-basis:28px;height:28px;font-size:10px;border-width:2px}
+  .cl{gap:7px}
+  .act{padding:4px 7px;font-size:11px}
+  .acts{gap:4px}
 }
 </style>
 </head>
@@ -516,7 +520,7 @@ function app(){
     body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h3>Listo, ${esc(st.datos.n.split(" ")[0].replace(/,$/,""))}!</h3>
       <div class="ticket"><div class="tr"><span>Pedido</span><b>#${pe.id}</b></div><div class="tr"><span>Club</span><b>${esc(st.datos.club)}</b></div><div class="tr"><span>Qué</span><b>${n} ${uni(st.p,n)}</b></div><div class="tr"><span>Diseño</span><b>${st.cam==="tengo"?"Lo mandó el club":"Lo arma Milog"}</b></div><div class="tr"><span>Para el</span><b>${diaTxt(st.dia)}</b></div><div class="tr"><span>Estimado</span><b>${plata(pe.tot)}</b></div></div>
-      <div class="wa"><small>A Milog le llega por WhatsApp, todo junto</small><div class="bubble out">Pedido #${pe.id} · ${esc(st.datos.club)}<br>${n} ${esc(uni(st.p,n))} (${esc(x.n.toLowerCase())})${cats?" · "+esc(cats):""}<br>${esc(dis)}<br>${x.nom?`Lista: ${esc(st.lista.slice(0,3).map(l=>l.n).join(", "))}${st.lista.length>3?` y ${st.lista.length-3} más (adjunta)`:""}<br>`:""}Para el ${diaTxt(st.dia)} · estimado ${plata(pe.tot)}<br>${esc(st.datos.n)}, ${esc(st.datos.t)}</div></div>
+      <div class="wa"><small>A Milog le llega por WhatsApp, todo junto</small><div class="bubble out">Pedido #${pe.id} · ${esc(st.datos.club)}<br>${esc(qty({p:st.p,cant:n}))}${cats?" · "+esc(cats):""}<br>${esc(dis)}<br>${x.nom?`Lista: ${esc(st.lista.slice(0,3).map(l=>l.n).join(", "))}${st.lista.length>3?` y ${st.lista.length-3} más (adjunta)`:""}<br>`:""}Para el ${diaTxt(st.dia)} · estimado ${plata(pe.tot)}<br>${esc(st.datos.n)}, ${esc(st.datos.t)}</div></div>
       <div class="nota"><span aria-hidden="true">✅</span><span>Cuando el diseño esté, el club lo aprueba desde el celu y deja la seña ahí mismo. <span class="badge-f">Plan completo</span></span></div>
       <button class="ir" type="button" id="ir">Ver cómo le aparece a Milog →</button>
       <button class="back" type="button" id="otra" style="margin-top:12px">Hacer otro pedido</button></div>`;
