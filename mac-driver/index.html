@@ -351,8 +351,8 @@ const MODS=[
  {n:"Luces y ruta",d:"Luces bajas, adelantamiento y distancia",min:13,mat:"Guía para la primera ruta (PDF)",P:[["En ruta, las luces bajas van...",["Siempre encendidas, de día y de noche","Solo de noche","Solo con lluvia"],0,"En ruta las luces bajas van encendidas siempre."]]}];
 const ALUM=[
  {n:"Lucía Ferreyra",c:"LUCIA-24",h:2,sim:null,ul:"Hoy",pago:1},
- {n:"Joaquín Gas",c:"JOAQ-07",h:6,sim:9,ul:"Ayer",pago:1},
- {n:"Evelina Herrera",c:"EVE-31",h:4,sim:7,ul:"Hace 2 días",pago:1},
+ {n:"Bruno Medina",c:"BRUNO-07",h:6,sim:9,ul:"Ayer",pago:1},
+ {n:"Sofía Acosta",c:"SOFI-31",h:4,sim:7,ul:"Hace 2 días",pago:1},
  {n:"Tomás Ruiz",c:"TOMI-12",h:1,sim:null,ul:"Hace 9 días",pago:0}];
 const FALLAS=[["Prioridad en rotondas",62],["Distancia para estacionar",48],["Velocidad en avenidas",35],["Señales informativas",21]];
 let NUM_ALUM=5;
@@ -462,7 +462,7 @@ function panel(m){
   if(s.tab==="avisos"){
     h=`<div class="box">${[["Código de acceso al pagar","Le llega por WhatsApp apenas paga"],["Recordatorio si no avanza","A los 7 días sin entrar"],["Listo para rendir","Cuando saca 8 o más en el simulacro"]].map(([t,d],j)=>`<div class="it"><div><b>${t}</b><small>${d}</small></div><button type="button" class="tog" data-a="tog" data-v="${j}" aria-pressed="${!!s.tog[j]}" aria-label="${t}"></button></div>`).join("")}</div>
       <div class="wa"><small>7 días sin entrar</small><div class="bubble">Hola Tomás! Hace unos días que no entrás al teórico. Te quedan 5 módulos cortitos, seguí desde acá: <u>mi curso</u></div></div>
-      <div class="wa" style="margin-top:8px"><small>Simulacro aprobado</small><div class="bubble">Joaquín sacó 9/10 en el simulacro 🙌 Ya puede sacar el turno para el examen teórico.</div></div>
+      <div class="wa" style="margin-top:8px"><small>Simulacro aprobado</small><div class="bubble">Bruno sacó 9/10 en el simulacro 🙌 Ya puede sacar el turno para el examen teórico.</div></div>
       <p class="hint">Mensajes <span class="ej">EJEMPLO</span></p>`;
   }
   body.innerHTML=h;
@@ -472,7 +472,7 @@ function panel(m){
 function enPanel(m,e){
   const s=PN[m]; const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a, v=b.dataset.v;
   if(a==="tab"){s.tab=v;}
-  if(a==="alta"){const n=["Valentina Sosa","Bruno Díaz","Camila Ortiz"][(NUM_ALUM-5)%3];const c=n.split(" ")[0].toUpperCase().slice(0,4)+"-"+(40+NUM_ALUM++);ALUM.push({n,c,h:0,sim:null,ul:"Todavía no",pago:0});toast(`${n} dada de alta. Su código: ${c}.`);}
+  if(a==="alta"){const n=["Valentina Sosa","Nicolás Paz","Camila Ortiz"][(NUM_ALUM-5)%3];const c=n.split(" ")[0].toUpperCase().slice(0,4)+"-"+(40+NUM_ALUM++);ALUM.push({n,c,h:0,sim:null,ul:"Todavía no",pago:0});toast(`${n} dada de alta. Su código: ${c}.`);}
   if(a==="sub"){toast(`${v}: elegís el video nuevo y reemplaza al anterior.`);return;}
   if(a==="preg"){toast(`${v}: escribís la pregunta, las opciones y cuál es la correcta.`);return;}
   if(a==="link"){const x=ALUM[+v];x.pago=1;toast(`A ${x.n.split(" ")[0]} le llegó el link de pago. En el ejemplo ya figura pagado.`);}
