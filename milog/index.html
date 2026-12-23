@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milog · Pedidos de clubes online (ejemplo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5efe2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231d6a5b'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23f29100' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<style>
+/* Milog (Rincón de Milberg, Tigre): comunicación visual e imprenta. Su Instagram muestra el trabajo para clubes:
+   stickers troquelados, identificadores de valija por jugador, etiquetas con nombre, banderines y carteles de PVC.
+   Contaron (23/12) que los diseños a veces los arman ellos con el logo del club y a veces el club los manda armados.
+   Paleta: el verde petróleo y el naranja de su logo, sobre el crema de sus posts. */
+:root{
+  --pet:#1d6a5b; --pet-2:#124a3f; --menta:#1d8a74; --menta-bg:#e2f1ec; --agua:#f5efe2;
+  --dur:#f29100; --dur-bg:#fff0d9; --dur-2:#c25e00;
+  --paper:#fff; --line:#e4ddcf; --ink:#1b2622; --muted:#56635d; --soft:#8b958f;
+  --ok:#137a4a; --ok-bg:#dcf3e6; --warn:#8a5500; --warn-bg:#fcefd4; --bad:#b4233f; --bad-bg:#fde4e9;
+  --full:#5a3e00; --full-bg:#ffe9a8; --blq:#f1ede6; --wa:#d9fdd3;
+  --d:"Baloo 2",system-ui,sans-serif;
+  --s:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pw:340px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--s);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(42% 32% at 100% 0%,rgba(242,145,0,.20),transparent 70%),radial-gradient(40% 30% at 0% 100%,rgba(29,106,91,.18),transparent 70%),var(--agua)}
+button{cursor:pointer;font-family:inherit}
+input,textarea,select{font-family:inherit}
+:focus-visible{outline:3px solid var(--dur);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+h1,h2,h3,h4{margin:0}
+h1,h2,.apphead h3{font-family:var(--d);font-weight:800;letter-spacing:-.01em}
+.ej{display:inline-block;font:800 9px/1 var(--s);letter-spacing:.04em;background:var(--warn-bg);color:var(--warn);padding:2px 4px;border-radius:4px;vertical-align:1px}
+
+.top{max-width:1160px;margin:0 auto;padding:26px 20px 8px;display:flex;align-items:center;gap:16px}
+.logo{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 10px 24px -12px rgba(18,74,63,.6),0 0 0 3px var(--pet)}
+.mk{font:800 17px/1 var(--d);color:var(--pet);letter-spacing:-.02em}
+.mk i{font-style:normal;color:var(--dur)}
+.top h1{color:var(--pet-2);font-size:30px;line-height:1.05}
+.top h1 i{font-style:normal;color:var(--dur)}
+.top p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.top p b{color:var(--dur-2);font-weight:800}
+
+.vistas{position:sticky;top:0;z-index:10;padding:10px 16px;background:linear-gradient(var(--agua) 70%,rgba(245,239,226,0))}
+.vistas div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px;box-shadow:0 6px 18px -12px rgba(18,74,63,.5)}
+.vistas button{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:7px 4px;font-weight:800;font-size:13.5px;line-height:1.15}
+.vistas button small{display:block;font-size:10.5px;font-weight:700;opacity:.85}
+.vistas button[aria-pressed="true"]{background:var(--pet);color:#fff}
+.vistas button[aria-pressed="true"] small{color:#ffc56b;opacity:1}
+
+.tres{max-width:1160px;margin:0 auto;padding:18px 20px 30px;display:grid;grid-template-columns:repeat(3,var(--pw));justify-content:center;gap:34px}
+.vista{display:flex;flex-direction:column;align-items:center;min-width:0}
+.cap{text-align:center;margin-bottom:16px;min-height:62px}
+.cap .pl{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-bottom:7px;background:#fff;color:var(--pet);border:1px solid var(--line)}
+.cap .pl.ini{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.cap .pl.full{background:var(--full-bg);color:var(--full);border-color:transparent}
+.cap h2{color:var(--pet-2);font-size:20px;line-height:1.15}
+
+.phone{width:var(--pw);height:calc(var(--pw) * 19.5 / 9);flex:0 0 auto;background:#14201c;border-radius:50px;padding:10px;box-shadow:0 40px 70px -32px rgba(18,74,63,.75),0 0 0 1px rgba(0,0,0,.2)}
+.vista.full .phone{box-shadow:0 40px 70px -32px rgba(18,74,63,.75),0 0 0 3px #f3c74e}
+.screen{position:relative;height:100%;background:var(--paper);color:var(--ink);border-radius:41px;display:flex;flex-direction:column;overflow:hidden;font-size:13.5px}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:13px 26px 4px;font-size:12px;font-weight:800;flex:0 0 auto}
+.sbar i{width:84px;height:23px;background:#14201c;border-radius:12px;display:block}
+.apphead{padding:4px 16px 10px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.apphead .ah{display:flex;align-items:center;gap:7px;color:var(--soft);font-size:12px;font-weight:600}
+.apphead .ah .mini{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--pet);display:grid;place-items:center;flex:0 0 auto}
+.apphead .ah .mini i{width:9px;height:9px;border-radius:50%;border:2.5px solid var(--dur);display:block}
+.apphead .ah .pl{margin-left:auto;font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--ok-bg);color:var(--ok)}
+.apphead .ah .pl.full{background:var(--full-bg);color:var(--full)}
+.apphead h3{font-size:22px;line-height:1.1;margin-top:4px;color:var(--pet-2)}
+.prog{display:flex;gap:4px;margin-top:9px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--dur)}
+.body{flex:1;overflow-y:auto;padding:12px 13px 14px;-webkit-overflow-scrolling:touch;min-height:0;overscroll-behavior:contain}
+.foot{padding:10px 13px 16px;border-top:1px solid var(--line);flex:0 0 auto}
+
+.back{border:0;background:none;color:var(--pet);font-weight:800;font-size:13px;padding:0;margin-bottom:8px}
+.opt{width:100%;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 11px;margin-bottom:7px}
+.opt .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--dur-bg)}
+.opt b{display:block;font-size:14.5px;color:var(--ink);line-height:1.25}
+.opt small{color:var(--muted);font-size:12px;display:block;line-height:1.3}
+.opt .dur{margin-left:auto;font-size:11px;font-weight:800;color:var(--dur-2);white-space:nowrap;text-align:right}
+.opt[aria-pressed="true"]{border-color:var(--pet);box-shadow:inset 0 0 0 1px var(--pet);background:#f3faf7}
+.hint{font-size:11.5px;color:var(--soft);margin:6px 2px 0}
+.fila{display:flex;gap:6px;overflow-x:auto;padding:2px 13px 8px;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.tira{position:relative;margin:0 -13px 6px}
+.tira.fija{position:sticky;top:-12px;z-index:4;margin-top:-12px;background:var(--paper);box-shadow:0 8px 10px -10px rgba(18,74,63,.35)}
+.back + .tira.fija{margin-top:-8px}
+.tira.fija .fila{padding-top:12px}
+.tira.arr>.fila{cursor:grabbing;user-select:none}
+.fl{display:none;position:absolute;top:0;bottom:0;width:38px;border:0;padding:0;color:var(--pet);font:800 22px/1 var(--d);cursor:pointer;align-items:center;justify-content:center}
+.fl.iz{left:0;background:linear-gradient(90deg,var(--paper) 62%,rgba(255,255,255,0))}
+.fl.de{right:0;background:linear-gradient(270deg,var(--paper) 62%,rgba(255,255,255,0))}
+.tira.fija .fl{top:12px}
+@media (hover:hover) and (pointer:fine){.fl.on{display:flex}}
+.pill{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pill em{font-style:normal;opacity:.7;margin-left:3px}
+.pill[aria-pressed="true"]{background:var(--pet);border-color:var(--pet);color:#fff}
+.dia{flex:0 0 auto;width:58px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:6px 0 5px;text-align:center;line-height:1.1}
+.dia small{display:block;font-size:10.5px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.03em}
+.dia b{display:block;font:700 20px/1.2 var(--d);color:var(--ink)}
+.dia em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ok);margin-top:1px}
+.dia em.poco{color:var(--dur-2)}
+.dia[aria-pressed="true"]{background:var(--pet);border-color:var(--pet)}
+.dia[aria-pressed="true"] small,.dia[aria-pressed="true"] b,.dia[aria-pressed="true"] em{color:#fff}
+.dia[disabled]{background:var(--blq);cursor:not-allowed}
+.dia[disabled] b,.dia[disabled] em{color:#b3aca4}
+.field{display:grid;gap:4px;margin-bottom:9px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.field input,.field textarea{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:#fff;font-weight:400;font-size:15px;min-height:40px;width:100%;color:var(--ink)}
+.field textarea{font-size:13.5px;resize:none;line-height:1.4}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:9px}
+.seg button{flex:1;border:0;background:#fff;padding:7px 4px;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.15}
+.seg button small{display:block;font-size:10px;font-weight:700;opacity:.8}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--pet);color:#fff}
+.lab{font-size:12.5px;font-weight:800;margin:0 0 5px}
+.cta{width:100%;border:0;border-radius:14px;background:var(--dur);color:#2a1600;font-weight:800;font-size:15px;min-height:48px}
+.cta[disabled]{background:#ece7e1;color:#a39b92;cursor:not-allowed}
+.done{text-align:center;padding-top:4px}
+.check{width:54px;height:54px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
+.done h3{font:800 23px/1.15 var(--d);color:var(--pet-2)}
+.ticket{margin:12px 0 10px;border:1px dashed #c9bfa9;border-radius:14px;padding:10px 12px;text-align:left;background:#fffdf8}
+.ticket .tr{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:12.5px;color:var(--muted)}
+.ticket .tr b{color:var(--ink);text-align:right}
+.nota{display:flex;gap:7px;text-align:left;background:#fff8e1;border-radius:12px;padding:8px 10px;font-size:11.5px;color:#5a3e00;margin-top:7px}
+.badge-f{display:inline-block;font-size:9.5px;font-weight:800;border-radius:5px;padding:1px 5px;color:var(--full);background:var(--full-bg);white-space:nowrap}
+.ir{margin-top:12px;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:800;color:var(--pet);font-size:13px}
+.wa{background:#efeae2;border-radius:14px;padding:10px;text-align:left}
+.wa small{display:block;font-size:10.5px;color:#7d776c;margin-bottom:5px}
+.bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:12.5px;line-height:1.42;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bubble.out{background:var(--wa);border-radius:12px 12px 4px 12px}
+.bubble + .bubble{margin-top:6px}
+
+.tabs{display:flex;border-top:1px solid var(--line);background:#fcfaf6;padding:6px 8px 14px;gap:4px;flex:0 0 auto}
+.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:6px 2px;font-size:11px;font-weight:800;color:var(--soft);position:relative;line-height:1.1}
+.tabs button i{display:block;font-style:normal;font-size:16px;margin-bottom:2px}
+.tabs button[aria-pressed="true"]{color:var(--pet);background:var(--menta-bg)}
+.tabs button.f{color:#9c7a1f}
+.tabs button.f[aria-pressed="true"]{color:var(--full);background:var(--full-bg)}
+.tabs .nb{position:absolute;top:1px;right:4px;background:var(--dur-2);color:#fff;border-radius:999px;font-size:9.5px;padding:1px 5px;font-style:normal}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.kp div{background:#faf7f1;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.kp b{display:block;font:800 21px/1.15 var(--d);color:var(--pet-2);white-space:nowrap}
+.kp span{font-size:11px;color:var(--muted)}
+.sec{font:800 11px/1 var(--s);letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin:12px 2px 7px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;align-items:center}
+.tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.new{background:var(--dur-bg);color:var(--dur-2)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.full{background:var(--full-bg);color:var(--full)}.tag.gr{background:#f1ede8;color:var(--muted)}.tag.az{background:#e1ecfb;color:#1f4f99}
+.act{border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:800;color:var(--pet);white-space:nowrap}
+.act.fill{background:var(--pet);color:#fff;border-color:var(--pet)}
+.act.nar{background:var(--dur);color:#2a1600;border-color:var(--dur)}
+.acts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:7px;background:#fff}
+.card b{display:block;font-size:14px;color:var(--ink)}
+.card small{display:block;color:var(--muted);font-size:12px}
+.card .row2 small{display:inline;font-size:11px;color:var(--soft)}
+.card.nuevo{border-color:#f5c27a;background:#fffaf1}
+.cl{display:flex;gap:9px;align-items:flex-start}
+.cl > div{flex:1;min-width:0}
+.esc{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 var(--d);color:#fff;border:3px solid;letter-spacing:-.02em}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it b{display:block;font-size:13px;color:var(--ink)}
+.it small{color:var(--muted);font-size:11.5px}
+.tog{flex:0 0 40px;height:24px;border-radius:999px;border:0;background:#d8d1c8;position:relative;padding:0}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog[aria-pressed="true"]{background:var(--ok)}
+.tog[aria-pressed="true"]::after{left:19px}
+.box{border:1px solid var(--line);border-radius:13px;padding:4px 11px;margin-bottom:9px}
+.sheet{position:absolute;inset:0;background:rgba(18,40,32,.45);display:flex;align-items:flex-end;z-index:6}
+.sheet > div{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:14px 14px 22px;max-height:88%;overflow-y:auto}
+.sheet h4{margin:0;font:800 19px/1.1 var(--d);color:var(--pet-2)}
+.sheet .bt{display:flex;gap:7px;margin-top:11px}
+.sheet .bt button{flex:1;min-height:42px;border-radius:11px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--pet)}
+.sheet .bt button.fill{background:var(--pet);border-color:var(--pet);color:#fff}
+
+.pie{max-width:1160px;margin:0 auto;padding:8px 20px 34px;text-align:center;color:var(--soft);font-size:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--pet-2);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* propio de Milog */
+.camino{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px;margin-bottom:9px;display:grid;grid-template-columns:44px 1fr;gap:4px 11px;align-items:center}
+.camino .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--menta-bg)}
+.camino b{font:800 17px/1.1 var(--d);color:var(--pet-2)}
+.camino small{color:var(--muted);font-size:12px;line-height:1.3}
+.camino[aria-pressed="true"]{border-color:var(--dur);box-shadow:inset 0 0 0 1.5px var(--dur);background:#fffaf2}
+.camino[aria-pressed="true"] .ic{background:var(--dur-bg)}
+.drop{width:100%;border:2px dashed #b7d6cc;background:#f6fbf9;border-radius:15px;padding:14px 10px;display:grid;justify-items:center;gap:2px;color:var(--pet);margin-bottom:9px}
+.drop span{font-size:22px}.drop b{font-size:14px}.drop small{color:var(--muted);font-size:11.5px}
+.file{display:flex;align-items:center;gap:10px;border:1px solid #b7d6cc;background:#f6fbf9;border-radius:14px;padding:9px 11px;margin-bottom:9px}
+.file .fi{font-size:19px}.file b{display:block;font-size:13px;word-break:break-all}.file small{color:var(--ok);font-size:11.5px;font-weight:700}
+.file .act{margin-left:auto}
+.colores{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.col{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0;position:relative}
+.col[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--pet)}
+.col[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.lista{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:9px}
+.ln{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px}
+.ln:last-child{border-bottom:0}
+.ln .n{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln .c{font-size:11px;font-weight:800;color:var(--pet);background:var(--menta-bg);border-radius:6px;padding:2px 6px}
+.ln .x{border:0;background:none;color:var(--soft);font-size:15px;padding:0 2px}
+.ln.vac{color:var(--soft);justify-content:center;font-size:12px}
+.pegar{display:flex;gap:6px;margin-bottom:6px}
+.pegar .act{flex:1;padding:8px;font-size:12px}
+.cant{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.cant button{min-width:40px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:800;color:var(--pet);font-size:14px}
+.cant b{flex:1;text-align:center;font:800 26px var(--d);color:var(--pet-2)}
+.precio{border-radius:16px;padding:12px 14px;background:var(--pet);color:#fff;position:relative;overflow:hidden;margin-bottom:10px}
+.precio::after{content:"";position:absolute;right:-16px;top:-16px;width:66px;height:66px;border-radius:50%;border:12px solid var(--dur);opacity:.9}
+.precio small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.precio b{display:block;font:800 31px/1.1 var(--d)}
+.precio .dl{margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:6px;font-size:11.5px}
+.precio .dl div{display:flex;justify-content:space-between;gap:8px;opacity:.9;padding:1px 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.total b{font:800 20px var(--d);color:var(--pet-2)}
+.prueba{border-radius:13px;background:repeating-linear-gradient(45deg,#faf7f1 0 8px,#f3eee5 8px 16px);border:1px solid var(--line);padding:12px;display:flex;gap:8px;justify-content:center;align-items:center;margin:6px 0 8px}
+.stk{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--d);color:#fff;border:5px solid;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.18);transform:rotate(-6deg)}
+.stk.sq{border-radius:12px;width:74px;height:46px;font-size:12px;transform:rotate(4deg)}
+.estado3{display:flex;gap:4px;margin-top:6px}
+.estado3 span{flex:1;text-align:center;font-size:10px;font-weight:800;padding:4px 2px;border-radius:7px;background:#f1ede8;color:var(--soft)}
+.estado3 span.on{background:var(--pet);color:#fff}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pr b{display:block;font-size:13px}.pr small{color:var(--muted);font-size:11px}
+.mm{display:flex;align-items:center;gap:6px}
+.mm button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:800;color:var(--pet);line-height:1}
+.mm span{min-width:66px;text-align:center;font-weight:800;font-size:13px;color:var(--pet-2)}
+.hist{border-left:2px solid var(--menta-bg);margin:6px 0 0 6px;padding-left:12px}
+.hist div{position:relative;padding:4px 0 6px}
+.hist div::before{content:"";position:absolute;left:-17px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--dur)}
+.hist b{font-size:12.5px;color:var(--ink);display:inline}
+.hist small{display:block;font-size:11.5px;color:var(--muted)}
+
+@media (min-width:1150px){.vistas{display:none}}
+@media (max-width:1149px){
+  .tres{grid-template-columns:var(--pw);padding-top:6px}
+  .vista:not(.on){display:none}
+}
+@media (max-width:600px){
+  :root{--pw:min(80vw,340px)}
+  .top{padding:18px 16px 4px;gap:12px}
+  .logo{width:48px;height:48px}.mk{font-size:14px}
+  .top h1{font-size:25px}
+  .top p{font-size:13px}
+  .cap{min-height:0;margin-bottom:12px}
+  .phone{border-radius:44px;padding:8px}
+  .screen{border-radius:37px;font-size:13px}
+  .sbar{padding:11px 22px 3px}
+  .sbar i{width:72px;height:20px}
+  .apphead h3{font-size:19px}
+  .dia{width:52px}
+  .camino{padding:10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true"><span class="mk">MiL<i>O</i>G</span></div>
+  <div>
+    <h1>MiL<i>O</i>G</h1>
+    <p>Comunicación visual e imprenta · Rincón de Milberg, Tigre · <b>pedidos de clubes</b></p>
+  </div>
+</header>
+
+<nav class="vistas" aria-label="Elegir vista"><div>
+  <button type="button" data-ver="cli" aria-pressed="true">El club<small>así pide</small></button>
+  <button type="button" data-ver="ini" aria-pressed="false">Milog<small>Plan Inicial</small></button>
+  <button type="button" data-ver="full" aria-pressed="false">Milog<small>Plan completo</small></button>
+</div></nav>
+
+<main class="tres">
+  <section class="vista on" id="v-cli" aria-label="Cómo lo ve el club">
+    <div class="cap"><span class="pl">Lo que ve el club</span><h2>Elige, manda su diseño o su logo y carga la lista</h2></div>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>11:40</span><i></i><span>5G</span></div>
+      <div class="apphead">
+        <div class="ah"><span class="mini"><i></i></span>Milog · Pedidos para clubes</div>
+        <h3 id="a-tit">Qué necesita el club?</h3>
+        <div class="prog" id="a-prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="body" id="a-body"></div>
+      <div class="foot" id="a-foot"><div class="total" id="a-total" hidden></div><button class="cta" id="a-cta" type="button" disabled>Elegí un producto</button></div>
+    </div></div>
+  </section>
+
+  <section class="vista" id="v-ini" aria-label="Cómo lo ve Milog, Plan Inicial">
+    <div class="cap"><span class="pl ini">Milog · Plan Inicial</span><h2>Cada club con su pedido, su diseño y sus precios</h2></div>
+    <div class="phone"><div class="screen" id="p-ini">
+      <div class="sbar"><span>11:40</span><i></i><span>5G</span></div>
+      <div class="apphead"><div class="ah"><span class="mini"><i></i></span>Milog · Panel<span class="pl">Plan Inicial</span></div><h3 class="pt"></h3></div>
+      <div class="body"></div>
+      <div class="tabs"></div>
+    </div></div>
+  </section>
+
+  <section class="vista full" id="v-full" aria-label="Cómo lo ve Milog, Plan completo">
+    <div class="cap"><span class="pl full">Milog · Plan completo</span><h2>El club aprueba online, deja la seña y repite la temporada que viene</h2></div>
+    <div class="phone"><div class="screen" id="p-full">
+      <div class="sbar"><span>11:40</span><i></i><span>5G</span></div>
+      <div class="apphead"><div class="ah"><span class="mini"><i></i></span>Milog · Panel<span class="pl full">Plan completo</span></div><h3 class="pt"></h3></div>
+      <div class="body"></div>
+      <div class="tabs"></div>
+    </div></div>
+  </section>
+</main>
+
+<p class="pie">Ejemplo de Compila Software para Milog, Comunicación visual e imprenta (Rincón de Milberg, Tigre). Precios, clubes, jugadores y pedidos son de ejemplo. No se envía nada real.</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Real (Instagram @graficamilog): stickers personalizados para clubes (troquelados, vinilo resistente al agua y UV),
+// identificadores de valija con nombre y categoría, etiquetas adhesivas por jugador, banderines, cartelería en PVC. Envíos.
+// EJEMPLO: precios, clubes, jugadores, pedidos. "Hoy" = miércoles 23/12/2026, 11:40.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const plata=n=>"$"+Math.round(n).toLocaleString("es-AR");
+// precios EJEMPLO, editables desde el panel
+const P={stk:9000,ide:6500,eti:4500,ban:12000,pvc:28000,diseno:15000};
+const DESC=20; // desde 20 unidades, 10% menos
+const PROD=[
+ {id:"stk",n:"Stickers del club",d:"Plancha A4 troquelada, vinilo resistente al agua y al sol",ic:"⭐",cat:"club",u:["plancha","planchas"],nom:0},
+ {id:"ide",n:"Identificadores de valija",d:"Con el nombre y la categoría de cada jugador",ic:"🧳",cat:"gira",u:["identificador","identificadores"],nom:1},
+ {id:"eti",n:"Etiquetas con nombre",d:"Una plancha por jugador: botines, termo, bolso",ic:"🏷️",cat:"plantel",u:["plancha","planchas"],nom:1},
+ {id:"ban",n:"Banderines",d:"Con el escudo, doble faz y cordón",ic:"🚩",cat:"club",u:["banderín","banderines"],nom:0},
+ {id:"pvc",n:"Carteles de PVC",d:"60 × 40 cm, para la cantina o la cancha",ic:"🪧",cat:"club",u:["cartel","carteles"],nom:0}];
+const CATS=[["todo","Todo"],["gira","Para la gira"],["plantel","Para el plantel"],["club","Para el club"]];
+const CATJ=["M8","M10","M12","M14","Plantel"];
+const prod=id=>PROD.find(x=>x.id===id);
+const uni=(id,n)=>prod(id).u[n===1?0:1];
+const COLS=[["#c8102e","rojo"],["#ffffff","blanco"],["#0b2d6b","azul"],["#111111","negro"],["#f2c500","amarillo"],["#0b7a3b","verde"],["#7a1f3d","bordó"],["#7fb2e5","celeste"]];
+const colN=h=>(COLS.find(c=>c[0]===h)||["","color"])[1];
+const LISTA_EJ=`Benicio Bertolani, M12
+Nicolás Losvisolo, M12
+Felipe Ayala, M12
+Joaquín Ríos, M12
+Tomás Ibarra, M12
+Lautaro Pereyra, M12
+Bautista Gómez, M10
+Santino Ferreyra, M10
+Valentín Aguirre, M10
+Thiago Medina, M10
+Mateo Sosa, M14
+Juan Cruz Díaz, M14`;
+// días hábiles disponibles para tenerlo listo (EJEMPLO)
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], DS=["dom","lun","mar","mié","jue","vie","sáb"];
+const DIAS=(()=>{const r=[];const d=new Date(2026,11,28);for(let i=0;i<24;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();
+  const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+  const fer=k==="2027-01-01";const lleno=["2026-12-29","2027-01-05"].includes(k);
+  r.push({k,w:DS[w],d:x.getDate(),m:MES[x.getMonth()],no:w===0||w===6||fer||lleno,txt:fer?"feriado":(w===0||w===6)?"cerrado":lleno?"lleno":["2026-12-28","2026-12-30","2027-01-04"].includes(k)?"pocos":"libre"});}return r;})();
+const diaTxt=k=>{const x=DIAS.find(d=>d.k===k);return x?`${x.w} ${x.d} ${x.m}`:k;};
+
+function calc(o){ // o: {p,cam,cant}
+  const base=P[o.p]*o.cant, des=o.cant>=DESC?Math.round(base*.1):0, dis=o.cam==="arma"?P.diseno:0;
+  return {base,des,dis,tot:base-des+dis};
+}
+// pedidos EJEMPLO
+const CLUBES={
+ "Garzas Rugby Club":{ab:"GRC",c1:"#0b2d6b",c2:"#f2c500"},
+ "Náutico Río Luján":{ab:"NRL",c1:"#0b2d6b",c2:"#ffffff"},
+ "Hockey Las Acacias":{ab:"HLA",c1:"#0b7a3b",c2:"#ffffff"},
+ "Remo Sarmiento":{ab:"RS",c1:"#7a1f3d",c2:"#7fb2e5"},
+ "Fútbol Infantil El Tala":{ab:"ET",c1:"#c8102e",c2:"#111111"}};
+let PED=[
+ {id:318,club:"Garzas Rugby Club",cont:"Mariana (M12)",tel:"11 5320-4471",p:"ide",cam:"arma",cant:24,lista:1,dia:"2026-12-30",est:"armar",h:"09:05",txt:"Para la gira a Bariloche. Escudo arriba, nombre grande.",prueba:"enviada",sena:1},
+ {id:317,club:"Náutico Río Luján",cont:"Pablo",tel:"11 4087-2290",p:"ban",cam:"tengo",cant:30,dia:"2027-01-04",est:"recibido",h:"Ayer",arch:"banderin-regata.pdf",prueba:"",sena:0},
+ {id:316,club:"Hockey Las Acacias",cont:"Sofía (subcomisión)",tel:"11 6611-0934",p:"stk",cam:"arma",cant:15,dia:"2027-01-06",est:"aprobado",h:"Ayer",txt:"Stickers con el escudo y la frase del club.",prueba:"aprobada",sena:1},
+ {id:315,club:"Remo Sarmiento",cont:"Gustavo",tel:"11 3980-5512",p:"eti",cam:"tengo",cant:18,lista:1,dia:"2026-12-28",est:"aprobado",h:"Lun",arch:"etiquetas-remo.ai",prueba:"aprobada",sena:1,listo:1},
+ {id:314,club:"Fútbol Infantil El Tala",cont:"Carla",tel:"11 2754-0019",p:"pvc",cam:"tengo",cant:2,dia:"2026-12-28",est:"aprobado",h:"Lun",arch:"cantina-precios.pdf",prueba:"aprobada",sena:0}];
+PED.forEach(x=>{x.tot=calc(x).tot;});
+let NUM=319;
+// historial por club (temporada 2026, EJEMPLO)
+const HIST={
+ "Garzas Rugby Club":[["Mar 2026","Etiquetas con nombre","42 planchas · M8 a M14"],["Ago 2026","Stickers del club","20 planchas"]],
+ "Hockey Las Acacias":[["Feb 2026","Etiquetas con nombre","36 planchas · todas las categorías"],["Jun 2026","Banderines","12 banderines"]],
+ "Remo Sarmiento":[["Abr 2026","Identificadores de valija","28 identificadores · regata Rosario"]],
+ "Náutico Río Luján":[["Nov 2025","Banderines","30 banderines · temporada 25/26"]]};
+
+// ================= scroll fijo y tiras =================
+const SL={}, SC={}, claveDe=b=>b.id||b.parentElement.closest("[id]").id;
+function tira(body,sel,key,fija){
+  const t=body.querySelector(sel); if(!t) return;
+  const w=document.createElement("div"); w.className="tira"+(fija?" fija":""); t.replaceWith(w); w.appendChild(t);
+  const fl=[-1,1].map(d=>{const b=document.createElement("button");b.type="button";b.className="fl "+(d<0?"iz":"de");b.textContent=d<0?"‹":"›";b.setAttribute("aria-label",d<0?"Ver anteriores":"Ver más");
+    b.onclick=e=>{e.stopPropagation();t.scrollBy({left:d*180,behavior:"smooth"});};w.appendChild(b);return b;});
+  const pinta=()=>{if(!t.offsetParent)return;SL[key]=t.scrollLeft;fl[0].classList.toggle("on",t.scrollLeft>4);fl[1].classList.toggle("on",t.scrollLeft<t.scrollWidth-t.clientWidth-4);};
+  t.addEventListener("scroll",pinta,{passive:true}); w._pinta=pinta;
+  t.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;const x0=e.clientX,s0=t.scrollLeft;let mov=false;
+    const mv=ev=>{if(!mov&&Math.abs(ev.clientX-x0)<6)return;mov=true;w.classList.add("arr");t.scrollLeft=s0-(ev.clientX-x0);};
+    const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);w.classList.remove("arr");
+      if(mov){const no=ev=>{ev.stopPropagation();ev.preventDefault();};t.addEventListener("click",no,{capture:true,once:true});setTimeout(()=>t.removeEventListener("click",no,true),60);}};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);});
+  t.scrollLeft=SL[key]||0; pinta();
+}
+// al filtrar, el alto no baja: así tocar un filtro nunca mueve el scroll
+const ALTO={};
+function mideAlto(b){ALTO[claveDe(b)]=b.scrollHeight;}
+function rellena(b){const k=claveDe(b),a=ALTO[k];if(!a)return;delete ALTO[k];const f=a-b.scrollHeight;if(f>0){const d=document.createElement("div");d.style.height=f+"px";d.setAttribute("aria-hidden","true");b.appendChild(d);}}
+function guarda(){$$(".body").forEach(b=>{if(b.offsetParent)SC[claveDe(b)]=b.scrollTop;});}
+function repone(){$$(".body").forEach(b=>{if(b.offsetParent)b.scrollTop=SC[claveDe(b)]||0;});$$(".tira").forEach(w=>w._pinta&&w._pinta());}
+
+// ================= app del club =================
+const nuevo=()=>({paso:1,cat:"todo",p:null,cam:null,arch:null,logo:null,cols:[],txt:"",lista:[],pega:"",fcat:"Todas",cant:10,dia:null,club:"",dn:"",dt:"",datos:null});
+let st=nuevo(), ultPaso=0;
+const cantDe=()=>prod(st.p).nom?st.lista.length:st.cant;
+function lee(){const g=id=>{const el=document.getElementById(id);return el?el.value:null;};
+  const v={txt:g("f-txt"),pega:g("f-pega"),club:g("f-club"),dn:g("f-n"),dt:g("f-t")};Object.keys(v).forEach(k=>{if(v[k]!==null)st[k]=v[k];});}
+function app(){
+  guarda();
+  const body=$("#a-body"), cta=$("#a-cta"), tit=$("#a-tit"), tot=$("#a-total");
+  $$("#a-prog i").forEach((i,j)=>i.classList.toggle("on",j<st.paso));
+  $("#a-foot").hidden=st.paso===5;
+  const n=st.p?cantDe():0;
+  tot.hidden=!(st.p&&st.paso===3&&n>0);
+  if(!tot.hidden) tot.innerHTML=`<span>${n} ${uni(st.p,n)}</span><b>${plata(calc({p:st.p,cam:st.cam,cant:n}).tot)}</b>`;
+  if(st.paso===1){
+    tit.textContent="Qué necesita el club?";
+    const ls=PROD.filter(x=>st.cat==="todo"||x.cat===st.cat);
+    body.innerHTML=`<div class="fila">${CATS.map(([k,t])=>`<button type="button" class="pill" data-cat="${k}" aria-pressed="${st.cat===k}">${t}</button>`).join("")}</div>`
+      +ls.map(x=>`<button type="button" class="opt" data-p="${x.id}" aria-pressed="${st.p===x.id}"><span class="ic" aria-hidden="true">${x.ic}</span><span><b>${x.n}</b><small>${x.d}</small></span><span class="dur">${plata(P[x.id])}<br><small>c/u</small></span></button>`).join("")
+      +`<p class="hint">Hechos a medida para cada club. Precios <span class="ej">EJEMPLO</span></p>`;
+    tira(body,".fila","cats",true);
+    body.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{mideAlto(body);st.cat=b.dataset.cat;app();});
+    body.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(st.p!==b.dataset.p){st.p=b.dataset.p;}app();});
+    cta.disabled=!st.p; cta.textContent=st.p?"Seguir: el diseño":"Elegí un producto";
+    cta.onclick=()=>{st.paso=2;app();};
+  }
+  if(st.paso===2){
+    const x=prod(st.p);
+    tit.textContent="Cómo viene el diseño?";
+    let h=`<button class="back" type="button" data-back>← ${esc(x.n)}</button>
+      <button type="button" class="camino" data-cam="tengo" aria-pressed="${st.cam==="tengo"}"><span class="ic" aria-hidden="true">📎</span><b>Ya tengo el diseño</b><small>Lo subís armado y lo imprimimos así</small></button>
+      <button type="button" class="camino" data-cam="arma" aria-pressed="${st.cam==="arma"}"><span class="ic" aria-hidden="true">🎨</span><b>Armámelo con mi logo</b><small>Subís el escudo, elegís los colores y nos contás la idea · ${plata(P.diseno)} <span class="ej">EJEMPLO</span></small></button>`;
+    if(st.cam==="tengo") h+=st.arch?`<div class="file"><span class="fi" aria-hidden="true">📎</span><span><b>${esc(st.arch)}</b><small>Subido ✓ · lo revisamos antes de imprimir</small></span><button type="button" class="act" data-f="x">Cambiar</button></div>`
+      :`<button type="button" class="drop" data-f="arch"><span aria-hidden="true">⬆️</span><b>Subí el diseño</b><small>PDF, AI, PNG o JPG</small></button>`;
+    if(st.cam==="arma"){
+      h+=st.logo?`<div class="file"><span class="fi" aria-hidden="true">🛡️</span><span><b>${esc(st.logo)}</b><small>Escudo subido ✓</small></span><button type="button" class="act" data-f="xl">Cambiar</button></div>`
+        :`<button type="button" class="drop" data-f="logo"><span aria-hidden="true">🛡️</span><b>Subí el escudo o logo</b><small>Aunque sea una foto</small></button>`;
+      h+=`<p class="lab">Colores del club <small style="font-weight:600;color:var(--soft)">(hasta 3)</small></p><div class="colores">${COLS.map(([c,nm])=>`<button type="button" class="col" style="background:${c}" data-col="${c}" aria-pressed="${st.cols.includes(c)}" aria-label="${nm}"></button>`).join("")}</div>
+        <label class="field">Qué tienen en mente?<textarea id="f-txt" rows="3" placeholder="Ej: escudo grande, el nombre abajo, fondo azul">${esc(st.txt)}</textarea></label>`;
+    }
+    body.innerHTML=h;
+    body.querySelector("[data-back]").onclick=()=>{lee();st.paso=1;app();};
+    body.querySelectorAll("[data-cam]").forEach(b=>b.onclick=()=>{lee();st.cam=b.dataset.cam;app();});
+    const ej={stk:"stickers-club.pdf",ide:"identificador-gira.pdf",eti:"etiquetas-plantel.ai",ban:"banderin.pdf",pvc:"cartel-cantina.pdf"};
+    body.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{lee();const f=b.dataset.f;if(f==="arch")st.arch=ej[st.p];if(f==="x")st.arch=null;if(f==="logo")st.logo="escudo-club.png";if(f==="xl")st.logo=null;app();});
+    body.querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{lee();const c=b.dataset.col;st.cols=st.cols.includes(c)?st.cols.filter(z=>z!==c):st.cols.length<3?[...st.cols,c]:st.cols;app();});
+    const ok=()=>st.cam==="tengo"?!!st.arch:st.cam==="arma"?!!(st.logo&&st.cols.length):false;
+    cta.disabled=!ok(); cta.textContent=!st.cam?"Elegí cómo viene el diseño":st.cam==="tengo"&&!st.arch?"Subí el diseño":st.cam==="arma"&&!st.logo?"Subí el escudo":st.cam==="arma"&&!st.cols.length?"Elegí los colores":x.nom?"Seguir: la lista":"Seguir: cantidad";
+    cta.onclick=()=>{lee();st.paso=3;app();};
+  }
+  if(st.paso===3){
+    const x=prod(st.p);
+    if(x.nom){
+      tit.textContent="Lista de jugadores";
+      const cats=["Todas",...CATJ.filter(c=>st.lista.some(l=>l.c===c))];
+      if(!cats.includes(st.fcat)) st.fcat="Todas";
+      const vis=st.lista.map((l,i)=>({...l,i})).filter(l=>st.fcat==="Todas"||l.c===st.fcat);
+      body.innerHTML=`<button class="back" type="button" data-back>← El diseño</button>
+        <div class="fila">${cats.map(c=>`<button type="button" class="pill" data-fc="${c}" aria-pressed="${st.fcat===c}">${c}<em>${c==="Todas"?st.lista.length:st.lista.filter(l=>l.c===c).length}</em></button>`).join("")}</div>
+        <label class="field">Pegá la lista de una: un jugador por renglón, con la categoría<textarea id="f-pega" rows="4" placeholder="Benicio Bertolani, M12&#10;Felipe Ayala, M12">${esc(st.pega)}</textarea></label>
+        <div class="pegar"><button type="button" class="act fill" data-a="cargar">Cargar la lista</button><button type="button" class="act" data-a="ejlista">Usar una de ejemplo</button></div>
+        <p class="hint" style="margin:0 2px 8px">También sirve copiarla del Excel o del grupo de WhatsApp del club.</p>
+        <div class="lista">${vis.length?vis.map(l=>`<div class="ln"><span class="n">${esc(l.n)}</span><span class="c">${esc(l.c)}</span><button type="button" class="x" data-del="${l.i}" aria-label="Sacar a ${esc(l.n)}">✕</button></div>`).join(""):`<div class="ln vac">Todavía no hay jugadores cargados</div>`}</div>
+        <p class="hint">Un ${uni(st.p,1)} por jugador, con su nombre y categoría. Nombres <span class="ej">EJEMPLO</span></p>`;
+      tira(body,".fila","fcat",true);
+      body.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{lee();mideAlto(body);st.fcat=b.dataset.fc;app();});
+      const cargar=txt=>{const nv=txt.split(/\n+/).map(r=>r.trim()).filter(Boolean).map(r=>{const m=r.split(/[,;\t-]+/).map(s=>s.trim());let c=(m[1]||"").toUpperCase();c=CATJ.find(k=>k.toUpperCase()===c)||(c?c:"Plantel");return {n:m[0],c};});
+        st.lista=[...st.lista,...nv];st.pega="";st.fcat="Todas";app();toast(`Se cargaron ${nv.length} jugadores.`);};
+      body.querySelector('[data-a="cargar"]').onclick=()=>{lee();if(st.pega.trim())cargar(st.pega);else toast("Pegá la lista arriba, un jugador por renglón.");};
+      body.querySelector('[data-a="ejlista"]').onclick=()=>{lee();st.lista=[];cargar(LISTA_EJ);};
+      body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{lee();st.lista.splice(+b.dataset.del,1);app();});
+      $("#f-pega").oninput=()=>lee();
+      cta.disabled=!st.lista.length; cta.textContent=st.lista.length?"Ver el estimado y la fecha":"Cargá la lista";
+    }else{
+      tit.textContent="Cuántos?";
+      body.innerHTML=`<button class="back" type="button" data-back>← El diseño</button>
+        <p class="lab">Cantidad de ${uni(st.p,2)}</p>
+        <div class="cant"><button type="button" data-n="-10">−10</button><button type="button" data-n="-1">−</button><b>${st.cant}</b><button type="button" data-n="1">+</button><button type="button" data-n="10">+10</button></div>
+        <div class="nota"><span aria-hidden="true">💡</span><span>Desde ${DESC} ${uni(st.p,2)}, 10% menos. <span class="ej">EJEMPLO</span></span></div>`;
+      body.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{st.cant=Math.max(1,Math.min(500,st.cant+(+b.dataset.n)));app();});
+      cta.disabled=false; cta.textContent="Ver el estimado y la fecha";
+    }
+    body.querySelector("[data-back]").onclick=()=>{lee();st.paso=2;app();};
+    cta.onclick=()=>{lee();st.paso=4;app();};
+  }
+  if(st.paso===4){
+    const n=cantDe(), c=calc({p:st.p,cam:st.cam,cant:n});
+    tit.textContent="Estimado y fecha";
+    body.innerHTML=`<div class="fila">${DIAS.map(d=>`<button type="button" class="dia" data-dia="${d.k}" aria-pressed="${st.dia===d.k}" ${d.no?"disabled":""}><small>${d.w}</small><b>${d.d}</b><em class="${d.txt==="pocos"?"poco":""}">${d.txt}</em></button>`).join("")}</div>
+      <p class="lab" style="margin-top:2px">${st.dia?"Lo tienen listo el "+diaTxt(st.dia):"Para cuándo lo necesitan?"}</p>
+      <div class="precio"><small>Estimado</small><b>${plata(c.tot)}</b>
+        <div class="dl"><div><span>${n} ${uni(st.p,n)} × ${plata(P[st.p])}</span><span>${plata(c.base)}</span></div>${c.des?`<div><span>Descuento por cantidad</span><span>−${plata(c.des)}</span></div>`:""}${c.dis?`<div><span>Armado del diseño</span><span>${plata(c.dis)}</span></div>`:""}</div></div>
+      <label class="field">Club<input id="f-club" autocomplete="off" placeholder="Garzas Rugby Club" value="${esc(st.club)}"></label>
+      <label class="field">Quién hace el pedido<input id="f-n" autocomplete="off" placeholder="Mariana, mamá de M12" value="${esc(st.dn)}"></label>
+      <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 1234 5678" value="${esc(st.dt)}"></label>
+      <p class="hint">Milog confirma el precio final al ver el diseño. Precios y días <span class="ej">EJEMPLO</span></p>`;
+    tira(body,".fila","dias",true);
+    body.querySelectorAll("[data-dia]").forEach(b=>b.onclick=()=>{lee();st.dia=b.dataset.dia;app();});
+    const valida=()=>{lee();cta.disabled=!(st.dia&&st.club.trim()&&st.dn.trim()&&st.dt.trim());cta.textContent=!st.dia?"Elegí la fecha":!st.club.trim()?"Poné el nombre del club":(!st.dn.trim()||!st.dt.trim())?"Completá tus datos":"Mandar el pedido a Milog";};
+    body.querySelectorAll("input").forEach(i=>i.oninput=valida); valida();
+    cta.onclick=()=>{lee();st.datos={club:st.club.trim(),n:st.dn.trim(),t:st.dt.trim()};st.paso=5;registrar();app();};
+  }
+  if(st.paso===5){
+    const pe=PED[0], x=prod(st.p), n=cantDe();
+    const cats=x.nom?CATJ.map(c=>[c,st.lista.filter(l=>l.c===c).length]).filter(z=>z[1]).map(z=>z[1]+" "+z[0]).join(", "):"";
+    const dis=st.cam==="tengo"?`Diseño: ${st.arch} (ya armado)`:`Diseño: armarlo con ${st.logo}, colores ${st.cols.map(colN).join(" y ")}${st.txt.trim()?`. Idea: "${st.txt.trim()}"`:""}`;
+    tit.textContent="Pedido enviado";
+    body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Listo, ${esc(st.datos.n.split(" ")[0].replace(/,$/,""))}!</h3>
+      <div class="ticket"><div class="tr"><span>Pedido</span><b>#${pe.id}</b></div><div class="tr"><span>Club</span><b>${esc(st.datos.club)}</b></div><div class="tr"><span>Qué</span><b>${n} ${uni(st.p,n)}</b></div><div class="tr"><span>Diseño</span><b>${st.cam==="tengo"?"Lo mandó el club":"Lo arma Milog"}</b></div><div class="tr"><span>Para el</span><b>${diaTxt(st.dia)}</b></div><div class="tr"><span>Estimado</span><b>${plata(pe.tot)}</b></div></div>
+      <div class="wa"><small>A Milog le llega por WhatsApp, todo junto</small><div class="bubble out">Pedido #${pe.id} · ${esc(st.datos.club)}<br>${n} ${esc(uni(st.p,n))} (${esc(x.n.toLowerCase())})${cats?" · "+esc(cats):""}<br>${esc(dis)}<br>${x.nom?`Lista: ${esc(st.lista.slice(0,3).map(l=>l.n).join(", "))}${st.lista.length>3?` y ${st.lista.length-3} más (adjunta)`:""}<br>`:""}Para el ${diaTxt(st.dia)} · estimado ${plata(pe.tot)}<br>${esc(st.datos.n)}, ${esc(st.datos.t)}</div></div>
+      <div class="nota"><span aria-hidden="true">✅</span><span>Cuando el diseño esté, el club lo aprueba desde el celu y deja la seña ahí mismo. <span class="badge-f">Plan completo</span></span></div>
+      <button class="ir" type="button" id="ir">Ver cómo le aparece a Milog →</button>
+      <button class="back" type="button" id="otra" style="margin-top:12px">Hacer otro pedido</button></div>`;
+    $("#ir").onclick=()=>{PN.ini.tab="ped";PN.ini.f="todos";PN.ini.foco=pe.id;paneles();ver("ini",true);};
+    $("#otra").onclick=()=>{st=nuevo();app();};
+  }
+  rellena(body);
+  if(st.paso!==ultPaso){SC["a-body"]=0;ultPaso=st.paso;}
+  body.scrollTop=SC["a-body"]||0;
+}
+function registrar(){
+  const n=cantDe(), club=st.datos.club;
+  if(!CLUBES[club]) CLUBES[club]={ab:club.split(/\s+/).filter(w=>w.length>2).slice(0,3).map(w=>w[0]).join("").toUpperCase()||"CL",c1:st.cols[0]||"#1d6a5b",c2:st.cols[1]||"#f29100"};
+  PED.unshift({id:NUM++,club,cont:st.datos.n,tel:st.datos.t,p:st.p,cam:st.cam,cant:n,lista:prod(st.p).nom?1:0,nombres:st.lista.map(l=>l.n+" ("+l.c+")"),dia:st.dia,est:st.cam==="tengo"?"recibido":"armar",h:"11:40",nuevo:1,
+    arch:st.arch,txt:st.txt,cols:[...st.cols],logo:st.logo,prueba:"",sena:0,tot:calc({p:st.p,cam:st.cam,cant:n}).tot});
+  paneles();
+}
+
+// ================= paneles =================
+const PN={ini:{tab:"ped",f:"todos",sheet:null},full:{tab:"dis",sheet:null,tog:[1,1],sena:1}};
+const TABS={ini:[["ped","Pedidos","📥"],["precios","Precios","🏷️"]],full:[["dis","Diseños","✅",1],["sena","Señas","💳",1],["listo","Listos","📦",1],["clubes","Clubes","🏟️",1]]};
+const TIT={ped:"Pedidos por club",precios:"Lista de precios",dis:"Aprobación online",sena:"Señas online",listo:"Listo para retirar",clubes:"Historial por club"};
+const EST={armar:["Para armar","new"],recibido:["Diseño recibido","az"],aprobado:["Aprobado","ok"]};
+const esc3=c=>{const k=CLUBES[c]||{ab:"CL",c1:"#1d6a5b",c2:"#f29100"};const blanco=k.c1==="#ffffff"||k.c1==="#f2c500";return `<span class="esc" style="background:${k.c1};border-color:${k.c2};color:${blanco?"#111":"#fff"}" aria-hidden="true">${esc(k.ab)}</span>`;};
+const qty=x=>`${x.cant} ${uni(x.p,x.cant)}${x.p==="stk"?" de stickers":x.p==="eti"?" de etiquetas":""}`;
+function pedCard(m,x){
+  const e=EST[x.est];
+  let acc="";
+  if(m==="ini"){
+    acc=`<button type="button" class="act" data-a="ver" data-v="${x.id}">Ver pedido</button>`
+      +(x.est==="armar"?`<button type="button" class="act" data-a="wa" data-v="${x.id}">Mandar prueba</button>`:"")
+      +(x.est!=="aprobado"?`<button type="button" class="act fill" data-a="aprobar" data-v="${x.id}">Marcar aprobado</button>`:"");
+  }
+  return `<div class="card ${x.nuevo?"nuevo":""}" ${PN[m].foco===x.id?'id="foco-'+m+'"':""}><div class="cl">${esc3(x.club)}<div>
+    <div class="row2"><b>${esc(x.club)}</b><small>#${x.id} · ${x.h}</small></div>
+    <small>${esc(qty(x))} · <b style="display:inline;font-size:12px">${plata(x.tot)}</b></small>
+    <div class="tags"><span class="tag ${e[1]}">${e[0]}</span><span class="tag gr">Para el ${diaTxt(x.dia)}</span>${x.lista?'<span class="tag gr">Con lista de nombres</span>':""}${x.nuevo?'<span class="tag new">Nuevo · pidió online</span>':""}</div>
+    ${acc?`<div class="acts">${acc}</div>`:""}</div></div></div>`;
+}
+function panel(m){
+  guarda();
+  const root=$("#p-"+m), body=root.querySelector(".body"), s=PN[m];
+  const nn=PED.filter(x=>x.nuevo).length, pend=PED.filter(x=>x.prueba==="enviada").length;
+  root.querySelector(".tabs").innerHTML=TABS[m].map(([id,t,ic,f])=>`<button type="button" class="${f?"f":""}" data-a="tab" data-v="${id}" aria-pressed="${s.tab===id}"><i aria-hidden="true">${ic}</i>${t}${id==="ped"&&nn?`<em class="nb">${nn}</em>`:""}${id==="dis"&&pend?`<em class="nb">${pend}</em>`:""}</button>`).join("");
+  root.querySelector(".pt").textContent=TIT[s.tab];
+  let h="", conTira=false;
+  if(s.tab==="ped"){
+    const F=[["todos","Todos"],["armar","Para armar"],["recibido","Diseño recibido"],["aprobado","Aprobado"]];
+    const ls=PED.filter(x=>s.f==="todos"||x.est===s.f);
+    h=`<div class="fila">${F.map(([k,t])=>`<button type="button" class="pill" data-a="filtro" data-v="${k}" aria-pressed="${s.f===k}">${t}<em>${k==="todos"?PED.length:PED.filter(x=>x.est===k).length}</em></button>`).join("")}</div>
+      <div class="kp"><div><b>${PED.filter(x=>x.est==="armar").length}</b><span>diseños para armar</span></div><div><b>${plata(PED.reduce((a,x)=>a+x.tot,0))}</b><span>en pedidos abiertos</span></div></div>`
+      +(ls.map(x=>pedCard(m,x)).join("")||`<p class="hint">Nada en este estado.</p>`)+`<p class="hint">Clubes y pedidos <span class="ej">EJEMPLO</span></p>`;
+    conTira=true;
+  }
+  if(s.tab==="precios"){
+    const L=[["stk","Plancha de stickers","A4 troquelada"],["ide","Identificador de valija","por jugador"],["eti","Plancha de etiquetas","por jugador"],["ban","Banderín","doble faz"],["pvc","Cartel de PVC","60 × 40 cm"],["diseno","Armado del diseño","una vez por pedido"]];
+    h=L.map(([k,n,d])=>`<div class="pr"><div><b>${n}</b><small>${d}</small></div><div class="mm"><button type="button" data-a="pr" data-v="${k}|-1" aria-label="Bajar">−</button><span>${plata(P[k])}</span><button type="button" data-a="pr" data-v="${k}|1" aria-label="Subir">+</button></div></div>`).join("")
+      +`<p class="hint">Cambiás un precio y el estimado que ve el club cambia al instante. Desde ${DESC} unidades, 10% menos. <span class="ej">EJEMPLO</span></p>`;
+  }
+  if(s.tab==="dis"){
+    const ls=PED.filter(x=>x.est!=="aprobado"||x.prueba==="aprobada").slice(0,5);
+    h=`<div class="kp"><div><b>${PED.filter(x=>x.prueba==="enviada").length}</b><span>esperando al club</span></div><div><b>${PED.filter(x=>x.prueba==="aprobada").length}</b><span>aprobados online</span></div></div>`
+      +ls.map(x=>{const k=CLUBES[x.club]||{ab:"CL",c1:"#1d6a5b",c2:"#f29100"};const blanco=k.c1==="#ffffff"||k.c1==="#f2c500";
+        const pr=x.prueba||"";
+        return `<div class="card ${x.nuevo?"nuevo":""}"><div class="cl">${esc3(x.club)}<div><div class="row2"><b>${esc(x.club)}</b><small>#${x.id}</small></div><small>${esc(qty(x))}</small></div></div>
+        <div class="prueba" aria-hidden="true"><span class="stk" style="background:${k.c1};border-color:${k.c2};color:${blanco?"#111":"#fff"}">${esc(k.ab)}</span><span class="stk sq" style="background:${k.c2};border-color:${k.c1};color:${k.c2==="#ffffff"||k.c2==="#f2c500"||k.c2==="#7fb2e5"?"#111":"#fff"}">${esc(x.club.split(" ")[0].toUpperCase())}</span></div>
+        <div class="estado3"><span class="on">Prueba hecha</span><span class="${pr?"on":""}">Enviada al club</span><span class="${pr==="aprobada"?"on":""}">Aprobada</span></div>
+        <div class="acts">${!pr?`<button type="button" class="act fill" data-a="enviar" data-v="${x.id}">Mandar para aprobar</button>`:pr==="enviada"?`<span class="tag warn">Esperando al club</span><button type="button" class="act" data-a="simap" data-v="${x.id}">Simular: el club aprueba</button>`:`<span class="tag ok">Aprobado por el club ✓</span>`}</div></div>`;}).join("")
+      +`<div class="wa"><small>Así le llega al club</small><div class="bubble">Hola! Ya está la prueba de los identificadores de Garzas Rugby Club 🧳 Miralo y tocá <u>Aprobar</u> o <u>Pedir un cambio</u>: compilasoftware.com/milog/p/318</div></div>
+      <p class="hint">Queda guardado quién aprobó y cuándo: si después algo no les gusta, está la prueba aprobada. <span class="ej">EJEMPLO</span></p>`;
+  }
+  if(s.tab==="sena"){
+    const ls=PED.slice(0,6);
+    h=`<div class="box"><div class="it"><div><b>Pedir seña al aprobar</b><small>50% por Mercado Pago o transferencia</small></div><button type="button" class="tog" data-a="tsena" aria-pressed="${!!s.sena}" aria-label="Pedir seña al aprobar"></button></div></div>
+      <div class="kp"><div><b>${plata(PED.filter(x=>x.sena).reduce((a,x)=>a+x.tot/2,0))}</b><span>señas cobradas</span></div><div><b>${PED.filter(x=>!x.sena).length}</b><span>sin seña todavía</span></div></div>`
+      +ls.map(x=>`<div class="card"><div class="cl">${esc3(x.club)}<div><div class="row2"><b>${esc(x.club)}</b><small>#${x.id}</small></div><small>Total ${plata(x.tot)} · seña ${plata(x.tot/2)}</small>
+        <div class="tags">${x.sena?'<span class="tag ok">Seña pagada ✓</span>':`<span class="tag warn">Falta la seña</span><button type="button" class="act" data-a="pedsena" data-v="${x.id}">Mandar link de pago</button>`}</div></div></div></div>`).join("")
+      +`<p class="hint">Se empieza a imprimir con la seña adentro. Montos <span class="ej">EJEMPLO</span></p>`;
+  }
+  if(s.tab==="listo"){
+    const ls=PED.filter(x=>x.est==="aprobado");
+    h=`<div class="box">${[["Avisar al club cuando está listo","Sale solo al tocar Listo"],["Recordar si no lo retiraron","A los 3 días"]].map(([t,d],j)=>`<div class="it"><div><b>${t}</b><small>${d}</small></div><button type="button" class="tog" data-a="tog" data-v="${j}" aria-pressed="${!!s.tog[j]}" aria-label="${t}"></button></div>`).join("")}</div>`
+      +(ls.map(x=>`<div class="card"><div class="cl">${esc3(x.club)}<div><div class="row2"><b>${esc(x.club)}</b><small>#${x.id}</small></div><small>${esc(qty(x))} · para el ${diaTxt(x.dia)}</small>
+        <div class="acts">${x.listo?'<span class="tag ok">Listo · club avisado ✓</span>':`<button type="button" class="act nar" data-a="listo" data-v="${x.id}">Listo para retirar</button>`}</div></div></div></div>`).join("")||`<p class="hint">Todavía no hay pedidos aprobados.</p>`)
+      +`<div class="wa" style="margin-top:4px"><small>Así le llega al club</small><div class="bubble">Hola Gustavo! Las 18 planchas de etiquetas de Remo Sarmiento ya están listas 📦 Las retirás en Milog o te las mandamos. Saldo: ${plata(PED.find(p=>p.id===315).tot/2)}.</div></div>
+      <p class="hint">Mensajes <span class="ej">EJEMPLO</span></p>`;
+  }
+  if(s.tab==="clubes"){
+    const nombres=[...new Set([...PED.map(x=>x.club),...Object.keys(HIST)])];
+    h=nombres.map(c=>{const hs=HIST[c]||[];const act=PED.filter(x=>x.club===c);
+      return `<div class="card"><div class="cl">${esc3(c)}<div><b>${esc(c)}</b><small>${hs.length+act.length} ${hs.length+act.length===1?"pedido":"pedidos"} · diseños guardados</small>
+      <div class="hist">${act.map(x=>`<div><b>Dic 2026</b> · ${esc(prod(x.p).n)}<small>${esc(qty(x))}${x.lista?" · lista de nombres guardada":""}</small></div>`).join("")}${hs.map(([f,p,d])=>`<div><b>${f}</b> · ${esc(p)}<small>${esc(d)}</small></div>`).join("")}</div>
+      ${hs.length?`<div class="acts"><button type="button" class="act fill" data-a="repetir" data-v="${esc(c)}">Repetir para 2027</button></div>`:""}</div></div></div>`;}).join("")
+      +`<p class="hint">El diseño y la lista quedan guardados: la temporada que viene el pedido sale con un toque. Historial <span class="ej">EJEMPLO</span></p>`;
+  }
+  body.innerHTML=h;
+  if(conTira) tira(body,".fila","f-"+m,true);
+  rellena(body);
+  if(s.tab!==s.last) SC[claveDe(body)]=0; s.last=s.tab;
+  body.scrollTop=SC[claveDe(body)]||0;
+  const old=root.querySelector(".sheet"); if(old) old.remove();
+  if(s.sheet){const d=document.createElement("div");d.className="sheet";d.innerHTML=`<div>${hoja(m)}</div>`;root.appendChild(d);}
+}
+function hoja(m){const x=PED.find(p=>p.id===PN[m].sheet);
+  const noms=x.nombres||(x.lista?LISTA_EJ.split("\n").map(r=>{const [a,b]=r.split(",");return a+" ("+b.trim()+")";}):[]);
+  const dis=x.cam==="tengo"?`<div class="tr"><span>Diseño</span><b>📎 ${esc(x.arch||"diseño.pdf")}</b></div>`
+    :`<div class="tr"><span>Diseño</span><b>Lo armamos nosotros</b></div><div class="tr"><span>Escudo</span><b>🛡️ ${esc(x.logo||"escudo.png")}</b></div>${x.cols&&x.cols.length?`<div class="tr"><span>Colores</span><b>${x.cols.map(c=>`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};box-shadow:0 0 0 1px #ccc;vertical-align:-1px;margin-left:3px"></span>`).join("")}</b></div>`:""}${x.txt?`<div class="tr"><span>Idea</span><b>"${esc(x.txt)}"</b></div>`:""}`;
+  return `<div class="row2" style="margin-bottom:6px"><h4>${esc(x.club)} · #${x.id}</h4><button type="button" class="act" data-a="cerrar">Cerrar</button></div>
+    <div class="ticket"><div class="tr"><span>Qué</span><b>${esc(qty(x))}</b></div>${dis}<div class="tr"><span>Para el</span><b>${diaTxt(x.dia)}</b></div><div class="tr"><span>Estimado</span><b>${plata(x.tot)}</b></div><div class="tr"><span>Contacto</span><b>${esc(x.cont)} · ${esc(x.tel)}</b></div></div>
+    ${noms.length?`<p class="lab">Lista de nombres (${noms.length})</p><div class="lista">${noms.slice(0,40).map(n=>`<div class="ln"><span class="n">${esc(n)}</span></div>`).join("")}</div>`:""}
+    <div class="bt"><button type="button" data-a="desc">⬇️ Bajar la lista</button><button type="button" class="fill" data-a="wa" data-v="${x.id}">WhatsApp</button></div>`;}
+function paneles(){panel("ini");panel("full");}
+function enPanel(m,e){
+  const s=PN[m];
+  if(s.sheet&&e.target.classList.contains("sheet")){s.sheet=null;paneles();return;}
+  const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a, v=b.dataset.v, x=PED.find(p=>p.id===+v);
+  if(a==="tab"){s.tab=v;s.sheet=null;s.foco=null;}
+  if(a==="filtro"){s.f=v;mideAlto($("#p-"+m+" .body"));}
+  if(a==="ver"){s.sheet=+v;}
+  if(a==="cerrar"){s.sheet=null;}
+  if(a==="desc"){toast("Se baja la lista en Excel, lista para imprimir. En el ejemplo no se descarga.");return;}
+  if(a==="wa"){toast("Se abre el chat con "+x.cont+" ("+x.club+"). En el ejemplo no se abre.");return;}
+  if(a==="aprobar"){x.est="aprobado";x.nuevo=0;toast(`${x.club}: diseño aprobado, pasa a imprimir.`);}
+  if(a==="pr"){const [k,d]=v.split("|");const paso=P[k]<10000?500:1000;P[k]=Math.max(paso,P[k]+(+d)*paso);PED.forEach(p=>{p.tot=calc(p).tot;});toast(`Nuevo precio: ${plata(P[k])}. El club ya lo ve en el estimado.`);}
+  if(a==="enviar"){x.prueba="enviada";toast(`Le llegó a ${x.club} el link para aprobar la prueba.`);}
+  if(a==="simap"){x.prueba="aprobada";x.est="aprobado";x.nuevo=0;if(s.sena){x.sena=1;toast(`${x.club} aprobó el diseño y pagó la seña de ${plata(x.tot/2)}.`);}else toast(`${x.club} aprobó el diseño.`);}
+  if(a==="tsena"){s.sena=!s.sena;toast(s.sena?"Al aprobar, el club paga la seña ahí mismo.":"Sin seña online.");}
+  if(a==="pedsena"){toast(`Le llegó a ${x.club} el link para pagar ${plata(x.tot/2)}.`);x.sena=1;}
+  if(a==="tog"){s.tog[+v]=!s.tog[+v];toast(s.tog[+v]?"Activado: sale solo.":"Desactivado.");}
+  if(a==="listo"){x.listo=1;toast(`Le llegó a ${x.club}: "ya está listo para retirar".`);}
+  if(a==="repetir"){const hs=HIST[v][0];const p=PROD.find(z=>z.n===hs[1]);const cant=parseInt(hs[2])||10;
+    PED.unshift({id:NUM++,club:v,cont:"(mismo contacto)",tel:"",p:p.id,cam:"tengo",cant,lista:p.nom,dia:"2027-01-11",est:"recibido",h:"11:40",arch:"diseño 2026 guardado",prueba:"",sena:0,nuevo:1,tot:calc({p:p.id,cam:"tengo",cant}).tot});
+    toast(`Pedido 2027 de ${v} armado con el diseño y la lista del año pasado.`);}
+  paneles(); if(st.paso<5) app();
+}
+["ini","full"].forEach(m=>$("#p-"+m).addEventListener("click",e=>enPanel(m,e)));
+function foco(m){const el=document.getElementById("foco-"+m); if(el&&el.offsetParent&&PN[m].foco){const b=el.closest(".body"); b.scrollTop=el.offsetTop-b.offsetTop-90; PN[m].foco=null;}}
+function ver(v,scroll){guarda();$$(".vistas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver===v));$$(".vista").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  if(scroll&&getComputedStyle($(".vistas")).display!=="none") window.scrollTo({top:$(".tres").offsetTop-70,behavior:"smooth"});
+  repone(); requestAnimationFrame(()=>{foco("ini");foco("full");});}
+$$(".vistas button").forEach(b=>b.onclick=()=>ver(b.dataset.ver,false));
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3200);}
+app();paneles();
+</script>
+</body>
+</html>
