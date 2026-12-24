@@ -155,6 +155,7 @@ textarea.fld{min-height:130px;resize:vertical;line-height:1.5}
         <span class="lbl">Tu foto</span>
         <label class="up"><input type="file" id="ph" accept="image/*"><span style="font-size:26px" aria-hidden="true">🖼</span><span><b id="phN">Subir una foto</b><small>La foto va arriba y el texto abajo, en su propio espacio</small></span></label>
       </div>
+      <span class="lbl">Qué se ve en la imagen</span><div id="vis"><label class="ck"><input type="checkbox" data-v="firma">Firma “Ciela · Astrología y Tarot”</label><label class="ck" id="visCom"><input type="checkbox" data-v="comillas">Comillas</label><label class="ck"><input type="checkbox" data-v="adorno">Línea dorada de adorno</label></div>
       <label class="lbl" for="tTit">Título</label>
       <input class="fld" id="tTit" maxlength="60">
       <label class="lbl" for="tTxt">Tu texto</label>
@@ -208,7 +209,8 @@ var STY=[
   {id:"papel",n:"Papel",ink:"#1d2742",soft:"#3a4462",acc:"#a8884f",card:"#fffdf8",btn:"#1d2742",btnT:"#fffdf8"}
 ];
 var INKS=[["auto","Automático","conic-gradient(#1d2742 0 50%,#f1efe8 0)"],["#f6f1e8","Crema"],["#1d2742","Azul noche"],["#c9a96a","Dorado"],["#2a2a2e","Carbón"]];
-var FMT={story:{W:1080,H:1920,T:250,B:1580,firm:1570,s:1},post:{W:1080,H:1350,T:120,B:1190,firm:1262,s:.8}};
+var VIS=store.get("vis",{firma:true,comillas:true,adorno:true});
+var FMT={story:{W:1080,H:1920,T:250,B:1580,firm:1655,s:1},post:{W:1080,H:1350,T:120,B:1190,firm:1300,s:.8}};
 var ST={f:store.get("f","story"),tp:TP[0],sty:STY.find(function(s){return s.id===store.get("sty","noche")})||STY[0],ink:store.get("ink","auto"),img:null,asp:[{a:"Luna",k:"trig",b:"Venus"},{a:"Mercurio",k:"retro",b:"Sagitario"}]};
 
 /* ---------- canvas: utilidades ---------- */
@@ -270,8 +272,9 @@ function draw(){
   var INK=sty.ink,SOFT=sty.soft,ACC=sty.acc,dark=!!sty.dark;if(ST.ink!=="auto"){INK=ST.ink;SOFT=ST.ink+"e0"}
   var tit=$("#tTit").value.trim(),txt=$("#tTxt").value.trim(),id=ST.tp.id;
   $("#cnt").textContent=txt.length+"/480 · la letra se achica sola si escribís más";
-  var top=F.T+40*s,bot=F.B-(ST.f==="story"?110:70),AV=bot-top,CG='"Cormorant Garamond"';
-  var firm=function(){c.font="600 "+Math.round(34*s)+"px "+CG;c.letterSpacing=Math.round(10*s)+"px";c.fillStyle=SOFT;c.textAlign="center";c.textBaseline="alphabetic";c.fillText("CIELA · ASTROLOGÍA Y TAROT",W/2+5,F.firm);c.letterSpacing="0px"};
+  var top=F.T+40*s,bot=F.B-(ST.f==="story"?30:10),AV=bot-top,CG='"Cormorant Garamond"';
+  var firm=function(){if(!VIS.firma)return;c.font="600 "+Math.round(22*s)+"px "+CG;c.letterSpacing=Math.round(7*s)+"px";c.globalAlpha=.85;c.fillStyle=SOFT;c.textAlign="center";c.textBaseline="alphabetic";c.fillText("CIELA · ASTROLOGÍA Y TAROT",W/2+3,F.firm);c.letterSpacing="0px";c.globalAlpha=1};
+  var orn=function(cc,w,yy,col,ss){if(VIS.adorno)ornament(cc,w,yy,col,ss)};
   var y;
   if(id==="cielo"){
     var T=fit(c,tit||" ",CG,500,W-2*PAD,240*s,110*s,60*s,1.1,true,.08),D=fit(c,$("#cFecha").value.trim()||" ","Figtree",500,W-2*PAD,60,Math.round(38*s),24,1.3,true,.18);
@@ -279,7 +282,7 @@ function draw(){
     var fixed=hgt(T)+24*s+hgt(D)+70*s+lunaH+rows.length*rowH+40*s;
     var B=fit(c,txt||" ",CG,500,W-2*PAD-40,Math.max(80,AV-fixed),Math.round(56*s),Math.round(36*s),1.32,false);
     var tot=fixed+(txt?hgt(B):0);y=top+Math.max(0,(AV-tot)/2);
-    y=text(c,T,W/2,y,INK);y=text(c,D,W/2,y+24*s,SOFT);ornament(c,W,y+36*s,ACC,s);y+=70*s;
+    y=text(c,T,W/2,y,INK);y=text(c,D,W/2,y+24*s,SOFT);orn(c,W,y+36*s,ACC,s);y+=70*s;
     if(showL){var lr=Math.round(40*s),lab=fit(c,"Luna en "+$("#cLuna").value,CG,"italic 500",W-2*PAD,90,Math.round(64*s),30,1.1,false);c.font=lab.f;var lw=c.measureText(lab.ls[0]).width,lx=W/2-(lw+lr*2+24*s)/2;
       drawMoon(c,lx+lr,y+lunaH/2-6*s,lr,LUNA.ill,LUNA.waxing,dark);text(c,lab,lx+lr*2+24*s,y+lunaH/2-6*s-lab.s*.55,INK,"left");y+=lunaH}
     rows.forEach(function(a){
@@ -294,14 +297,17 @@ function draw(){
     for(var i=0;i<opts.length;i++){area=opts[i];var room=AV-(Th+90*s+area+70*s);B2=fit(c,txt||" ",CG,500,W-2*PAD-40,room,Math.round(60*s),Math.round(42*s),1.32,false);if(hgt(B2)<=room)break}
     if(hgt(B2)>AV-(Th+90*s+area+70*s))B2=fit(c,txt||" ",CG,500,W-2*PAD-40,AV-(Th+90*s+area+70*s),Math.round(42*s),30,1.32,false);
     var tot2=Th+90*s+area+70*s+hgt(B2);y=top+Math.max(0,(AV-tot2)/2);
-    y=text(c,T2,W/2,y,INK);ornament(c,W,y+44*s,ACC,s);var cy2=y+90*s+area/2;
+    y=text(c,T2,W/2,y,INK);orn(c,W,y+44*s,ACC,s);var cy2=y+90*s+area/2;
     if(id==="luna"){var f=$("#sFase").value,ill={nueva:0,llena:1,creciente:.5,menguante:.5}[f];drawMoon(c,W/2,cy2,area/2-10,ill,f!=="menguante",dark);if(f==="nueva"){c.save();c.beginPath();c.arc(W/2,cy2,area/2-10,0,7);c.strokeStyle=ACC;c.lineWidth=3;c.stroke();c.restore()}}
     else{c.save();c.beginPath();c.arc(W/2,cy2,area/2-6,0,7);c.strokeStyle=ACC;c.lineWidth=2;c.setLineDash([3,12]);c.stroke();c.restore();symT(c,glyph($("#sSig").value),W/2,cy2,area*.54,INK)}
     text(c,B2,W/2,cy2+area/2+70*s,SOFT);firm();
   }else if(id==="frase"){
-    c.font="italic 500 "+Math.round(240*s)+"px "+CG;c.fillStyle=ACC;c.textAlign="center";c.textBaseline="top";c.fillText("“",W/2,top+20*s);
-    var B3=fit(c,txt||" ",CG,"italic 500",W-2*PAD-30,AV-420*s,Math.round(92*s),40,1.22,false),h3=hgt(B3),by=top+(AV-h3)/2+60*s;text(c,B3,W/2,by,INK);ornament(c,W,by+h3+60*s,ACC,s);
-    if(tit){var T3=fit(c,tit,"Figtree",600,W-2*PAD,120,Math.round(40*s),24,1.3,false);text(c,T3,W/2,by+h3+100*s,SOFT)}firm();
+    var T3=tit?fit(c,tit,CG,500,W-2*PAD,220*s,Math.round(84*s),Math.round(48*s),1.12,true,.06):null,Th3=T3?hgt(T3)+(VIS.adorno?110*s:60*s):0,qh=VIS.comillas?150*s:0;
+    var B3=fit(c,txt||" ",CG,"italic 500",W-2*PAD-30,AV-Th3-2*qh,Math.round(92*s),40,1.22,false),h3=hgt(B3),tot3=Th3+qh+h3+qh,y3=top+Math.max(0,(AV-tot3)/2);
+    if(T3){y3=text(c,T3,W/2,y3,INK);orn(c,W,y3+44*s,ACC,s);y3+=VIS.adorno?110*s:60*s}
+    c.font="italic 500 "+Math.round(200*s)+"px "+CG;c.fillStyle=ACC;c.textAlign="center";c.textBaseline="top";
+    if(VIS.comillas)c.fillText("“",W/2,y3-10*s);text(c,B3,W/2,y3+qh,INK);
+    if(VIS.comillas){c.font="italic 500 "+Math.round(200*s)+"px "+CG;c.fillStyle=ACC;c.textAlign="center";c.textBaseline="top";c.fillText("”",W/2,y3+qh+h3+10*s)}firm();
   }else if(id==="foto"){
     var T4=fit(c,tit||" ",CG,500,W-2*PAD,200*s,88*s,50*s,1.12,true,.06),Th4=hgt(T4),phh,B4,po=[880,780,680,580,500,420,360].map(function(v){return v*s});
     for(var j=0;j<po.length;j++){phh=po[j];var room4=AV+40-(phh+70*s+Th4+80*s);B4=fit(c,txt||" ",CG,500,W-2*PAD-30,room4,Math.round(56*s),Math.round(40*s),1.3,false);if(hgt(B4)<=room4)break}
@@ -309,10 +315,10 @@ function draw(){
     c.save();c.beginPath();c.roundRect(ph.x,ph.y,ph.w,ph.h,36*s);c.clip();
     if(ST.img){var im=ST.img,sc=Math.max(ph.w/im.width,ph.h/im.height);c.drawImage(im,ph.x+(ph.w-im.width*sc)/2,ph.y+(ph.h-im.height*sc)/2,im.width*sc,im.height*sc)}
     else{c.fillStyle=dark?"rgba(255,255,255,.1)":"rgba(0,0,0,.08)";c.fillRect(ph.x,ph.y,ph.w,ph.h);c.fillStyle=SOFT;c.font="500 "+Math.round(40*s)+"px Figtree";c.textAlign="center";c.textBaseline="middle";c.fillText("Tu foto va acá",W/2,ph.y+ph.h/2)}
-    c.restore();y=ph.y+ph.h+70*s;y=text(c,T4,W/2,y,INK);ornament(c,W,y+36*s,ACC,s);
+    c.restore();y=ph.y+ph.h+70*s;y=text(c,T4,W/2,y,INK);orn(c,W,y+36*s,ACC,s);
     var B4b=hgt(B4)<=bot-(y+80*s)?B4:fit(c,txt||" ",CG,500,W-2*PAD-30,bot-(y+80*s),Math.round(44*s),28,1.3,false);text(c,B4b,W/2,y+80*s,SOFT);firm();
   }else if(id==="serv"){
-    var T5=fit(c,tit||" ",CG,500,W-2*PAD,260*s,110*s,60*s,1.1,true,.06);y=text(c,T5,W/2,top+30*s,INK);ornament(c,W,y+44*s,ACC,s);
+    var T5=fit(c,tit||" ",CG,500,W-2*PAD,260*s,110*s,60*s,1.1,true,.06);y=text(c,T5,W/2,top+30*s,INK);orn(c,W,y+44*s,ACC,s);
     var cy5=y+110*s,ch=bot-cy5-170*s;c.save();c.beginPath();c.roundRect(PAD-20,cy5,W-2*(PAD-20),ch,40*s);c.fillStyle=sty.card;c.fill();c.strokeStyle=ACC;c.lineWidth=2;c.stroke();c.restore();
     var B5=fit(c,txt||" ",CG,500,W-2*PAD-80,ch-100*s,Math.round(62*s),30,1.3,false);text(c,B5,W/2,cy5+(ch-hgt(B5))/2,INK);
     var bh=Math.round(104*s),by5=bot-bh-10;c.save();c.beginPath();c.roundRect(W/2-250*s,by5,500*s,bh,bh/2);c.fillStyle=sty.btn;c.fill();c.font="600 "+Math.round(40*s)+"px Figtree";c.fillStyle=sty.btnT;c.textAlign="center";c.textBaseline="middle";c.letterSpacing="0px";c.fillText("Reservá por mensaje",W/2,by5+bh/2+2);c.restore();firm();
@@ -339,10 +345,11 @@ $("#asps").addEventListener("change",function(e){var t=e.target,i=+t.closest(".a
   drawAsps();draw()});
 $("#asps").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;ST.asp.splice(+b.dataset.del,1);drawAsps();draw()});
 $("#addA").onclick=function(){if(ST.asp.length<3)ST.asp.push({a:"Sol",k:"sext",b:"Saturno"});drawAsps();draw()};
+document.querySelectorAll("#vis input").forEach(function(i){i.checked=VIS[i.dataset.v]!==false;i.onchange=function(){VIS[i.dataset.v]=i.checked;store.set("vis",VIS);draw()}});
 ["cFecha","cLuna","cLunaV"].forEach(function(id){$("#"+id).addEventListener(id==="cFecha"?"input":"change",draw)});
 
 function selTp(i){ST.tp=TP[i];document.querySelectorAll(".tp").forEach(function(x){x.setAttribute("aria-pressed",+x.dataset.i===i)});
-  var id=ST.tp.id;$("#fCielo").hidden=id!=="cielo";$("#fLuna").hidden=!(id==="luna"||id==="temp");$("#sFase").parentElement.hidden=id!=="luna";$("#fFoto").hidden=id!=="foto";
+  var id=ST.tp.id;$("#fCielo").hidden=id!=="cielo";$("#fLuna").hidden=!(id==="luna"||id==="temp");$("#sFase").parentElement.hidden=id!=="luna";$("#fFoto").hidden=id!=="foto";$("#visCom").hidden=id!=="frase";
   if(id==="temp")$("#sSig").value="Sagitario";if(id==="luna")$("#sSig").value="Géminis";
   var d=store.get("draft."+id,null);$("#tTit").value=d?d.t:ST.tp.t;$("#tTxt").value=d?d.x:ST.tp.x;draw()}
 $("#tpls").onclick=function(e){var b=e.target.closest(".tp");if(b)selTp(+b.dataset.i)};
