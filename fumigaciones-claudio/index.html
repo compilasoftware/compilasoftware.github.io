@@ -85,6 +85,15 @@ h1,h2,.apphead h3{font-family:var(--d);font-weight:700;letter-spacing:-.02em}
 .opt .dur{margin-left:auto;text-align:right;font-size:12.5px;font-weight:700;color:var(--pet-2);white-space:nowrap}
 .opt .dur small{font-size:9.5px;color:var(--soft);font-weight:600}
 .opt[aria-pressed="true"]{border-color:var(--menta);box-shadow:inset 0 0 0 1px var(--menta);background:#f3faf6}
+.fotos{display:flex;gap:7px;margin-bottom:6px}
+.foto{width:62px;height:62px;border-radius:12px;border:0;display:grid;place-items:center;font-size:24px;background:linear-gradient(150deg,#c9d3c0,#8c9a8b);position:relative;overflow:hidden;padding:0}
+.foto:nth-child(2){background:linear-gradient(150deg,#d8cbb8,#9b8a76)}
+.foto:nth-child(3){background:linear-gradient(150deg,#bccad6,#76889a)}
+.foto em{position:absolute;right:4px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--pet);color:#fff;font:700 11px/17px var(--s);text-align:center}
+.foto.mas{background:#fff;border:1.5px dashed var(--menta);color:var(--menta);font-weight:700;font-size:11px;line-height:1.2}
+.foto.mas span{font-size:19px;display:block;line-height:1}
+.foto.ch{width:44px;height:44px;font-size:18px;border-radius:9px}
+.ajp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;font-weight:600;color:var(--muted)}
 .hint{font-size:11.5px;color:var(--soft);margin:6px 2px 0}
 .dias{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;margin:0 -13px 4px;padding-left:13px;padding-right:13px;scrollbar-width:none}
 .dias::-webkit-scrollbar{display:none}
@@ -333,7 +342,8 @@ const FR=[{id:"m",n:"Mañana",h:"8 a 12 h"},{id:"t",n:"Tarde",h:"14 a 18 h"}];
 const sv=id=>SERV.find(x=>x.id===id), lg=id=>LUG.find(x=>x.id===id), fr=id=>FR.find(x=>x.id===id);
 const CONSULTA=()=>sv("consulta").p;
 // total: si no sabe la plaga o el servicio se cotiza en la visita, va la consulta
-function cuenta(s,nose){const x=sv(s); if(nose||x.p==null) return {tot:CONSULTA(),txt:"Consulta y diagnóstico",cot:x.p==null&&x.id!=="consulta"}; return {tot:x.p,txt:x.n,conf:x.conf};}
+function cuenta(s,nose,aj=0){const x=sv(s); if(nose||x.p==null) return {tot:CONSULTA(),txt:"Consulta y diagnóstico",cot:x.p==null&&x.id!=="consulta"}; return {tot:x.p+aj,txt:x.n,conf:x.conf&&!aj,fijo:x.id!=="consulta"};}
+const fotosTxt=n=>n?`${n} foto${n>1?"s":""}`:"";
 // días: desde jueves 24/12, sin domingos
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const DIAS=[]; {const d=new Date(2026,11,23); while(DIAS.length<16){if(d.getDay()!==0)DIAS.push({k:iso(d),dow:d.getDay(),dd:d.getDate(),mes:MES[d.getMonth()]});d.setDate(d.getDate()+1);}}
@@ -353,7 +363,7 @@ let AG=[
  {k:"2026-12-24",f:"m",h:"9:00",c:"Laura Giménez",l:"casa",s:"fauna",pl:"Comadreja",dir:"Pacheco 255, Tigre centro",tel:"11 5871-0094",est:"pend",web:1},
  {k:"2026-12-26",f:"t",h:"15:00",c:"Bar El Muelle",l:"comercio",s:"fumi",pl:"Cucarachas",dir:"Paseo Victorica 300, Tigre",tel:"11 4733-2281",est:"pend"}];
 let PED=[
- {id:41,c:"Sofía Arce",tel:"11 6044-1923",l:"casa",s:"fumi",pl:"Hormigas",dir:"Italia 1540, Tigre centro",k:"2026-12-28",f:"m",h:"9:12",nose:0},
+ {id:41,c:"Sofía Arce",tel:"11 6044-1923",l:"casa",s:"fumi",pl:"Hormigas",dir:"Italia 1540, Tigre centro",k:"2026-12-28",f:"m",h:"9:12",nose:0,fot:2},
  {id:40,c:"Kiosco Don Pepe",tel:"11 3567-8802",l:"comercio",s:"consulta",pl:"No sé cuál es",dir:"Av. Liniers 820, Tigre centro",k:"2026-12-30",f:"t",h:"Ayer",nose:1}];
 let NUM=42;
 
@@ -377,7 +387,7 @@ function guarda(){$$(".body").forEach(b=>{if(b.offsetParent)SC[claveDe(b)]=b.scr
 function repone(){$$(".body").forEach(b=>{if(b.offsetParent)b.scrollTop=SC[claveDe(b)]||0;});$$(".tira").forEach(w=>w._pinta&&w._pinta());}
 
 // ================= app del cliente =================
-const nuevo=()=>({paso:1,s:null,l:null,pl:null,nose:0,k:null,f:null,dir:"",zona:null,dn:"",dt:"",datos:null});
+const nuevo=()=>({paso:1,s:null,l:null,pl:null,nose:0,k:null,f:null,dir:"",zona:null,dn:"",dt:"",datos:null,fot:0});
 let st=nuevo(), ultPaso=0;
 function totalHTML(){const c=cuenta(st.s,st.nose);return `<span>${esc(c.txt)}${c.conf?' <span class="conf">a confirmar</span>':""}</span><b>${plata(c.tot)}</b>`;}
 function app(){
@@ -390,7 +400,7 @@ function app(){
   if(st.paso===1){
     tit.textContent="Qué necesitás?";
     body.innerHTML=SERV.map(x=>`<button type="button" class="opt" data-s="${x.id}" aria-pressed="${st.s===x.id}"><span class="ic" aria-hidden="true">${x.ic}</span><span><b>${x.n}</b><small>${x.d}</small></span><span class="dur">${x.p==null?'A cotizar<br><small>en la visita</small>':plata(x.p)+(x.conf?'<br><small>a confirmar</small>':x.id==="consulta"?'<br><small>la consulta</small>':"")}</span></button>`).join("")
-      +`<p class="hint">Hogares, comercios e industrias. Precios de Claudio, actualizados por él.</p>`;
+      +`<p class="hint">Hogares, comercios e industrias. Precios de referencia: Claudio los ajusta según el lugar y la plaga.</p>`;
     body.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(st.s!==b.dataset.s){st.pl=null;st.nose=b.dataset.s==="consulta"?1:0;}st.s=b.dataset.s;app();});
     cta.disabled=!st.s; cta.textContent=st.s?"Seguir":"Elegí un servicio";
     cta.onclick=()=>{st.paso=2;app();};
@@ -405,11 +415,16 @@ function app(){
       ${x.pl.length?`<p class="lab">Qué viste?</p>
       <div class="chips">${x.pl.map(p=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${st.pl===p&&!st.nose}">${p}</button>`).join("")}<button type="button" class="chip nose" data-p="" aria-pressed="${!!st.nose}">No sé cuál es</button></div>`
       :`<div class="resumen"><b>Consulta y diagnóstico</b>Claudio va, revisa el lugar y te dice qué plaga es y cómo sacarla.</div>`}
+      <p class="lab">Fotos del lugar</p>
+      <div class="fotos">${Array.from({length:st.fot},(_,i)=>`<button type="button" class="foto" data-q aria-label="Sacar la foto ${i+1}">${x.ic}<em>×</em></button>`).join("")}${st.fot<3?`<button type="button" class="foto mas" data-foto><b><span aria-hidden="true">+</span>Foto</b></button>`:""}</div>
+      <p class="hint" style="margin:0 2px 12px">Claudio las mira y te ajusta el presupuesto.</p>
       ${st.nose&&st.s!=="consulta"?`<div class="resumen"><b>Va la consulta: ${plata(CONSULTA())}</b>Claudio revisa y te pasa el precio del tratamiento ahí.</div>`:""}
       ${x.p==null&&!st.nose?`<div class="resumen"><b>Se cotiza en la visita</b>Depende del lugar y de cuánto haya. Reservás con la consulta de ${plata(CONSULTA())}.</div>`:""}`;
     body.querySelector("[data-back]").onclick=()=>{st.paso=1;app();};
     body.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{st.l=b.dataset.l;app();});
     body.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p){st.pl=p;st.nose=0;}else{st.pl="No sé cuál es";st.nose=1;}app();});
+    body.querySelector("[data-foto]")?.addEventListener("click",()=>{st.fot++;app();});
+    body.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{st.fot--;app();});
     const ok=st.l&&(st.s==="consulta"||st.pl);
     cta.disabled=!ok; cta.textContent=!st.l?"Elegí el tipo de lugar":!ok?"Elegí la plaga":"Elegir día y dirección";
     cta.onclick=()=>{st.paso=3;app();};
@@ -439,10 +454,10 @@ function app(){
     const c=cuenta(st.s,st.nose);
     tit.textContent="Total y tus datos";
     body.innerHTML=`<button class="back" type="button" data-back>← Cambiar día o dirección</button>
-      <div class="presu"><small>Total estimado${c.conf?" · a confirmar":""}</small><b>${plata(c.tot)}</b><span>${esc(c.txt)}${c.cot?" · el tratamiento se cotiza en la visita":""}</span><span>${lg(st.l).ic} ${lg(st.l).n} · ${esc(st.pl||"Diagnóstico")}</span><span>${dTxt(st.k)} · ${fr(st.f).n} (${fr(st.f).h})</span><span>${esc(st.dir.trim())}, ${esc(st.zona)}</span></div>
+      <div class="presu"><small>Total estimado${c.conf?" · a confirmar":""}</small><b>${plata(c.tot)}</b><span>${esc(c.txt)}${c.cot?" · el tratamiento se cotiza en la visita":""}</span><span>${lg(st.l).ic} ${lg(st.l).n} · ${esc(st.pl||"Diagnóstico")}${st.fot?" · 📷 "+fotosTxt(st.fot):""}</span><span>${dTxt(st.k)} · ${fr(st.f).n} (${fr(st.f).h})</span><span>${esc(st.dir.trim())}, ${esc(st.zona)}</span></div>
       <label class="field">Nombre<input id="f-n" autocomplete="off" placeholder="Sofía Arce" value="${esc(st.dn)}"></label>
       <label class="field">WhatsApp<input id="f-t" type="tel" inputmode="tel" autocomplete="off" placeholder="11 6044 1923" value="${esc(st.dt)}"></label>
-      <p class="hint">Claudio te confirma el horario por WhatsApp.</p>
+      <p class="hint">Claudio te confirma el precio y el horario por WhatsApp.</p>
       <div class="nota"><span aria-hidden="true">💳</span><span>Reservás el turno con una seña online. <span class="badge-f">Plan completo</span></span></div>`;
     const lee=()=>{st.dn=$("#f-n").value;st.dt=$("#f-t").value;};
     body.querySelector("[data-back]").onclick=()=>{lee();st.paso=3;app();};
@@ -452,12 +467,12 @@ function app(){
     cta.onclick=()=>{lee();st.datos={n:st.dn.trim(),t:st.dt.trim()};st.paso=5;registrar();app();};
   }
   if(st.paso===5){
-    const p=PED[0], c=cuenta(p.s,p.nose);
+    const p=PED[0], c=cuenta(p.s,p.nose,p.aj);
     tit.textContent="Pedido enviado";
     body.innerHTML=`<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h3>Listo, ${esc(st.datos.n.split(" ")[0])}!</h3>
-      <div class="ticket"><div class="tr"><span>Servicio</span><b>${esc(sv(p.s).n)}</b></div><div class="tr"><span>Lugar</span><b>${lg(p.l).n} · ${esc(p.pl)}</b></div><div class="tr"><span>Día</span><b>${dTxt(p.k)} · ${fr(p.f).n}</b></div><div class="tr"><span>Dirección</span><b>${esc(p.dir)}</b></div><div class="tr"><span>Total</span><b>${plata(c.tot)}</b></div></div>
-      <div class="wa"><small>A Claudio le llega por WhatsApp</small><div class="bubble out r" style="max-width:96%">Pedido #${p.id}: ${esc(sv(p.s).n)} (${esc(p.pl)}) en ${lg(p.l).n.toLowerCase()}. ${esc(p.dir)}. ${dTxt(p.k)}, ${fr(p.f).n.toLowerCase()} ${fr(p.f).h}. Total ${plata(c.tot)}${c.conf?" a confirmar":""}${c.cot?" (consulta, tratamiento a cotizar)":""}. ${esc(p.c)}, ${esc(p.tel)}</div></div>
+      <div class="ticket"><div class="tr"><span>Servicio</span><b>${esc(sv(p.s).n)}</b></div><div class="tr"><span>Lugar</span><b>${lg(p.l).n} · ${esc(p.pl)}</b></div><div class="tr"><span>Día</span><b>${dTxt(p.k)} · ${fr(p.f).n}</b></div><div class="tr"><span>Dirección</span><b>${esc(p.dir)}</b></div>${p.fot?`<div class="tr"><span>Fotos</span><b>${p.fot}</b></div>`:""}<div class="tr"><span>Total</span><b>${plata(c.tot)}</b></div></div>
+      <div class="wa"><small>A Claudio le llega por WhatsApp</small><div class="bubble out r" style="max-width:96%">Pedido #${p.id}: ${esc(sv(p.s).n)} (${esc(p.pl)}) en ${lg(p.l).n.toLowerCase()}. ${esc(p.dir)}. ${dTxt(p.k)}, ${fr(p.f).n.toLowerCase()} ${fr(p.f).h}. Total ${plata(c.tot)}${c.conf?" a confirmar":""}${c.cot?" (consulta, tratamiento a cotizar)":""}.${p.fot?" Manda "+fotosTxt(p.fot)+".":""} ${esc(p.c)}, ${esc(p.tel)}</div></div>
       <button class="ir" type="button" id="ir">Ver cómo le aparece a Claudio →</button>
       <button class="back" type="button" id="otra" style="margin-top:12px">Hacer otro pedido</button></div>`;
     $("#ir").onclick=()=>{PN.ini.tab="ped";paneles();ver("ini",true);};
@@ -466,7 +481,7 @@ function app(){
   if(st.paso!==ultPaso){SC["a-body"]=0;ultPaso=st.paso;}
   body.scrollTop=SC["a-body"]||0;
 }
-function registrar(){PED.unshift({id:NUM++,c:st.datos.n,tel:st.datos.t,l:st.l,s:st.s,pl:st.pl||"Diagnóstico",dir:`${st.dir.trim()}, ${st.zona}`,k:st.k,f:st.f,h:"11:20",nose:st.nose,nuevo:1});paneles();}
+function registrar(){PED.unshift({id:NUM++,c:st.datos.n,tel:st.datos.t,l:st.l,s:st.s,pl:st.pl||"Diagnóstico",dir:`${st.dir.trim()}, ${st.zona}`,k:st.k,f:st.f,h:"11:20",nose:st.nose,fot:st.fot,nuevo:1});paneles();}
 
 // ================= paneles =================
 const PN={ini:{tab:"hoy",dia:HOY},full:{tab:"ref",tog:[1,1,1],cada:[30,30,90],sena:1,pct:30,fic:null}};
@@ -489,7 +504,7 @@ const SENAS=[
  {c:"Ricardo Méndez",s:"aves",k:HOY,pag:1},
  {c:"Sofía Arce",s:"fumi",k:"2026-12-28",pag:0}];
 const ESTV={hecha:["ok","Hecha ✓"],camino:["new","En camino"],pend:["gr","Pendiente"]};
-function visita(v,i){const c=cuenta(v.s,v.nose);const e=ESTV[v.est];
+function visita(v,i){const c=cuenta(v.s,v.nose,v.aj);const e=ESTV[v.est];
   return `<div class="sl"><span class="t">${v.h}</span><div class="c ${v.web?"web":""} ${v.est==="hecha"?"hecha":""}"><b>${esc(v.c)}</b><small>${lg(v.l).ic} ${esc(sv(v.s).n)} · ${esc(v.pl)}</small><small>📍 ${esc(v.dir)}</small>
     <div class="tags"><span class="tag ${e[0]}">${e[1]}</span><span class="tag gr">${c.cot?"Consulta "+plata(c.tot)+" · a cotizar":plata(c.tot)}</span>${v.web?'<span class="tag new">Pidió online</span>':""}</div>
     ${v.est!=="hecha"?`<div class="acts"><button type="button" class="act" data-a="mapa" data-v="${esc(v.dir)}">Cómo llegar</button>${v.est==="pend"?`<button type="button" class="act" data-a="voy" data-v="${i}">Avisar que voy</button>`:""}<button type="button" class="act fill" data-a="hecha" data-v="${i}">Hecha</button></div>`:""}</div></div>`;}
@@ -503,7 +518,7 @@ function panel(m){
   let h="", conTira=false;
   if(s.tab==="hoy"){
     const del=AG.map((v,i)=>({...v,i})).filter(v=>v.k===s.dia).sort((a,b)=>(a.f+a.h.padStart(5,"0"))<(b.f+b.h.padStart(5,"0"))?-1:1);
-    const fac=del.reduce((t,v)=>t+cuenta(v.s,v.nose).tot,0);
+    const fac=del.reduce((t,v)=>t+cuenta(v.s,v.nose,v.aj).tot,0);
     h=`<div class="dias" role="group" aria-label="Día">${DIAS.map(x=>{const n=AG.filter(v=>v.k===x.k).length;return `<button type="button" class="dia" data-a="dia" data-v="${x.k}" aria-pressed="${s.dia===x.k}"><small>${x.k===HOY?"Hoy":DOW[x.dow]}</small><b>${x.dd}</b><em>${FERIADO.has(x.k)?"Feriado":n?n+(n===1?" visita":" visitas"):"libre"}</em></button>`}).join("")}</div>
       <div class="kp"><div><b>${del.length}</b><span>${del.length===1?"visita":"visitas"} ${s.dia===HOY?"hoy":"ese día"}</span></div><div><b>${plata(fac)}</b><span>a cobrar</span></div></div>`;
     FR.forEach(f=>{const vs=del.filter(v=>v.f===f.id);h+=`<p class="sec">${f.n} · ${f.h}</p>`+(vs.length?vs.map(v=>visita(v,v.i)).join(""):`<div class="sl"><span class="t"></span><div class="c lib">Sin visitas. Libre para pedidos.</div></div>`);});
@@ -511,9 +526,11 @@ function panel(m){
     conTira=true;
   }
   if(s.tab==="ped"){
-    h=PED.length?PED.map(p=>{const c=cuenta(p.s,p.nose);return `<div class="card ${p.nuevo?"nuevo":""}"><div class="row2"><b>#${p.id} · ${esc(p.c)}</b><small>${p.h}</small></div>
+    h=PED.length?PED.map(p=>{const c=cuenta(p.s,p.nose,p.aj);return `<div class="card ${p.nuevo?"nuevo":""}"><div class="row2"><b>#${p.id} · ${esc(p.c)}</b><small>${p.h}</small></div>
       <small>${lg(p.l).ic} ${esc(sv(p.s).n)} · ${esc(p.pl)}</small><small>📍 ${esc(p.dir)}</small><small>🗓️ ${dTxt(p.k)} · ${fr(p.f).n} (${fr(p.f).h})</small>
-      <div class="tags"><span class="tag gr">${plata(c.tot)}${c.cot||p.nose?" consulta":""}</span>${c.conf?'<span class="tag warn">a confirmar</span>':""}${p.nuevo?'<span class="tag new">Recién llegado</span>':""}</div>
+      ${p.fot?`<div class="fotos" style="margin:8px 0 0">${Array.from({length:p.fot},()=>`<span class="foto ch" aria-hidden="true">${sv(p.s).ic}</span>`).join("")}</div>`:""}
+      ${c.fijo?`<div class="ajp"><span>Tu presupuesto</span><div class="mm"><button type="button" data-a="aj" data-v="${p.id}|-1" aria-label="Bajar el presupuesto">−</button><span class="pv">${plata(c.tot)}</span><button type="button" data-a="aj" data-v="${p.id}|1" aria-label="Subir el presupuesto">+</button></div></div>`:""}
+      <div class="tags">${c.fijo?"":`<span class="tag gr">${plata(c.tot)} consulta</span>`}${c.conf?'<span class="tag warn">a confirmar</span>':""}${p.nuevo?'<span class="tag new">Recién llegado</span>':""}</div>
       <div class="acts"><button type="button" class="act fill" data-a="conf" data-v="${p.id}">Confirmar y pasar a la agenda</button><button type="button" class="act" data-a="wa" data-v="${esc(p.c)}">WhatsApp</button></div></div>`;}).join("")
       :`<div class="card"><b>No hay pedidos sin confirmar</b><small>Los nuevos aparecen acá con todo escrito.</small></div>`;
     h+=`<p class="hint">Pedidos y clientes <span class="ej">EJEMPLO</span></p>`;
@@ -571,8 +588,9 @@ function enPanel(m,e){
   if(a==="wa"){toast("Se abre el chat con "+v+" con el pedido escrito. En el ejemplo no se abre.");return;}
   if(a==="voy"){const x=AG[+v];x.est="camino";toast(`Le llegó a ${x.c} que vas en camino.`);}
   if(a==="hecha"){const x=AG[+v];x.est="hecha";toast(`${x.c}: visita hecha. Con el Plan completo, el refuerzo queda programado solo.`);}
-  if(a==="conf"){const i=PED.findIndex(x=>x.id===+v),p=PED[i];PED.splice(i,1);AG.push({k:p.k,f:p.f,h:p.f==="m"?"11:00":"17:30",c:p.c,l:p.l,s:p.s,pl:p.pl,dir:p.dir,tel:p.tel,est:"pend",web:1,nose:p.nose});
+  if(a==="conf"){const i=PED.findIndex(x=>x.id===+v),p=PED[i];PED.splice(i,1);AG.push({k:p.k,f:p.f,h:p.f==="m"?"11:00":"17:30",c:p.c,l:p.l,s:p.s,pl:p.pl,dir:p.dir,tel:p.tel,est:"pend",web:1,nose:p.nose,aj:p.aj});
     PN.ini.dia=p.k;if(cupo(p.k,p.f)){CUPO[p.k]=CUPO[p.k]||{m:2,t:2};CUPO[p.k][p.f]--;}toast(`Confirmado: ${p.c.split(" ")[0]} quedó en la agenda del ${dTxt(p.k)} y le llegó el aviso.`);}
+  if(a==="aj"){const [id,d]=v.split("|"),p=PED.find(x=>x.id===+id);if(cuenta(p.s,p.nose,p.aj).tot+(+d)*5000<5000)return;p.aj=(p.aj||0)+(+d)*5000;}
   if(a==="pr"){const [id,d]=v.split("|"),x=sv(id);x.p=Math.max(5000,x.p+(+d)*5000);toast(`${x.n}: ${plata(x.p)}.`);}
   if(a==="fijar"){const x=sv(v);x.p=90000;x.conf=1;toast(`${x.n}: le pusiste ${plata(x.p)}. Ajustalo con + y −.`);}
   if(a==="tog"){s.tog[+v]=!s.tog[+v];toast(s.tog[+v]?"Activado: el aviso sale solo.":"Desactivado.");}
