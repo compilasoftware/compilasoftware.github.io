@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi calendario, El Áttico</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12252b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312252b'/%3E%3Cpath d='M10 34 32 15l22 19' fill='none' stroke='%23ffb94a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 48c5-4 9-4 13 0s9 4 13 0 9-4 14 0' fill='none' stroke='%235cc6db' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../attico.css?v=1">
+<style>
+.w{max-width:1320px;margin:0 auto;padding:0 24px}
+.top{background:var(--noche);color:#fff}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.top h1{font-size:34px}
+.top nav{display:flex;gap:12px;align-items:center}
+.top .btn{min-height:48px;font-size:18px;padding:8px 18px;border-color:transparent}
+.top a:not(.btn){color:#fff;font-weight:700}
+.tabs{display:none}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;padding-top:34px;padding-bottom:50px;align-items:start}
+h2{font-size:32px;margin-bottom:16px}
+.cal{position:relative}
+.cal .mes h3{font-size:32px;font-weight:800;line-height:52px;margin-bottom:14px}
+.cal .nav{position:absolute;top:0;z-index:1}.ant{left:0}.sig{right:0}
+.cal .d,.cal .vacia{height:84px}
+.cal .d{background:#fff;border-color:var(--linea);text-align:left;padding:6px 9px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.d span{display:block;font-size:17px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.cal .d.ok{background:var(--agua);border-color:var(--agua);color:#fff}
+.cal .d.ped{background:var(--luz-cl);border:2px dashed #c77700}
+.cal .d.blq{background:repeating-linear-gradient(135deg,#e5ebec 0 7px,#d7e0e2 7px 14px);border-color:transparent;color:var(--gris)}
+.cal .d.pas{opacity:.42;cursor:default}
+.cal .d.hoy b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+@media (hover:hover){.cal .d:not([disabled]):hover{box-shadow:0 0 0 2px var(--noche)}}
+.ley{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:18px}
+.ley span{display:flex;align-items:center;gap:8px}
+.ley i{width:24px;height:24px;border-radius:5px;border:1.5px solid var(--linea)}
+.ley .k i{background:var(--agua);border-color:var(--agua)}.ley .p i{background:var(--luz-cl);border:2px dashed #c77700}.ley .b i{background:#d7e0e2}
+.tip{margin-top:12px;color:var(--gris)}
+.pd{border-top:3px solid var(--luz);padding:16px 0 26px}
+.pd.tarde{border-color:var(--linea)}
+.pd h3{font-size:27px;font-weight:800}
+.pd .cu{font-weight:700}
+.pd blockquote{margin:10px 0 0;padding:12px 16px;background:var(--agua-cl);border-radius:3px 12px 12px 12px}
+.choque{margin-top:10px;color:var(--ladrillo);font-weight:700;line-height:1.3}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ac .btn{min-height:52px;padding:8px 10px;font-size:19px}
+.ac .todo{grid-column:1/-1}
+.prox{margin-top:14px}
+.prox button{display:block;width:100%;text-align:left;border:0;border-top:1.5px solid var(--linea);background:none;padding:12px 0;line-height:1.3}
+.prox b{display:block;font-size:22px}
+.prox small{font-size:18px;color:var(--gris)}
+#hoja{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:12px;padding:26px}
+#hoja h2{font-size:30px;margin-bottom:8px}
+#hoja .campos{display:grid;gap:14px;margin-top:16px}
+#hoja .ac{margin-top:20px}
+.dias{display:flex;align-items:center;gap:16px;margin-top:5px;font-size:22px}
+.dias .nav{font-size:28px;line-height:1;font-weight:700}
+#hasta{font-weight:400;font-size:18px;color:var(--gris)}
+footer{background:var(--ocup);color:var(--gris);font-size:18px;padding:22px 0 90px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer button{border:0;background:none;padding:0;color:var(--agua);text-decoration:underline}
+@media (min-width:901px){.lado{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding-right:10px}}
+@media (max-width:900px){
+  .w{padding:0 16px}
+  .top .w{min-height:68px}.top h1{font-size:27px}.top .ver{display:none}
+  .top .btn{font-size:17px;padding:6px 14px;min-height:46px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:0;z-index:5;background:#fff;border-bottom:1.5px solid var(--linea)}
+  .tabs button{border:0;background:none;min-height:58px;font-weight:700;font-size:20px;color:var(--gris);border-bottom:4px solid transparent}
+  .tabs button[aria-pressed=true]{color:var(--noche);border-color:var(--agua)}
+  .tabs i{font-style:normal;display:inline-block;min-width:26px;margin-left:6px;padding:0 7px;border-radius:13px;background:var(--luz);color:var(--noche)}
+  .panel{display:block;padding-top:20px;padding-bottom:40px;min-height:calc(100svh - 126px)}
+  .panel.v-ped .cal-c,.panel.v-cal .ped-c{display:none}
+  .ped-c h2{display:none}
+  .prox h2{font-size:26px;margin:26px 0 8px}
+  .cal .d,.cal .vacia{height:50px}
+  .cal .d{align-items:center;justify-content:center;padding:0}
+  .cal .d span{display:none}
+  .cal .mes h3{font-size:26px}
+}
+@media (min-width:901px){.prox{margin-top:34px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><h1>Mi calendario</h1><nav><a class="ver" href="../">Ver mi página</a><button type="button" class="btn luz" data-link>Copiar mi link</button></nav></div></header>
+<div class="tabs" role="group" aria-label="Qué ver"><button type="button" data-tab="ped" aria-pressed="true">Pedidos<i id="cuantos"></i></button><button type="button" data-tab="cal" aria-pressed="false">Calendario</button></div>
+
+<main class="w panel v-ped" id="panel">
+  <div class="cal-c">
+    <div class="cal">
+      <button type="button" class="nav ant" data-paso="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="nav sig" data-paso="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div id="cal"></div>
+    </div>
+    <div class="ley"><span><i></i>Libre</span><span class="k"><i></i>Alquilada</span><span class="p"><i></i>La pidieron</span><span class="b"><i></i>No alquilo</span></div>
+    <p class="tip">Tocá cualquier día para anotar una reserva o ver quién va.</p>
+    <div class="prox"><h2>Próximas reservas</h2><div id="prox"></div></div>
+  </div>
+  <div class="ped-c lado"><h2>Pedidos para contestar</h2><div id="ped"></div></div>
+</main>
+
+<footer><div class="w"><span>Muestra hecha por Compila Software, con reservas de ejemplo.</span><a href="../">Ver la página</a><button type="button" data-cero>Volver a empezar la muestra</button></div></footer>
+<dialog id="hoja" aria-labelledby="ht"></dialog>
+<div id="aviso" role="status"></div>
+
+<script src="../attico.js?v=1"></script>
+<script>
+const hoy = aFecha(HOY), hoja = $("#hoja"); let paso = ARRANCA, D = lee(), anota = null;
+const quien = r => `${r.per ? r.per + " personas" : ""}`;
+// cada cambio guarda cómo estaba antes, para poder deshacerlo
+function cambia(f, txt) {
+  D = lee(); const antes = JSON.stringify(D); if (f(D) === false) return false;
+  graba(D); pinta(); aviso(txt, () => { graba(JSON.parse(antes)); pinta(); }); return true;
+}
+function pinta() {
+  D = lee();
+  pon($("#cal"), mesHTML(hoy.getFullYear(), hoy.getMonth() + paso, s => {
+    const r = ocupa(D, s), p = pedidos(D, s), pas = s < HOY ? " pas" : s === HOY ? " hoy" : "";
+    if (r) return { c: r.est + pas, t: r.est === "ok" ? "alquilada a " + esc(r.n) : "no alquilo", x: `<span>${r.est === "ok" ? esc(r.n) : "No alquilo"}</span>`, no: s < HOY };
+    if (p.length) return { c: "ped" + pas, t: `la pidieron ${p.length}`, x: `<span>${p.length > 1 ? p.length + " pedidos" : esc(p[0].n)}</span>`, no: s < HOY };
+    return { c: pas, t: "libre", no: s < HOY };
+  }));
+  $(".ant").disabled = paso === 0; $(".sig").disabled = paso === 11;
+  const ps = D.r.filter(r => r.est === "ped" && r.b >= HOY).sort((x, y) => x.a < y.a ? -1 : x.a > y.a ? 1 : x.id - y.id);
+  $("#cuantos").textContent = ps.length; $("#cuantos").hidden = !ps.length;
+  $("#ped").innerHTML = ps.map(tarjeta).join("") || "<p>No hay pedidos sin contestar. Los nuevos aparecen acá.</p>";
+  $("#prox").innerHTML = D.r.filter(r => r.est === "ok" && r.b >= HOY).sort((x, y) => x.a < y.a ? -1 : 1).map(r => `<button type="button" data-det="${r.id}"><b>${mayus(rango(r))}</b><small>${esc(r.n)}${r.per ? ", " + quien(r) : ""}</small></button>`).join("") || "<p>Todavía no hay reservas.</p>";
+}
+function tarjeta(r) {
+  const oc = ocupa(D, r.a, r.b), otros = pedidos(D, r.a, r.b).filter(x => x.id !== r.id);
+  return `<article class="pd ${oc ? "tarde" : ""}"><h3>${esc(r.n)}</h3><p class="cu">${mayus(rango(r))}, ${quien(r)}</p>
+    ${r.msg ? `<blockquote>${esc(r.msg)}</blockquote>` : ""}
+    ${oc ? `<p class="choque">${oc.est === "ok" ? `Esa fecha ya se la diste a ${esc(oc.n)}.` : "Ese día no lo alquilás."}</p>` : otros.length ? `<p class="choque">${otros.map(x => esc(x.n)).join(" y ")} también pidió esa fecha. Elegís vos.</p>`.replace("pidió", otros.length > 1 ? "pidieron" : "pidió") : ""}
+    <div class="ac"><button type="button" class="btn todo" data-wa="${r.id}" data-que="hola">Escribirle por WhatsApp</button>
+    ${oc ? "" : `<button type="button" class="btn p" data-si="${r.id}">Alquilarle</button>`}<button type="button" class="btn ${oc ? "todo" : ""}" data-no="${r.id}">Decirle que no</button></div></article>`;
+}
+const TXT = {
+  hola: r => `Hola ${r.n}! Soy el dueño de El Áttico. Vi que pediste ${r.a === r.b ? "el" : "del"} ${rango(r)}. Contame un poco más, así nos conocemos.`,
+  si: r => `Hola ${r.n}! Te confirmo El Áttico ${r.a === r.b ? "el" : "del"} ${rango(r)}. Los espero!`,
+  no: r => `Hola ${r.n}! Gracias por escribir. No voy a poder alquilarte la quinta ${r.a === r.b ? "el" : "del"} ${rango(r)}.`
+};
+function escribe(r, q) {
+  const n = wa(r.tel);
+  if (!n) { aviso(r.ej ? `${r.n} es de ejemplo. Con un pedido de verdad, acá se abre su WhatsApp.` : `${r.n} no tiene WhatsApp anotado.`); return; }
+  window.open(`https://wa.me/${n}?text=${encodeURIComponent(TXT[q](r))}`, "_blank", "noopener");
+}
+function abre(h) { hoja.innerHTML = h; if (!hoja.open) hoja.showModal(); hoja.scrollTop = 0; }
+const cerrarB = (t = "Cerrar", c = "") => `<button type="button" class="btn ${c}" data-cerrar>${t}</button>`;
+let ult = null; // para avisarle aunque el pedido ya no esté en la lista
+function avisar(r, q) {
+  ult = r;
+  abre(`<h2 id="ht">${q === "si" ? `Alquilada a ${esc(r.n)}` : `Le decís que no a ${esc(r.n)}`}</h2><p>${mayus(rango(r))}. ${q === "si" ? "En tu página ya figura ocupada." : "El pedido salió de tu lista."}</p><div class="ac"><button type="button" class="btn p todo" data-ultimo="${q}">Avisarle por WhatsApp</button>${cerrarB("Ahora no", "todo")}</div>`);
+}
+function detalle(r) {
+  abre(`<h2 id="ht">${r.est === "ok" ? esc(r.n) : "No alquilo"}</h2><p>${mayus(rango(r))}${r.per ? ", " + quien(r) : ""}</p>${r.msg ? `<p class="tip">${esc(r.msg)}</p>` : ""}<div class="ac">${r.est === "ok" ? `<button type="button" class="btn todo" data-wa="${r.id}" data-que="hola2">Escribirle por WhatsApp</button>` : ""}<button type="button" class="btn" data-saca="${r.id}">${r.est === "ok" ? "Cancelar reserva" : "Volver a alquilar"}</button>${cerrarB("Cerrar", "p")}</div>`);
+}
+TXT.hola2 = r => `Hola ${r.n}! Te escribo por tu reserva en El Áttico, ${r.a === r.b ? "el" : "del"} ${rango(r)}.`;
+function dia(s) {
+  const r = ocupa(D, s), p = pedidos(D, s);
+  if (r) return detalle(r);
+  if (p.length) return abre(`<h2 id="ht">${mayus(largo(s))}</h2><p>${p.length > 1 ? "Te la pidieron " + p.length + " personas." : "Te la pidió una persona."}</p>${p.map(tarjeta).join("")}<div class="ac">${cerrarB("Cerrar", "todo")}</div>`);
+  anota = { a: s, n: 1 };
+  abre(`<h2 id="ht">${mayus(largo(s))}</h2><p>Está libre. ¿La anotás?</p><div class="campos"><label>A nombre de<input id="hn" maxlength="40" autocomplete="off"></label><div><label>Cuántos días</label><div class="dias"><button type="button" class="nav" data-mas="-1" aria-label="Un día menos">−</button><b id="hd">1</b><button type="button" class="nav" data-mas="1" aria-label="Un día más">+</button><span id="hasta"></span></div></div><label>Su WhatsApp, si lo tenés<input id="ht2" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label></div><div class="ac"><button type="button" class="btn p todo" data-guarda="ok">Anotar reserva</button><button type="button" class="btn" data-guarda="blq">No alquilo ese día</button>${cerrarB()}</div>`);
+  hasta();
+}
+const hasta = () => { $("#hd").textContent = anota.n; $("#hasta").textContent = anota.n === 1 ? "Solo ese día" : "Hasta el " + largo(suma(anota.a, anota.n - 1)); };
+const busca = id => lee().r.find(r => r.id === +id);
+
+document.addEventListener("click", e => {
+  if (e.target === hoja) { const c = hoja.getBoundingClientRect(); if (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom) hoja.close(); return; }
+  const x = e.target.closest("button"); if (!x) return; const k = x.dataset;
+  if (k.d) dia(k.d);
+  else if (k.paso) { paso = Math.min(11, Math.max(0, paso + +k.paso)); pinta(); }
+  else if (k.tab) { $("#panel").className = "w panel v-" + k.tab; $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b === x)); }
+  else if ("cerrar" in k) hoja.close();
+  else if (k.det) { const r = busca(k.det); if (r) detalle(r); }
+  else if (k.wa) { const r = busca(k.wa); if (r) { if (hoja.open) hoja.close(); escribe(r, k.que); } }
+  else if (k.ultimo) { hoja.close(); escribe(ult, k.ultimo); }
+  else if (k.si) {
+    const r = busca(k.si); if (!r) return pinta();
+    if (cambia(d => { if (ocupa(d, r.a, r.b)) return false; d.r.find(y => y.id === r.id).est = "ok"; }, `Alquilada a ${r.n}`)) avisar(r, "si"); else pinta();
+  }
+  else if (k.no) { const r = busca(k.no); if (r && cambia(d => { d.r = d.r.filter(y => y.id !== r.id); }, `Sacaste el pedido de ${r.n}`)) avisar(r, "no"); }
+  else if (k.saca) { hoja.close(); cambia(d => { d.r = d.r.filter(y => y.id !== +k.saca); }, "La fecha quedó libre"); }
+  else if (k.mas) {
+    const n = Math.max(1, anota.n + +k.mas);
+    if (ocupa(lee(), anota.a, suma(anota.a, n - 1))) { $("#hasta").textContent = "El día siguiente ya está ocupado"; return; }
+    anota.n = n; hasta();
+  }
+  else if (k.guarda) {
+    const ok = k.guarda === "ok", n = $("#hn").value.trim(), t = $("#ht2").value.trim(), b = suma(anota.a, anota.n - 1);
+    if (ok && !n) { $("#hn").setAttribute("aria-invalid", true); $("#hn").focus(); return; }
+    hoja.close();
+    if (!cambia(d => { if (ocupa(d, anota.a, b)) return false; d.r.push({ id: d.id++, a: anota.a, b, n: ok ? n : "", tel: ok ? t : "", est: k.guarda }); }, ok ? `Anotada a ${n}. En tu página ya figura ocupada` : "Listo, ese día no se puede pedir")) { pinta(); aviso("Esa fecha ya estaba ocupada"); }
+  }
+  else if ("link" in k) {
+    const t = "Hola! Acá ves la quinta y las fechas libres, y me pedís la tuya: " + new URL("../", location.href).href;
+    navigator.clipboard?.writeText(t).then(() => aviso("Copiado. Pegalo en el chat cuando te pregunten si está libre."), () => aviso("No se pudo copiar en este navegador")) ?? aviso("No se pudo copiar en este navegador");
+  }
+  else if ("cero" in k) cambia(d => { const n = ejemplo(); d.r = n.r; d.id = n.id; }, "La muestra volvió a empezar");
+});
+hoja.addEventListener("close", () => { if ($("#aviso.ver button")) cuenta(8000); // que alcance a deshacer después de cerrar
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); });
+addEventListener("storage", pinta); addEventListener("pageshow", pinta); pinta();
+</script>
+</body>
+</html>

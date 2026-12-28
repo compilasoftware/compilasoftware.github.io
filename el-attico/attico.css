@@ -1,0 +1,47 @@
+/* El Áttico. Colores sacados de sus fotos: noche, agua, guirnalda, ladrillo, pasto. */
+:root{
+  --noche:#12252b; --agua:#0b7490; --agua-cl:#e2f2f5; --luz:#ffb94a; --luz-cl:#fff1d6; --ladrillo:#a8492a;
+  --papel:#fff; --linea:#cfdcdf; --tinta:#16282d; --gris:#51666c; --ocup:#edf1f2;
+  --l:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 20px/1.45 var(--l);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-weight:700;font-size:24px;line-height:1.2}
+ul,ol{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+a{color:var(--agua)}
+:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border:2px solid var(--noche);border-radius:8px;background:var(--papel);color:var(--noche);font-weight:700;font-size:20px;line-height:1.15;text-decoration:none;text-align:center}
+.btn.p{background:var(--agua);border-color:var(--agua);color:#fff}
+.btn.luz{background:var(--luz);border-color:var(--luz);color:var(--noche)}
+@media (hover:hover){.btn:hover{filter:brightness(.94)}}
+
+label{display:block;font-weight:700;font-size:18px}
+input,textarea{display:block;width:100%;margin-top:5px;padding:11px 14px;min-height:52px;border:1.5px solid #8fa4a9;border-radius:8px;background:#fff;font-weight:400;font-size:20px}
+textarea{min-height:96px;resize:vertical}
+input[aria-invalid=true]{border-color:#b3261e;box-shadow:0 0 0 1px #b3261e}
+
+.mes h3{text-align:center;line-height:52px;margin-bottom:8px}
+.grilla{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ds{text-align:center;font-size:16px;color:var(--gris);padding-bottom:4px}
+.d,.vacia{height:50px}
+.d{position:relative;border:1.5px solid transparent;border-radius:8px;background:var(--agua-cl);padding:0;font-size:20px}
+.d b{font-weight:700}
+.nav{flex:0 0 auto;width:52px;height:52px;border:1.5px solid var(--linea);border-radius:50%;background:#fff;display:grid;place-items:center;padding:0}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav[disabled]{opacity:.3;cursor:default}
+
+dialog{border:0;padding:0;color:inherit}
+dialog::backdrop{background:rgba(10,24,29,.72)}
+#aviso{position:fixed;z-index:20;left:50%;bottom:20px;transform:translate(-50%,20px);display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 28px);padding:14px 20px;border-radius:8px;background:var(--noche);color:#fff;font-size:18px;line-height:1.25;opacity:0;visibility:hidden;transition:.2s}
+#aviso.ver{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#aviso button{border:0;background:none;color:var(--luz);font-weight:700;text-decoration:underline;padding:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:600px){body{font-size:19px}.d,.vacia{height:46px}.grilla{gap:3px}}
