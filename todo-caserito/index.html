@@ -476,6 +476,7 @@ function accion(m,a,v){
   if(a==="du"){const [k,d]=v.split("|");V[k]=Math.max(1000,V[k]+(+d)*500);toast((k==="tarta"?"Tarta: ":"Torta por kilo: ")+plata(V[k])+".");}
   if(a==="cerr"){CERR.has(v)?CERR.delete(v):CERR.add(v);toast(CERR.has(v)?DTxt(v)+": cerrado.":DTxt(v)+": abierto.");}
 }
+SL["p-full-dias"]=520;
 
 function paneles(){panel("ini");panel("full");}
 function pinta(m,h,dias){const s=PN[m],body=$("#p-"+m+" .body");body.innerHTML=h;if(dias)tira(body,".dias","p-"+m+"-dias",true);if(s.tab!==s.last)SC[claveDe(body)]=0;s.last=s.tab;body.scrollTop=SC[claveDe(body)]||0;}
